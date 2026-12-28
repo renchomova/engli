@@ -1,0 +1,22 @@
+{
+  "name": "Engli – angličtina každý deň",
+  "short_name": "Engli",
+  "description": "Uč sa angličtinu hrou – slovíčka, gramatika, frázy a počúvanie. Úrovne A1–C1, funguje aj offline.",
+  "lang": "sk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f2e9",
+  "theme_color": "#2e6a4e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Slovíčka", "short_name": "Slovíčka", "url": "./#/slovicka", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Gramatika", "short_name": "Gramatika", "url": "./#/gramatika", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Počúvanie", "short_name": "Počúvanie", "url": "./#/pocuvanie", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
