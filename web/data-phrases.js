@@ -12,7 +12,10 @@ ENG_DATA.phraseSituations = [
   { name: "Zdravie a lekár", emoji: "🩺", desc: "U lekára, príznaky a lieky" },
   { name: "Sťažnosti a problémy", emoji: "😤", desc: "Keď niečo nie je v poriadku" },
   { name: "Názory a diskusia", emoji: "💬", desc: "Súhlas, nesúhlas a argumenty" },
-  { name: "Formálne e-maily", emoji: "✉️", desc: "Ustálené frázy do pracovnej korešpondencie" }
+  { name: "Formálne e-maily", emoji: "✉️", desc: "Ustálené frázy do pracovnej korešpondencie" },
+  { name: "Korporátna hovorová angličtina", emoji: "🏢", desc: "Office frázy, ktoré počuješ na každom calle" },
+  { name: "Prezentácie a čísla", emoji: "📊", desc: "Grafy, trendy a prezentovanie pred ľuďmi" },
+  { name: "Pracovný pohovor", emoji: "🤝", desc: "Otázky a odpovede na interview" }
 ];
 
 ENG_DATA.phrases = [
@@ -124,5 +127,35 @@ ENG_DATA.phrases = [
   { situation: "Formálne e-maily", level: "B2", en: "I would appreciate your help.", sk: "Ocenil/a by som vašu pomoc." },
   { situation: "Formálne e-maily", level: "B2", en: "Could you please confirm by Friday?", sk: "Mohli by ste to prosím potvrdiť do piatku?" },
   { situation: "Formálne e-maily", level: "B2", en: "I look forward to hearing from you.", sk: "Teším sa na vašu odpoveď." },
-  { situation: "Formálne e-maily", level: "B1", en: "Kind regards,", sk: "S pozdravom," }
+  { situation: "Formálne e-maily", level: "B1", en: "Kind regards,", sk: "S pozdravom," },
+
+  // Korporátna hovorová angličtina
+  { situation: "Korporátna hovorová angličtina", level: "B2", en: "Let's circle back to that later.", sk: "Vráťme sa k tomu neskôr.", tip: "Circle back = vrátiť sa k téme – veľmi časté na calloch." },
+  { situation: "Korporátna hovorová angličtina", level: "B2", en: "Can you loop in the marketing team?", sk: "Môžeš do toho zapojiť marketingový tím?", tip: "Loop in = zapojiť niekoho do komunikácie (aj v e-maile: „Looping in Anna“)." },
+  { situation: "Korporátna hovorová angličtina", level: "B2", en: "I'll send you a quick heads-up.", sk: "Hodím ti rýchlu info dopredu.", tip: "Heads-up = vopred upozorniť, dať vedieť." },
+  { situation: "Korporátna hovorová angličtina", level: "B2", en: "Let's take this offline.", sk: "Poďme to riešiť mimo tohto stretnutia.", tip: "Take it offline = vyriešiť bokom, nezaťahovať do callu." },
+  { situation: "Korporátna hovorová angličtina", level: "B2", en: "Just a quick sync on the project.", sk: "Len rýchle zosúladenie k projektu.", tip: "Sync = krátky meeting na zladenie." },
+  { situation: "Korporátna hovorová angličtina", level: "B2", en: "Who's taking the action items?", sk: "Kto si berie úlohy zo stretnutia?", tip: "Action items = konkrétne úlohy s vlastníkom." },
+  { situation: "Korporátna hovorová angličtina", level: "B2", en: "Let's make sure we're on the same page.", sk: "Uistime sa, že všetci chápeme to rovnako." },
+  { situation: "Korporátna hovorová angličtina", level: "B2", en: "Moving forward, we'll keep it simple.", sk: "Odteraz to budeme držať jednoducho.", tip: "Moving forward = odteraz, do budúcnosti." },
+
+  // Prezentácie a čísla
+  { situation: "Prezentácie a čísla", level: "B2", en: "Sales increased by 15% compared to last quarter.", sk: "Predaj vzrástol o 15 % v porovnaní s minulým kvartálom." },
+  { situation: "Prezentácie a čísla", level: "B2", en: "Revenue dropped sharply in Q2.", sk: "Tržby v druhom kvartáli prudko klesli." },
+  { situation: "Prezentácie a čísla", level: "B2", en: "The numbers remained stable throughout the year.", sk: "Čísla zostali počas roka stabilné." },
+  { situation: "Prezentácie a čísla", level: "B2", en: "We're seeing a steady upward trend.", sk: "Vidíme stabilný rastúci trend." },
+  { situation: "Prezentácie a čísla", level: "B2", en: "Let's look at the chart on the next slide.", sk: "Pozrime sa na graf na ďalšom slajde." },
+  { situation: "Prezentácie a čísla", level: "B2", en: "This brings me to my next point.", sk: "Tým sa dostávam k ďalšiemu bodu." },
+  { situation: "Prezentácie a čísla", level: "B2", en: "To sum up, we're on track to meet the target.", sk: "Zhrnuté: sme na dobrej ceste splniť cieľ.", tip: "On track = na dobrej ceste; meet the target = splniť cieľ." },
+  { situation: "Prezentácie a čísla", level: "B2", en: "Are there any questions so far?", sk: "Máte zatiaľ nejaké otázky?" },
+
+  // Pracovný pohovor
+  { situation: "Pracovný pohovor", level: "B1", en: "Tell me a bit about yourself.", sk: "Povedzte mi niečo o sebe.", tip: "Úvodná otázka pohovoru – 1–2 minúty o skúsenostiach a prečo sa hodíš." },
+  { situation: "Pracovný pohovor", level: "B1", en: "Why are you interested in this role?", sk: "Prečo vás zaujíma táto pozícia?" },
+  { situation: "Pracovný pohovor", level: "B1", en: "What are your greatest strengths?", sk: "Aké sú vaše najväčšie prednosti?" },
+  { situation: "Pracovný pohovor", level: "B1", en: "What would you say is your weakness?", sk: "Čo by ste povedali, že je vaša slabina?" },
+  { situation: "Pracovný pohovor", level: "B1", en: "I have five years of experience in this field.", sk: "Mám päť rokov skúseností v tomto odbore." },
+  { situation: "Pracovný pohovor", level: "B1", en: "I'm looking for a new challenge.", sk: "Hľadám novú výzvu." },
+  { situation: "Pracovný pohovor", level: "B1", en: "When can you start?", sk: "Kedy môžete nastúpiť?" },
+  { situation: "Pracovný pohovor", level: "B1", en: "Do you have any questions for us?", sk: "Máte na nás nejaké otázky?", tip: "Vždy si priprav 2–3 otázky – ukazujú záujem." }
 ];

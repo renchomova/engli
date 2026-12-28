@@ -1166,3 +1166,187 @@ body.in-session .app { padding-bottom: calc(44px + env(safe-area-inset-bottom));
     transition-duration: .01ms !important;
   }
 }
+
+/* ---------- Časy (tenses) ---------- */
+.tense-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, #e9a23b, #d98c24);
+  color: #2b2313;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 14px;
+}
+.tense-cta-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .28);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex: none;
+}
+.tense-cta-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.tense-cta-body b { font-size: 16.5px; }
+.tense-cta-body small { font-size: 12.5px; opacity: .85; line-height: 1.35; color: inherit; }
+.tense-cta .tile-arrow { position: static; color: inherit; opacity: .85; }
+
+.tile-wide { flex-direction: row; align-items: center; gap: 12px; margin-bottom: 14px; }
+.tile-wide .tile-body { padding-right: 20px; }
+.tile-wide .tile-arrow { top: 50%; transform: translateY(-50%); }
+.tile-wide:hover .tile-arrow { transform: translateY(-50%) translateX(3px); }
+
+.four-card { padding: 16px 18px; }
+.four-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.four-list li { display: flex; flex-direction: column; gap: 1px; }
+.four-tag { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--acc); }
+.four-en {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.four-sk { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+.modes-2 { grid-template-columns: repeat(2, 1fr); }
+
+.time-group { margin-bottom: 16px; }
+.tense-time {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 16px 4px 8px;
+}
+.tense-time::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--acc-2); }
+
+.tense-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.tense-card summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tense-card summary::-webkit-details-marker { display: none; }
+.tense-head { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.tense-head b { font-size: 15.5px; font-weight: 650; }
+.tense-head small { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.tense-chev { color: var(--muted); font-size: 21px; line-height: 1; transition: transform .2s; flex: none; }
+.tense-card[open] .tense-chev { transform: rotate(90deg); }
+.tense-card[open] summary { border-bottom: 1px solid var(--line); }
+.tense-body { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 11px; }
+.tense-block h4 {
+  margin: 0 0 5px;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+.tense-block ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.tense-signals { display: flex; flex-wrap: wrap; gap: 5px; }
+.sig-chip {
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--acc-soft);
+  color: var(--acc);
+  font-weight: 600;
+}
+.tense-form { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.tense-form b { color: var(--ink); }
+.tense-ex {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tense-ex .en {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tense-ex .sk { font-size: 13.5px; color: var(--muted); }
+.tense-trap {
+  font-size: 13.5px;
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border-radius: 12px;
+  padding: 9px 12px;
+  line-height: 1.45;
+}
+.tense-body .btn { align-self: flex-start; }
+
+.hidden { display: none !important; }
+.qword-long {
+  display: block;
+  max-width: 34ch;
+  margin: 0 auto;
+  font-size: clamp(20px, 5.2vw, 28px);
+  line-height: 1.35;
+}
+.speak-answer { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; animation: slideUp .2s ease; }
+.speak-model {
+  background: var(--good-soft);
+  border: 1px solid color-mix(in srgb, var(--good) 35%, var(--line));
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.speak-en {
+  font-family: var(--serif);
+  font-size: clamp(20px, 5vw, 26px);
+  font-weight: 650;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.speak-en .speak-btn { width: 32px; height: 32px; }
+.speak-model .fb-tip { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+@media (max-width: 420px) {
+  .tile-wide { padding: 12px 13px; }
+  .four-en { font-size: 16.5px; }
+  .tense-body { padding: 12px 13px 14px; }
+}

@@ -16,7 +16,8 @@ ENG_DATA.vocabTopics = [
   { name: "Technológie a internet", emoji: "💻", desc: "Zariadenia, aplikácie a online svet" },
   { name: "Škola a štúdium", emoji: "🎓", desc: "Škola, skúšky a vzdelávanie" },
   { name: "Frázové slovesá", emoji: "🔗", desc: "Slovesá s predložkou, ktoré musíš poznať" },
-  { name: "Idiómy", emoji: "💡", desc: "Ustálené spojenia, ktoré neznamenajú doslovne" }
+  { name: "Idiómy", emoji: "💡", desc: "Ustálené spojenia, ktoré neznamenajú doslovne" },
+  { name: "Business English", emoji: "🏢", desc: "Korporátna slovná zásoba: meetingy, čísla, projekty" }
 ];
 
 ENG_DATA.vocab = [
@@ -222,5 +223,32 @@ ENG_DATA.vocab = [
   { topic: "Idiómy", level: "C1", en: "bite the bullet", sk: "zahryznúť do kyslého jablka", pos: "idiom", ex: "I didn't want to go to the dentist, but I bit the bullet." },
   { topic: "Idiómy", level: "C1", en: "on the same page", sk: "na jednej vlne", pos: "idiom", ex: "Let's make sure we're all on the same page." },
   { topic: "Idiómy", level: "C1", en: "spill the beans", sk: "prezradiť tajomstvo", pos: "idiom", ex: "Come on, spill the beans – what happened?" },
-  { topic: "Idiómy", level: "C1", en: "play it by ear", sk: "rozhodnúť sa podľa situácie", pos: "idiom", ex: "We don't have a plan – we'll play it by ear." }
+  { topic: "Idiómy", level: "C1", en: "play it by ear", sk: "rozhodnúť sa podľa situácie", pos: "idiom", ex: "We don't have a plan – we'll play it by ear." },
+
+  // 16. Business English (korporátna slovná zásoba)
+  { topic: "Business English", level: "B2", en: "stakeholder", sk: "zainteresovaná strana", pos: "n.", ex: "We need to update all stakeholders on the change." },
+  { topic: "Business English", level: "B1", en: "agenda", sk: "program stretnutia", pos: "n.", ex: "The first item on the agenda is the budget." },
+  { topic: "Business English", level: "B2", en: "minutes", sk: "zápis zo stretnutia", pos: "n.", ex: "Could you take the minutes today?" },
+  { topic: "Business English", level: "B2", en: "follow-up", sk: "následná kontrola, pripomienka", pos: "n.", ex: "Let's schedule a follow-up meeting next week." },
+  { topic: "Business English", level: "B1", en: "budget", sk: "rozpočet", pos: "n.", ex: "The project is over budget." },
+  { topic: "Business English", level: "B2", en: "revenue", sk: "tržby, príjmy", pos: "n.", ex: "Revenue grew by 10% last quarter." },
+  { topic: "Business English", level: "B2", en: "quarterly", sk: "štvrťročný", pos: "adj.", ex: "We review our targets on a quarterly basis." },
+  { topic: "Business English", level: "B1", en: "target", sk: "cieľ, plánovaný cieľ", pos: "n.", ex: "We reached our sales target this month." },
+  { topic: "Business English", level: "B2", en: "KPI", sk: "kľúčový ukazovateľ", pos: "n.", ex: "We track our KPIs every week." },
+  { topic: "Business English", level: "B2", en: "deliverable", sk: "výstup, dodávka", pos: "n.", ex: "The main deliverable is the final report." },
+  { topic: "Business English", level: "B2", en: "scope", sk: "rozsah", pos: "n.", ex: "That's outside the scope of this project." },
+  { topic: "Business English", level: "B2", en: "milestone", sk: "míľnik", pos: "n.", ex: "We hit an important milestone last week." },
+  { topic: "Business English", level: "B1", en: "priority", sk: "priorita", pos: "n.", ex: "Customer satisfaction is our top priority." },
+  { topic: "Business English", level: "B2", en: "align", sk: "zosúladiť, zladiť", pos: "v.", ex: "Let's align on the next steps." },
+  { topic: "Business English", level: "B2", en: "escalate", sk: "eskalovať, posunúť vyššie", pos: "v.", ex: "I'll escalate the issue to management." },
+  { topic: "Business English", level: "B1", en: "negotiate", sk: "vyjednávať", pos: "v.", ex: "We're negotiating a new contract with the supplier." },
+  { topic: "Business English", level: "B1", en: "proposal", sk: "návrh, ponuka", pos: "n.", ex: "They sent us a detailed proposal." },
+  { topic: "Business English", level: "A2", en: "client", sk: "klient", pos: "n.", ex: "Our client wants a demo next week." },
+  { topic: "Business English", level: "B2", en: "vendor", sk: "dodávateľ", pos: "n.", ex: "We're comparing three vendors." },
+  { topic: "Business English", level: "B2", en: "pipeline", sk: "obchodná pipeline, rozpracované obchody", pos: "n.", ex: "We have ten deals in the pipeline." },
+  { topic: "Business English", level: "B2", en: "onboarding", sk: "zaškolenie nováčika", pos: "n.", ex: "The onboarding process takes two weeks." },
+  { topic: "Business English", level: "B2", en: "workload", sk: "pracovná záťaž", pos: "n.", ex: "My workload is heavy this week." },
+  { topic: "Business English", level: "B2", en: "performance review", sk: "hodnotiaci rozhovor", pos: "n.", ex: "My performance review is on Friday." },
+  { topic: "Business English", level: "B1", en: "feedback", sk: "spätná väzba", pos: "n.", ex: "Thank you for your feedback on the draft." },
+  { topic: "Business English", level: "B2", en: "deck", sk: "prezentácia, sada slajdov", pos: "n.", ex: "I'll send you the updated deck before the meeting." }
 ];

@@ -4,28 +4,29 @@ Statická PWA na učenie angličtiny (bez backendu, bez závislostí). Funguje o
 
 **Live:** https://renchomova.github.io/engli/ · **Repo:** https://github.com/renchomova/engli
 
-## Obsah (v1)
+## Obsah
 
 | Sekcia | Čo obsahuje |
 |---|---|
-| **Slovíčka** | 15 tém, 174 slovíčok (A1–C1) – slovenský preklad, slovný druh, príkladová veta. Režimy: **Kartičky** (SRS opakovanie), **Kvíz** (EN → SK, 4 možnosti), **Písanie** (SK → EN). |
+| **Slovíčka** | 16 tém, 199 slovíčok (A1–C1) vrátane **Business English** (korporátna slovná zásoba) – slovenský preklad, slovný druh, príkladová veta. Režimy: **Kartičky** (SRS opakovanie), **Kvíz** (EN → SK, 4 možnosti), **Písanie** (SK → EN). |
 | **Gramatika** | 17 tém, 102 otázok (A1–C1). Tri typy cvičení: **výber možnosti**, **doplnenie slova**, **skladanie vety** z tokenov. Po každej odpovedi vysvetlenie po slovensky; téma má zhrnuté pravidlo. |
-| **Frázy** | 11 situácií, 88 fráz (A2–B2) s prekladom, tipmi a hlasným čítaním (Prehrať / Pomaly / Prehrať celú sadu). |
+| **Časy** | 9 kariet časov (present simple/continuous, present perfect (continuous), past simple/continuous/perfect, will, going to) s vysvetlením *kedy*, signálnymi slovami, tvarom, príkladom a častou chybou. **Rozhodovačka** (34 otázok: 26 viet na doplnenie + 8 situácií SK → EN veta) trénuje výber správneho času. **Rozprávanie** (30 drilov: povedz nahlas po anglicky → vzorová odpoveď + TTS, vlastný SRS). Vizuálne porovnanie „Jeden nápad, štyri časy“. |
+| **Frázy** | 14 situácií, 112 fráz (A2–B2) vrátane **Korporátnej hovorovej angličtiny, Prezentácií a čísel a Pracovného pohovoru** – preklad, tipy, hlasné čítanie (Prehrať / Pomaly / Prehrať celú sadu). |
 | **Počúvanie** | 2 režimy nad frázami: **Výber významu** (vypočuj vetu → vyber preklad) a **Diktát** (vypočuj → napíš vetu). Hlas číta prehliadač (Web Speech API, en-US). |
-| **Denný mix** | 10 otázok: 4× slovíčka (prednostne tie, ktoré sú na opakovanie) + 3× gramatika (prednostne chyby) + 3× počúvanie. |
-| **Prehľad** | Séria dní (streak), celkové XP, 14-dňový graf aktivity, pokrok po sekciách, presnosť v gramatike, precvičenie chýb, nastavenia (denný cieľ 30/50/80 XP, rýchlosť hlasu, reset pokroku). |
+| **Denný mix** | 10 otázok: 4× slovíčka (prednostne tie, ktoré sú na opakovanie) + 3× gramatika/časy (prednostne chyby) + 3× počúvanie. |
+| **Prehľad** | Séria dní (streak), celkové XP, 14-dňový graf aktivity, pokrok po sekciách (vrátane rozprávania), presnosť vo cvičeniach, precvičenie chýb, nastavenia (denný cieľ 30/50/80 XP, rýchlosť hlasu, reset pokroku). |
 
-**Úrovne:** A1, A2, B1, B2, C1 alebo „Všetky úrovne“ – prepína sa v hlavičke (uložené v pokroku). Filtrujú sa slovíčka, gramatika, frázy aj denný mix. Pre C1 nie sú frázy (počúvanie sa automaticky vypne).
+**Úrovne:** A1, A2, B1, B2, C1 alebo „Všetky úrovne“ – prepína sa v hlavičke (uložené v pokroku). Filtrujú sa slovíčka, gramatika, frázy, otázky na časy, rozprávanie aj denný mix. Karty časov sú vždy všetky (referencia); ak pre úroveň nie sú otázky/drily, časy a rozprávanie sa doplnia z ostatných úrovní. Pre C1 nie sú frázy (počúvanie sa automaticky vypne).
 
 ## Ako to funguje
 
-- **Čistý statický web** – `web/index.html` + `style.css` + `app.js` + 3 dátové súbory. Žiadny build, žiadne knižnice.
-- **Routing** – hash (`#/`, `#/slovicka`, `#/slovicka/0`, `#/gramatika/0`, `#/frazy/0`, `#/pocuvanie`, `#/prehlad`, `#/session`).
-- **SRS (kartičky)** – box 0–7, intervaly `0, 1, 2, 4, 7, 15, 30, 60` dní. Správne → box +1, neviem → box 0 a karta sa vráti na koniec cvičenia. „Zvládnutá“ karta = box ≥ 3. Kartička sa ukladá kľúčom `w:<slug(en)>`.
-- **XP** – kartička „viem“ +5 („neviem“ +1), kvíz/písanie/gramatika +10, diktát +15. Denný cieľ = 30/50/80 XP (default 50). Séria dní sa počíta, ak je deň splnený; dnešný nesplnený deň sériu nepretrhne, kým neuplynie.
-- **Štatistiky** – `days` (XP po dňoch), `srs` (karty), `gstat` (správne/chyby na otázku), `gdone` (najlepší výsledok témy), `heard` (vypočuté frázy).
+- **Čistý statický web** – `web/index.html` + `style.css` + `app.js` + 4 dátové súbory. Žiadny build, žiadne knižnice.
+- **Routing** – hash (`#/`, `#/slovicka`, `#/slovicka/0`, `#/gramatika/0`, `#/casy`, `#/frazy/0`, `#/pocuvanie`, `#/prehlad`, `#/session`).
+- **SRS (kartičky)** – box 0–7, intervaly `0, 1, 2, 4, 7, 15, 30, 60` dní. Správne → box +1, neviem → box 0 a karta sa vráti na koniec cvičenia. „Zvládnutá“ karta = box ≥ 3. Kartička sa ukladá kľúčom `w:<slug(en)>`; rozprávací dril `s:<id>` (rovnaký SRS, uložené v `speak`).
+- **XP** – kartička „viem“ +5 („neviem“ +1), kvíz/písanie/gramatika/rozhodovačka +10, diktát +15, rozprávanie „vedel/a“ +10 („ešte nie“ +2). Denný cieľ = 30/50/80 XP (default 50). Séria dní sa počíta, ak je deň splnený; dnešný nesplnený deň sériu nepretrhne, kým neuplynie.
+- **Štatistiky** – `days` (XP po dňoch), `srs` (karty), `gstat` (správne/chyby na otázku; gramatika aj `tq:<id>` otázky z časov), `gdone` (najlepší výsledok témy), `heard` (vypočuté frázy), `speak` (rozprávacie drily).
 - **Klávesnica v cvičení** – `1–4` výber možnosti, `Enter` skontrolovať / ďalej, `medzerník` otočiť kartičku, `Esc` ukončiť cvičenie.
-- **Offline** – service worker `sw.js` (network-first s obídením HTTP cache, fallback na cache). **Pri každej zmene webu zvyš `CACHE` v `sw.js`** (napr. `engli-v1` → `engli-v2`), inak by staré cache mohli prežiť.
+- **Offline** – service worker `sw.js` (network-first s obídením HTTP cache, fallback na cache). **Pri každej zmene webu zvyš `CACHE` v `sw.js`** (napr. `engli-v2` → `engli-v3`), inak by staré cache mohli prežiť.
 - **Téma** – svetlá/tmavá podľa `prefers-color-scheme`, rešpektuje `prefers-reduced-motion`, safe-area insets pre iPhone, dotykové ciele ≥ 44 px.
 - **PWA** – `manifest.webmanifest` (ikony 192/512/maskable, shortcuts na Slovíčka/Gramatiku/Počúvanie), `apple-touch-icon.png`, `icon.svg`, `og.png` (1200×630).
 
@@ -39,10 +40,11 @@ engli/
 │  ├─ index.html                 # shell, hlavička (séria + úroveň), spodná navigácia
 │  ├─ style.css                  # tokeny, komponenty, responzivita, tmavá téma
 │  ├─ app.js                     # router, views, SRS, XP, session engine, TTS
-│  ├─ data-vocab.js              # 15 tém / 174 slovíčok
+│  ├─ data-vocab.js              # 16 tém / 199 slovíčok (vrát. Business English)
 │  ├─ data-grammar.js            # 17 tém / 102 otázok
-│  ├─ data-phrases.js            # 11 situácií / 88 fráz
-│  ├─ sw.js                      # service worker (CACHE = 'engli-v1')
+│  ├─ data-phrases.js            # 14 situácií / 112 fráz (vrát. korporátnych)
+│  ├─ data-tenses.js             # 9 časov / 34 otázok / 30 rozprávacích drilov / kontrast
+│  ├─ sw.js                      # service worker (CACHE = 'engli-v2')
 │  ├─ manifest.webmanifest
 │  ├─ icon.svg / icon-192.png / icon-512.png / icon-maskable-512.png / apple-touch-icon.png / og.png
 └─ README.md
@@ -83,11 +85,26 @@ ENG_DATA.phrases = [{ situation: "Small talk", level: "A2", en: "How are you doi
 ```
 `tip` je nepovinný; `en` je unikátne (kľúč `heard`).
 
+**`data-tenses.js`**
+
+```js
+ENG_DATA.tenses = [{ id: "present-simple", name: "Present simple", level: "A1", time: "present"|"past"|"future",
+  summary: "…", when: ["…"], signals: ["every day", …], form: "…", exEn: "…", exSk: "…", trap: "…" }];
+ENG_DATA.contrast = [{ tag: "Present simple", en: "I work in Košice.", sk: "…" }, …]; // 4 riadky
+ENG_DATA.tenseQuestions = [
+  { id: "tq-01", level: "A1", tense: "present-simple", type: "form", q: "She ___ …", options: ["goes","is going","went","has gone"], answer: 0, why: "…" },
+  { id: "tq-03", level: "A1", tense: "present-continuous", type: "situation", sk: "Práve teraz varíš večeru.",
+    options: ["I cook dinner.","I'm cooking dinner.","I cooked dinner.","I've cooked dinner."], answer: 1, why: "…" }
+];
+ENG_DATA.speakingDrills = [{ id: "sp-01", level: "A1", tense: "present-simple", sk: "Povedz, že …", model: "I go to work by bus every day." }];
+```
+`tense` sa musí zhodovať s `tenses[].id` (alebo `"third-conditional"`); `type` je `form` (veta s `___`, 4 možnosti) alebo `situation` (SK situácia → vyber vetu). Otázky sa štatisticky ukladajú pod kľúč `tq:<id>`, drily pod `s:<id>`.
+
 ### Ako pridať obsah
-1. Pridaj záznam do príslušného `data-*.js` (dodrž formát a unikátne `en`).
+1. Pridaj záznam do príslušného `data-*.js` (dodrž formát a unikátne `en` / `id`).
 2. Ak je nová téma/situácia, pridaj ju aj do `vocabTopics` / `phraseSituations`.
-3. Skontroluj dáta (unikátne `en`, `answer` v rozsahu, `___` v otázke, `accept` neprázdne).
-4. Zmeň `CACHE` v `sw.js` (`engli-v1` → `engli-v2`), commitni a pushni – GitHub Actions nasadí web.
+3. Skontroluj dáta (unikátne `en`/`id`, `answer` v rozsahu, `___` v otázke, `accept` neprázdne, `tense` existuje).
+4. Zmeň `CACHE` v `sw.js` (`engli-v2` → `engli-v3`), commitni a pushni – GitHub Actions nasadí web.
 
 ## Lokálne spustenie
 
@@ -107,13 +124,14 @@ Skript cez `gh` vytvorí/vytlačí repo, zapne GitHub Pages (build_type=workflow
 
 ## Testovanie / checklist pri zmene
 
-- [ ] Úvodná obrazovka: denný cieľ, séria, slovo dňa, 4 dlaždice
-- [ ] Slovíčka: zoznam tém → téma → Kartičky (otočenie, Viem/Neviem, opakovanie „neviem“ na konci), Kvíz, Písanie
-- [ ] Gramatika: výber / doplnenie / skladanie vety, spätná väzba s vysvetlením, najlepší výsledok po dokončení
-- [ ] Frázy: sada, Prehrať / Pomaly / Prehrať celú sadu, počítadlo vypočutých
+- [ ] Úvodná obrazovka: denný cieľ, séria, slovo dňa, 4 dlaždice + široká dlaždica Časy
+- [ ] Slovíčka: zoznam tém → téma → Kartičky (otočenie, Viem/Neviem, opakovanie „neviem“ na konci), Kvíz, Písanie; Business English téma (25 slovíčok)
+- [ ] Gramatika: výber / doplnenie / skladanie vety, spätná väzba s vysvetlením, najlepší výsledok po dokončení; CTA „Kedy ktorý čas?“
+- [ ] Časy: 9 kariet (Prítomnosť/Minulosť/Budúcnosť), detail karty, „Precvičiť tento čas“, Rozhodovačka (form aj situácia, správne vysvetlenie, `tq:` štatistika), Rozprávanie (odhalenie vzoru, TTS, Vedel/a som / Ešte nie, SRS)
+- [ ] Frázy: sada, Prehrať / Pomaly / Prehrať celú sadu, počítadlo vypočutých; nové situácie (Korporátna hovorová angličtina, Prezentácie a čísla, Pracovný pohovor)
 - [ ] Počúvanie: Výber významu aj Diktát, automatické prehratie vety
-- [ ] Denný mix: 10 položiek (4 slovíčka + 3 gramatika + 3 počúvanie), C1 = 7 položiek bez počúvania
-- [ ] Prehľad: graf 14 dní, štatistiky, Precvičiť chyby, zmena cieľa, rýchlosť hlasu, reset
-- [ ] Prepnutie úrovne vo hlavičke filtruje všetky sekcie; C1 vypne počúvanie
+- [ ] Denný mix: 10 položiek (4 slovíčka + 3 gramatika/časy + 3 počúvanie), C1 = 7 položiek bez počúvania
+- [ ] Prehľad: graf 14 dní, štatistiky, Rozprávanie (časy) progress, Precvičiť chyby z cvičení (vrátane časov), zmena cieľa, rýchlosť hlasu, reset
+- [ ] Prepnutie úrovne vo hlavičke filtruje všetky sekcie (časové otázky/drily sa pri prázdnej úrovni doplnia); C1 vypne počúvanie
 - [ ] Mobil 390×844 aj desktop: žiadne horizontálne pretečenie, tabbar neskladá obsah
-- [ ] SW: po reloadi `caches.keys()` obsahuje aktuálnu verziu, offline reload funguje
+- [ ] SW: po reloadi `caches.keys()` obsahuje aktuálnu verziu (engli-v2), offline reload funguje

@@ -69,7 +69,7 @@
 
   // ---------- pokrok ----------
   function defaults() {
-    return { v: 1, level: 'all', xp: 0, days: {}, srs: {}, gstat: {}, gdone: {}, heard: {}, rate: 0.9, goal: 50 };
+    return { v: 1, level: 'all', xp: 0, days: {}, srs: {}, gstat: {}, gdone: {}, heard: {}, speak: {}, rate: 0.9, goal: 50 };
   }
   let P;
   try {
@@ -81,6 +81,7 @@
   if (!P.gstat) P.gstat = {};
   if (!P.gdone) P.gdone = {};
   if (!P.heard) P.heard = {};
+  if (!P.speak) P.speak = {};
 
   function save() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(P)); } catch (e) { /* súkromný režim */ }
@@ -125,6 +126,25 @@
     save();
   }
   function masteredCount(words) { return words.filter(w => (P.srs[wk(w)] && P.srs[wk(w)].b || 0) >= 3).length; }
+
+  // rozprávacie drily (Časy) – vlastný SRS
+  function speakingAll() { return (D.speakingDrills || []).filter(d => lvlOk(d.level)); }
+  function spKey(d) { return 's:' + d.id; }
+  function spDue(d) { const s = P.speak[spKey(d)]; return !s || !s.d || s.d <= TODAY(); }
+  function spHit(d, ok) {
+    const key = spKey(d);
+    const st = P.speak[key] || { b: 0, d: null };
+    st.b = ok ? Math.min(7, (st.b || 0) + 1) : 0;
+    st.d = addDaysKey(TODAY(), INTERVALS[st.b] || 0);
+    P.speak[key] = st;
+    save();
+  }
+  function spMastered(list) { return list.filter(d => (P.speak[spKey(d)] && P.speak[spKey(d)].b || 0) >= 3).length; }
+  function tenseLabel(id) {
+    const t = (D.tenses || []).find(x => x.id === id);
+    return t ? t.name : (id === 'third-conditional' ? '3. kondicionál' : '');
+  }
+  function tenseQKey(q) { return 'tq:' + q.id; }
 
   // ---------- TTS ----------
   let voices = [];
@@ -205,7 +225,7 @@
   function navFromRoute(name) {
     if (!name || name === 'home') return 'home';
     if (name === 'slovicka') return 'slovicka';
-    if (name === 'gramatika') return 'gramatika';
+    if (name === 'gramatika' || name === 'casy') return 'gramatika';
     if (name === 'frazy' || name === 'pocuvanie') return 'frazy';
     if (name === 'prehlad') return 'prehlad';
     return '';
@@ -237,6 +257,7 @@
       case 'home': renderHome(); break;
       case 'slovicka': r.args.length ? renderTopic(parseInt(r.args[0], 10)) : renderVocab(); break;
       case 'gramatika': r.args.length ? renderGrammarSet(parseInt(r.args[0], 10)) : renderGrammar(); break;
+      case 'casy': renderTenses(); break;
       case 'frazy': r.args.length ? renderPhraseSit(parseInt(r.args[0], 10)) : renderPhrases(); break;
       case 'pocuvanie': renderListen(); break;
       case 'prehlad': renderStats(); break;
@@ -336,6 +357,12 @@
           <span class="tile-arrow">→</span>
         </a>
       </div>
+
+      <a class="tile tile-wide" href="#/casy">
+        <span class="tile-ico">🧭</span>
+        <span class="tile-body"><b>Časy – kedy ktorý použiť</b><small>Prehľad časov, rozhodovačka zo situácií a rozprávanie nahlas</small></span>
+        <span class="tile-arrow">→</span>
+      </a>
 
       ${wotdHtml}
     `;
@@ -450,6 +477,93 @@
   }
 
   // =========================================================
+  //  ČASY – kedy ktorý čas použiť
+  // =========================================================
+  function renderTenses() {
+    document.title = 'Časy – kedy ktorý použiť – Engli';
+    const tenses = D.tenses || [];
+    let tq = (D.tenseQuestions || []).filter(q => lvlOk(q.level));
+    if (!tq.length) tq = D.tenseQuestions || [];
+    let spAll = speakingAll();
+    if (!spAll.length) spAll = D.speakingDrills || [];
+    const spDueN = spAll.filter(spDue).length;
+    const groups = [
+      { id: 'present', label: 'Prítomnosť' },
+      { id: 'past', label: 'Minulosť' },
+      { id: 'future', label: 'Budúcnosť' }
+    ];
+    const contrast = D.contrast || [];
+
+    const cardHtml = t => {
+      const cnt = (D.tenseQuestions || []).filter(q => q.tense === t.id).length;
+      return `
+      <details class="tense-card">
+        <summary>
+          <span class="tense-head"><b>${esc(t.name)}</b><small>${esc(t.summary)}</small></span>
+          ${levelPill(t.level)}
+          <span class="tense-chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="tense-body">
+          <div class="tense-block"><h4>Kedy ho použiť</h4><ul>${t.when.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></div>
+          <div class="tense-block"><h4>Signálne slová</h4><div class="tense-signals">${t.signals.map(s => '<span class="sig-chip">' + esc(s) + '</span>').join('')}</div></div>
+          <div class="tense-form"><b>Tvar:</b> ${esc(t.form)}</div>
+          <div class="tense-ex">
+            <span class="en">${esc(t.exEn)} <button class="speak-btn" data-speak="${esc(t.exEn)}" aria-label="Prečítať príklad">${ICON.speaker}</button></span>
+            <span class="sk">${esc(t.exSk)}</span>
+          </div>
+          <div class="tense-trap">⚠️ ${esc(t.trap)}</div>
+          ${cnt ? `<button class="btn btn-soft btn-sm" data-tense-quiz="${t.id}">Precvičiť tento čas (${cnt})</button>` : ''}
+        </div>
+      </details>`;
+    };
+
+    app.innerHTML = `
+      ${pageHead('Časy', 'Kedy ktorý čas použiť – pri rozprávaní aj v práci.')}
+
+      ${contrast.length ? `
+      <section class="card four-card">
+        <div class="overline">Jeden nápad, štyri časy</div>
+        <ul class="four-list">
+          ${contrast.map(c => `
+          <li>
+            <span class="four-tag">${esc(c.tag)}</span>
+            <span class="four-en">${esc(c.en)} <button class="speak-btn" data-speak="${esc(c.en)}" aria-label="Prečítať vetu">${ICON.speaker}</button></span>
+            <span class="four-sk">${esc(c.sk)}</span>
+          </li>`).join('')}
+        </ul>
+      </section>` : ''}
+
+      <div class="modes modes-2">
+        <button class="mode-card" data-tq-start>
+          <span class="mode-ico">🧭</span>
+          <span class="mode-body"><b>Rozhodovačka</b><small>${tq.length} situácií – vyber správny čas</small></span>
+        </button>
+        <button class="mode-card" data-sp-start>
+          <span class="mode-ico">🗣️</span>
+          <span class="mode-body"><b>Rozprávanie</b><small>${spDueN ? spDueN + ' na precvičenie' : 'Povedz vety nahlas'}</small></span>
+        </button>
+      </div>
+
+      ${groups.map(g => {
+        const list = tenses.filter(t => t.time === g.id);
+        if (!list.length) return '';
+        return `<div class="time-group"><div class="tense-time">${g.label}</div>${list.map(cardHtml).join('')}</div>`;
+      }).join('')}
+
+      ${tenses.length ? '' : '<div class="card empty"><p>Pre túto úroveň nemáme karty časov. Prepni úroveň na „Všetky úrovne“.</p></div>'}
+    `;
+
+    const tqBtn = $('[data-tq-start]', app);
+    if (tqBtn) tqBtn.addEventListener('click', () => startSession('tensequiz'));
+    const spBtn = $('[data-sp-start]', app);
+    if (spBtn) spBtn.addEventListener('click', () => startSession('speak'));
+    $$('[data-tense-quiz]', app).forEach(b => b.addEventListener('click', e => {
+      e.preventDefault();
+      startSession('tensequiz', { tense: b.dataset.tenseQuiz });
+    }));
+  }
+
+  // =========================================================
   //  GRAMATIKA
   // =========================================================
   function renderGrammar() {
@@ -459,6 +573,11 @@
 
     app.innerHTML = `
       ${pageHead('Gramatika', 'Krátke cvičenia s vysvetlením po každej odpovedi.')}
+      <a class="tense-cta" href="#/casy">
+        <span class="tense-cta-ico">🧭</span>
+        <span class="tense-cta-body"><b>Kedy ktorý čas?</b><small>Prehľad časov, rozhodovačka zo situácií a rozprávanie nahlas</small></span>
+        <span class="tile-arrow">→</span>
+      </a>
       <section class="card progress-card">
         <div class="pc-row"><span>Hotové témy</span><b>${done} / ${sets.length}</b></div>
         <div class="bar"><span style="width:${sets.length ? Math.round(done / sets.length * 100) : 0}%"></span></div>
@@ -632,11 +751,14 @@
     const gDone = gSets.filter(s => P.gdone[s.id]).length;
     const phr = phrasesAll();
     const heard = phr.filter(p => P.heard[pk(p)]).length;
+    const spAll = speakingAll();
+    const spDone = spMastered(spAll);
     let c = 0, w = 0;
     Object.keys(P.gstat).forEach(k => { const g = P.gstat[k]; c += g.c || 0; w += g.w || 0; });
     const acc = (c + w) ? Math.round(c / (c + w) * 100) + ' %' : '—';
     let wrongTotal = 0;
     D.grammar.forEach(s => { if (!lvlOk(s.level)) return; s.questions.forEach((q, qi) => { const gs = P.gstat[gk(s.id, qi)]; if (gs && gs.w > 0) wrongTotal++; }); });
+    (D.tenseQuestions || []).forEach(q => { if (!lvlOk(q.level)) return; const gs = P.gstat[tenseQKey(q)]; if (gs && gs.w > 0) wrongTotal++; });
 
     let days = [];
     for (let k = 13; k >= 0; k--) days.push(addDaysKey(TODAY(), -k));
@@ -660,7 +782,7 @@
         <div class="card stat"><span class="stat-ico">🔥</span><b>${st}</b><span>${dayWord(st)} v sérii</span></div>
         <div class="card stat"><span class="stat-ico">💎</span><b>${P.xp || 0}</b><span>celkovo XP</span></div>
         <div class="card stat"><span class="stat-ico">🃏</span><b>${mastered}<small>/${vAll.length}</small></b><span>zvládnuté slovíčka</span></div>
-        <div class="card stat"><span class="stat-ico">✓</span><b>${acc}</b><span>presnosť v gramatike</span></div>
+        <div class="card stat"><span class="stat-ico">✓</span><b>${acc}</b><span>presnosť vo cvičeniach</span></div>
       </div>
 
       <section class="card chart-card">
@@ -673,9 +795,10 @@
         <div class="prog-line"><div class="pc-row"><span>Slovíčka</span><b>${mastered} / ${vAll.length}</b></div><div class="bar"><span style="width:${vAll.length ? Math.round(mastered / vAll.length * 100) : 0}%"></span></div></div>
         <div class="prog-line"><div class="pc-row"><span>Gramatika</span><b>${gDone} / ${gSets.length} tém</b></div><div class="bar"><span style="width:${gSets.length ? Math.round(gDone / gSets.length * 100) : 0}%"></span></div></div>
         <div class="prog-line"><div class="pc-row"><span>Frázy</span><b>${heard} / ${phr.length}</b></div><div class="bar"><span style="width:${phr.length ? Math.round(heard / phr.length * 100) : 0}%"></span></div></div>
+        <div class="prog-line"><div class="pc-row"><span>Rozprávanie (časy)</span><b>${spDone} / ${spAll.length}</b></div><div class="bar"><span style="width:${spAll.length ? Math.round(spDone / spAll.length * 100) : 0}%"></span></div></div>
       </section>
 
-      ${wrongTotal ? `<button class="btn btn-soft btn-block btn-lg" id="wrongBtn">Precvičiť chyby z gramatiky (${wrongTotal})</button>` : ''}
+      ${wrongTotal ? `<button class="btn btn-soft btn-block btn-lg" id="wrongBtn">Precvičiť chyby z cvičení (${wrongTotal})</button>` : ''}
 
       <section class="card settings">
         <h2 class="card-h">Nastavenia</h2>
@@ -695,7 +818,7 @@
         <button class="btn btn-danger-ghost btn-block" id="resetBtn">Vymazať všetok pokrok</button>
       </section>
 
-      <p class="fineprint">Engli · offline PWA · obsah: ${D.vocab.length} slovíčok, ${D.grammar.length} tém gramatiky, ${D.phrases.length} fráz</p>
+      <p class="fineprint">Engli · offline PWA · obsah: ${D.vocab.length} slovíčok, ${D.grammar.length} tém gramatiky, ${(D.tenses || []).length} časov, ${(D.tenseQuestions || []).length} otázok na časy, ${D.phrases.length} fráz</p>
     `;
 
     const wb = $('#wrongBtn');
@@ -732,7 +855,7 @@
   const KIND_LABEL = {
     cards: 'Kartičky', vquiz: 'Kvíz zo slovíčok', vtype: 'Písanie slovíčok',
     grammar: 'Gramatika', wrong: 'Precvičovanie chýb', listen: 'Počúvanie',
-    dict: 'Diktát', mix: 'Denný mix'
+    dict: 'Diktát', mix: 'Denný mix', tensquiz: 'Rozhodovačka časov', speak: 'Rozprávanie'
   };
 
   function quizOptions(correctSk) {
@@ -767,6 +890,19 @@
       if (!set) return [];
       return set.questions.map((q, qi) => ({ t: 'g', setId: set.id, qi: qi, q: q }));
     }
+    if (kind === 'tensequiz') {
+      let list = (D.tenseQuestions || []).filter(q => lvlOk(q.level));
+      if (!list.length) list = D.tenseQuestions || [];
+      if (arg.tense) list = list.filter(q => q.tense === arg.tense);
+      return shuffle(list).map(q => ({ t: 'tq', q: q }));
+    }
+    if (kind === 'speak') {
+      let all = speakingAll();
+      if (!all.length) all = D.speakingDrills || [];
+      const due = all.filter(spDue);
+      const list = due.length ? shuffle(due) : shuffle(all);
+      return list.slice(0, 10).map(d => ({ t: 'speak', d: d }));
+    }
     if (kind === 'wrong') {
       const items = [];
       D.grammar.forEach(s => {
@@ -777,6 +913,13 @@
           if (gs && gs.w > 0) items.push({ t: 'g', setId: s.id, qi: qi, q: q });
         });
       });
+      if (!arg.setId) {
+        (D.tenseQuestions || []).forEach(q => {
+          if (!lvlOk(q.level)) return;
+          const gs = P.gstat[tenseQKey(q)];
+          if (gs && gs.w > 0) items.push({ t: 'tq', q: q });
+        });
+      }
       return shuffle(items).slice(0, 12);
     }
     if (kind === 'listen') {
@@ -805,6 +948,13 @@
           const gs = P.gstat[gk(s.id, qi)];
           if (gs && gs.w > 0) gWrong.push(it);
         });
+      });
+      (D.tenseQuestions || []).forEach(q => {
+        if (!lvlOk(q.level)) return;
+        const it = { t: 'tq', q: q };
+        gAll.push(it);
+        const gs = P.gstat[tenseQKey(q)];
+        if (gs && gs.w > 0) gWrong.push(it);
       });
       const gSel = shuffle(gWrong).slice(0, 3);
       shuffle(gAll).forEach(it => { if (gSel.length < 3 && gSel.indexOf(it) === -1) gSel.push(it); });
@@ -867,6 +1017,8 @@
     if (it.t === 'vtype') return 'Slovíčka · písanie';
     if (it.t === 'card') return 'Kartička';
     if (it.t === 'g') { const s = SET_BY_ID[it.setId]; return (s ? s.title : 'Gramatika') + ' · gramatika'; }
+    if (it.t === 'tq') return 'Časy · rozhodovačka';
+    if (it.t === 'speak') return 'Rozprávanie';
     if (it.t === 'lquiz') return 'Počúvanie';
     if (it.t === 'ldict') return 'Počúvanie · diktát';
     return '';
@@ -882,6 +1034,10 @@
     } else if (it.t === 'g') {
       const s = SET_BY_ID[it.setId];
       head = `<div class="qhead"><span class="qtype">${esc(itemTypeLabel(it))}</span>${levelPill(s ? s.level : 'B1')}</div>`;
+    } else if (it.t === 'tq') {
+      head = `<div class="qhead"><span class="qtype">${esc(itemTypeLabel(it))}</span>${levelPill(it.q.level)}</div>`;
+    } else if (it.t === 'speak') {
+      head = `<div class="qhead"><span class="qtype">${esc(itemTypeLabel(it))}</span>${levelPill(it.d.level)}</div>`;
     } else {
       head = `<div class="qhead"><span class="qtype">${esc(itemTypeLabel(it))}</span>${levelPill(it.p.level)}</div>`;
     }
@@ -895,6 +1051,8 @@
       else renderGOrderItem(it, qarea, head);
       return;
     }
+    if (it.t === 'tq') { renderTQItem(it, qarea, head); return; }
+    if (it.t === 'speak') { renderSpeakItem(it, qarea, head); return; }
     if (it.t === 'lquiz') { renderLQuizItem(it, qarea, head); return; }
     if (it.t === 'ldict') { renderLDictItem(it, qarea, head); return; }
   }
@@ -906,8 +1064,7 @@
     if (xp) { addXp(xp); session.xp += xp; }
   }
 
-  function gRecord(setId, qi, correct) {
-    const key = gk(setId, qi);
+  function gRecord(key, correct) {
     const g = P.gstat[key] || { c: 0, w: 0 };
     if (correct) { g.c++; if (g.w > 0) g.w--; } else { g.w++; }
     P.gstat[key] = g;
@@ -918,7 +1075,8 @@
     if (session.answered) return;
     session.answered = true;
     const cur = session.items[session.i];
-    if (cur && cur.t === 'g') gRecord(cur.setId, cur.qi, correct);
+    if (cur && cur.t === 'g') gRecord(gk(cur.setId, cur.qi), correct);
+    else if (cur && cur.t === 'tq') gRecord(tenseQKey(cur.q), correct);
     bump(correct, correct ? xp : 0);
     updateChrome();
     const fb = $('#fb');
@@ -1250,6 +1408,77 @@
     }, 350);
   }
 
+  // ---- časy: rozhodovačka (form / situation) ----
+  function renderTQItem(it, qarea, head) {
+    const q = it.q;
+    if (q.type === 'situation') {
+      qarea.innerHTML = `
+        ${head}
+        <div class="qprompt">
+          <p class="qlead">Ktorá veta najlepšie sedí k situácii?</p>
+          <div class="qword qword-long qword-sk">${esc(q.sk)}</div>
+        </div>
+        <div class="opts" role="group" aria-label="Možnosti">
+          ${q.options.map((o, i) => `<button class="opt" data-i="${i}"><span class="opt-key">${i + 1}</span><span>${esc(o)}</span></button>`).join('')}
+        </div>`;
+    } else {
+      qarea.innerHTML = `
+        ${head}
+        <div class="qprompt">
+          <p class="qlead">Ktorý čas patrí do vety?</p>
+          <div class="qsentence">${esc(q.q).replace('___', '<span class="blank">___</span>')}</div>
+        </div>
+        <div class="opts" role="group" aria-label="Možnosti">
+          ${q.options.map((o, i) => `<button class="opt" data-i="${i}"><span class="opt-key">${i + 1}</span><span>${esc(o)}</span></button>`).join('')}
+        </div>`;
+    }
+    const item = { ans: q.answer };
+    wireChoiceOptions(item, qarea, 10, correct => fbGrammarBody(q, correct, q.options[q.answer]));
+  }
+
+  // ---- časy: rozprávanie nahlas ----
+  function renderSpeakItem(it, qarea, head) {
+    const d = it.d;
+    const tLabel = tenseLabel(d.tense);
+    qarea.innerHTML = `
+      ${head}
+      <div class="qprompt">
+        <p class="qlead">Povedz nahlas po anglicky${tLabel ? ' · ' + esc(tLabel) : ''}</p>
+        <div class="qword qword-long qword-sk">${esc(d.sk)}</div>
+      </div>
+      <div id="spAnswer" class="speak-answer hidden"></div>
+      <button class="btn btn-primary btn-block btn-lg" id="revealBtn">Zobraziť vzorovú odpoveď</button>
+      <p class="hint-line">Najprv to povedz nahlas, až potom si over odpoveď.</p>`;
+    const ans = $('#spAnswer', qarea);
+    const reveal = $('#revealBtn', qarea);
+    reveal.addEventListener('click', () => {
+      if (!session || session.answered) return;
+      ans.classList.remove('hidden');
+      ans.innerHTML = `
+        <div class="speak-model">
+          <div class="speak-en">${esc(d.model)} <button class="speak-btn" data-speak="${esc(d.model)}" aria-label="Prečítať vzorovú odpoveď">${ICON.speaker}</button></div>
+          ${d.tip ? `<p class="fb-tip">💡 ${esc(d.tip)}</p>` : ''}
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-ghost btn-lg" id="spNo">Ešte nie</button>
+          <button class="btn btn-primary btn-lg" id="spYes">✓ Vedel/a som</button>
+        </div>`;
+      reveal.style.display = 'none';
+      speak(d.model, false);
+      const finish = ok => {
+        if (!session || session.answered) return;
+        session.answered = true;
+        bump(ok, ok ? 10 : 2);
+        spHit(d, ok);
+        updateChrome();
+        if (!ok && session.items.length < 40) session.items.push({ t: 'speak', d: d });
+        nextItem();
+      };
+      $('#spYes', ans).addEventListener('click', () => finish(true));
+      $('#spNo', ans).addEventListener('click', () => finish(false));
+    });
+  }
+
   // =========================================================
   //  SÚHRN SESSION
   // =========================================================
@@ -1257,6 +1486,9 @@
     const pct = session.total ? Math.round(session.correct / session.total * 100) : 0;
     const emoji = pct >= 90 ? '🏆' : pct >= 70 ? '🎉' : pct >= 50 ? '👍' : '💪';
     const label = KIND_LABEL[session.kind] || 'Cvičenie';
+    const unit = session.kind === 'speak'
+      ? (session.total === 1 ? 'veta' : session.total <= 4 ? 'vety' : 'viet')
+      : (session.total === 1 ? 'otázka' : session.total <= 4 ? 'otázky' : 'otázok');
     const goalDone = todayXp() >= P.goal;
     const headline = pct >= 90 ? 'Perfektné!' : pct >= 70 ? 'Výborne!' : pct >= 50 ? 'Dobrá práca!' : 'Nevadí, ideš ďalej!';
 
@@ -1264,7 +1496,7 @@
       <div class="summary card">
         <div class="sum-emoji">${emoji}</div>
         <h1>${headline}</h1>
-        <p class="muted">${esc(label)} · ${session.total} ${session.total === 1 ? 'otázka' : session.total <= 4 ? 'otázky' : 'otázok'}</p>
+        <p class="muted">${esc(label)} · ${session.total} ${unit}</p>
         <div class="sum-stats">
           <div><b>${session.correct}/${session.total}</b><span>správne</span></div>
           <div><b>${pct} %</b><span>úspešnosť</span></div>
