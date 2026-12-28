@@ -276,9 +276,12 @@
   // =========================================================
   function pickWordOfDay(words) {
     if (!words.length) return null;
+    // slovo dňa vyberáme z pokročilejších úrovní, nech to nie je „house“ každý druhý deň
+    const hard = words.filter(w => w.level === 'B2' || w.level === 'C1');
+    const pool = hard.length ? hard : words;
     let h = 0;
     for (const ch of TODAY()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    return words[h % words.length];
+    return pool[h % pool.length];
   }
 
   function renderHome() {
@@ -318,6 +321,7 @@
       : 'Pre túto úroveň zatiaľ nemáme frázy';
 
     app.innerHTML = `
+      <div class="home">
       <section class="hero">
         <div class="hero-row">
           <div class="hero-text">
@@ -365,6 +369,7 @@
       </a>
 
       ${wotdHtml}
+      </div>
     `;
 
     const mixBtn = $('#mixBtn');
@@ -520,6 +525,7 @@
     app.innerHTML = `
       ${pageHead('Časy', 'Kedy ktorý čas použiť – pri rozprávaní aj v práci.')}
 
+      <div class="tenses-top">
       ${contrast.length ? `
       <section class="card four-card">
         <div class="overline">Jeden nápad, štyri časy</div>
@@ -542,6 +548,7 @@
           <span class="mode-ico">🗣️</span>
           <span class="mode-body"><b>Rozprávanie</b><small>${spDueN ? spDueN + ' na precvičenie' : 'Povedz vety nahlas'}</small></span>
         </button>
+      </div>
       </div>
 
       ${groups.map(g => {
@@ -618,14 +625,18 @@
         <div class="ph-pills">${levelPill(set.level)}<span class="muted small">${set.questions.length} otázok</span></div>
         <h1>${esc(set.title)}</h1>
       </div>
-      <section class="card rule-card">
-        <div class="overline">Pravidlo</div>
-        <p>${esc(set.rule)}</p>
-      </section>
-      ${best ? `<p class="best-line">✓ Najlepší výsledok: <b>${best.best} / ${best.total}</b></p>` : ''}
-      <div class="cta-stack">
-        <button class="btn btn-primary btn-lg btn-block" id="startGrammar">Spustiť cvičenie</button>
-        ${wrong ? `<button class="btn btn-soft btn-block" id="startWrong">Precvičiť chyby z tejto témy (${wrong})</button>` : ''}
+      <div class="set-layout">
+        <div class="set-main">
+          <section class="card rule-card">
+            <div class="overline">Pravidlo</div>
+            <p>${esc(set.rule)}</p>
+          </section>
+          ${best ? `<p class="best-line">✓ Najlepší výsledok: <b>${best.best} / ${best.total}</b></p>` : ''}
+        </div>
+        <div class="cta-stack">
+          <button class="btn btn-primary btn-lg btn-block" id="startGrammar">Spustiť cvičenie</button>
+          ${wrong ? `<button class="btn btn-soft btn-block" id="startWrong">Precvičiť chyby z tejto témy (${wrong})</button>` : ''}
+        </div>
       </div>
     `;
     const sg = $('#startGrammar');
@@ -717,6 +728,7 @@
     const n = phrasesAll().length;
     app.innerHTML = `
       ${pageHead('Počúvanie', 'Vypočuj si anglickú vetu a over si, že jej rozumieš.')}
+      <div class="listen-layout">
       <div class="seg" role="tablist" aria-label="Režim počúvania">
         <button class="seg-btn ${listenMode === 'listen' ? 'active' : ''}" data-mode="listen" role="tab">Výber významu</button>
         <button class="seg-btn ${listenMode === 'dict' ? 'active' : ''}" data-mode="dict" role="tab">Diktát</button>
@@ -731,6 +743,7 @@
         <button class="btn btn-primary btn-lg btn-block" id="listenStart" ${n ? '' : 'disabled'}>Spustiť · 10 fráz</button>
       </section>
       <p class="fineprint">Hlas číta tvoj prehliadač (funkcia „read aloud“). Ak nič nepočuješ, skontroluj hlasitosť alebo skús iný prehliadač.</p>
+      </div>
     `;
     $$('.seg-btn', app).forEach(b => b.addEventListener('click', () => {
       listenMode = b.dataset.mode;
@@ -790,6 +803,9 @@
         <div class="chart">${barsHtml}</div>
       </section>
 
+      ${wrongTotal ? `<button class="btn btn-soft btn-block btn-lg" id="wrongBtn">Precvičiť chyby z cvičení (${wrongTotal})</button>` : ''}
+
+      <div class="stats-cols">
       <section class="card">
         <h2 class="card-h">Pokrok podľa sekcií</h2>
         <div class="prog-line"><div class="pc-row"><span>Slovíčka</span><b>${mastered} / ${vAll.length}</b></div><div class="bar"><span style="width:${vAll.length ? Math.round(mastered / vAll.length * 100) : 0}%"></span></div></div>
@@ -797,8 +813,6 @@
         <div class="prog-line"><div class="pc-row"><span>Frázy</span><b>${heard} / ${phr.length}</b></div><div class="bar"><span style="width:${phr.length ? Math.round(heard / phr.length * 100) : 0}%"></span></div></div>
         <div class="prog-line"><div class="pc-row"><span>Rozprávanie (časy)</span><b>${spDone} / ${spAll.length}</b></div><div class="bar"><span style="width:${spAll.length ? Math.round(spDone / spAll.length * 100) : 0}%"></span></div></div>
       </section>
-
-      ${wrongTotal ? `<button class="btn btn-soft btn-block btn-lg" id="wrongBtn">Precvičiť chyby z cvičení (${wrongTotal})</button>` : ''}
 
       <section class="card settings">
         <h2 class="card-h">Nastavenia</h2>
@@ -817,6 +831,7 @@
         </div>
         <button class="btn btn-danger-ghost btn-block" id="resetBtn">Vymazať všetok pokrok</button>
       </section>
+      </div>
 
       <p class="fineprint">Engli · offline PWA · obsah: ${D.vocab.length} slovíčok, ${D.grammar.length} tém gramatiky, ${(D.tenses || []).length} časov, ${(D.tenseQuestions || []).length} otázok na časy, ${D.phrases.length} fráz</p>
     `;

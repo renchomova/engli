@@ -1,4 +1,4 @@
-/* Engli – gramatika (17 tém, 102 otázok, úrovne A1–C1)
+/* Engli – gramatika (23 tém, 138 otázok, úrovne A1–C1)
    Typy otázok:
    - choice: { type, q, options[], answer (index), why }
    - fill:   { type, q (obsahuje ___), hint, accept[], why }
@@ -242,6 +242,90 @@ ENG_DATA.grammar = [
       { type: "choice", q: "Under no circumstances ___ leave the building.", options: ["you should", "should you", "you must", "do you"], answer: 1, why: "Po „Under no circumstances“ je inverzia: should you." },
       { type: "fill", q: "Little ___ she know that she was right.", hint: "do", accept: ["did"], why: "Po „Little“ nasleduje otázkový slovosled s did: Little did she know." },
       { type: "order", sk: "Nikdy som nič také nevidel.", answer: "Never have I seen anything like that.", why: "Po „Never“ na začiatku: have + podmet + príčastie." }
+    ]
+  },
+  {
+    id: "causative",
+    title: "Causative: have / get something done",
+    level: "B2",
+    rule: "Keď niečo dáš urobiť niekomu inému (nie sám): have / get + predmet + 3. tvar (I had my car repaired). Otázka a zápor používajú do / does / did s have: Where did you have your hair cut?",
+    questions: [
+      { type: "choice", q: "I ___ my car repaired last week.", options: ["had", "made", "did", "have"], answer: 0, why: "Causative v minulosti: had + predmet + 3. tvar (repaired)." },
+      { type: "fill", q: "She ___ her hair done before the wedding.", hint: "have", accept: ["had"], why: "Minulosť: had + predmet + 3. tvar (done)." },
+      { type: "choice", q: "We need to ___ the roof fixed before winter.", options: ["have", "make", "do", "take"], answer: 0, why: "have + predmet + 3. tvar (fixed) = dať niečo urobiť." },
+      { type: "fill", q: "Where did you ___ your phone repaired?", hint: "have", accept: ["have"], why: "Otázka v minulosti: did + you + have + predmet + 3. tvar." },
+      { type: "choice", q: "He got his suit ___ for the interview.", options: ["clean", "cleaned", "cleaning", "to clean"], answer: 1, why: "get + predmet + 3. tvar: got his suit cleaned." },
+      { type: "order", sk: "Dala som si opraviť počítač.", answer: "I had my computer repaired.", why: "had + my computer + repaired (3. tvar)." }
+    ]
+  },
+  {
+    id: "modals-past",
+    title: "Modálne slovesá v minulosti",
+    level: "B2",
+    rule: "must have + 3. tvar – určite sa stalo; can't have – určite sa nestalo; might / may have – možno sa stalo; should have – mal som (ale neurobil); needn't have – nemusel som (a predsa som).",
+    questions: [
+      { type: "choice", q: "The lights are on – she ___ home.", options: ["must be", "must have been", "should have been", "can't have been"], answer: 1, why: "Určitý záver o minulosti: must have been." },
+      { type: "choice", q: "He ___ the news – he looks so happy.", options: ["must heard", "must have heard", "should hear", "can't have heard"], answer: 1, why: "must have + 3. tvar (heard)." },
+      { type: "fill", q: "You ___ have told me earlier – I could have helped.", hint: "should", accept: ["should"], why: "Výčitka: should have + 3. tvar (told)." },
+      { type: "choice", q: "It ___ have been John – he's in London today.", options: ["must", "can't", "should", "may"], answer: 1, why: "Určité popretie v minulosti: can't have + 3. tvar." },
+      { type: "fill", q: "You ___ have waited for me – I had my own key.", hint: "needn't", accept: ["needn't", "need not"], why: "needn't have + 3. tvar = nemusel si (a predsa si)." },
+      { type: "order", sk: "Mal si mi zavolať skôr.", answer: "You should have called me earlier.", why: "should have + 3. tvar (called)." }
+    ]
+  },
+  {
+    id: "mixed-conditionals",
+    title: "Mixed conditionals",
+    level: "C1",
+    rule: "Miešame časy podľa toho, čo je minulosť a čo prítomnosť: If I had taken the job (minulosť), I would be living in London now (prítomnosť). If I had more staff (prítomnosť), we wouldn't be behind schedule.",
+    questions: [
+      { type: "choice", q: "If I had taken that job, I ___ in London now.", options: ["would be living", "will live", "lived", "had lived"], answer: 0, why: "Minulá podmienka (had taken) + prítomný výsledok (now) → would be living." },
+      { type: "fill", q: "If she ___ more careful, she wouldn't have made that mistake.", hint: "be", accept: ["had been"], why: "Minulá podmienka → if + past perfect (had been)." },
+      { type: "choice", q: "If he hadn't missed the flight, he ___ at the meeting right now.", options: ["would be sitting", "would have sat", "will sit", "sat"], answer: 0, why: "Minulosť + prítomnosť (right now) → would be sitting." },
+      { type: "fill", q: "If I ___ my leg, I would be skiing with you today.", hint: "not / break", accept: ["hadn't broken", "had not broken"], why: "Minulá podmienka: if + past perfect (hadn't broken)." },
+      { type: "choice", q: "If we ___ more staff, we wouldn't be so behind schedule.", options: ["had", "have", "had had", "would have"], answer: 0, why: "Prítomná podmienka (sme pozadu teraz) → if + past simple (had)." },
+      { type: "order", sk: "Keby si bol včera prišiel, sedel by si tu teraz s nami.", answer: "If you had come yesterday, you would be sitting here with us now.", why: "Minulosť (had come) + prítomnosť (would be sitting now)." }
+    ]
+  },
+  {
+    id: "participle-clauses",
+    title: "Participle clauses",
+    level: "C1",
+    rule: "Zúžené vedľajšie vety: -ing pre aktívny dej (Waiting for the bus, I saw…), 3. tvar pre trpný (Written in 1920, the novel…), having + 3. tvar pre dej, ktorý sa stal skôr (Having finished the report, she went home).",
+    questions: [
+      { type: "choice", q: "___ the report, she went home.", options: ["Finishing", "Having finished", "Finished", "To finish"], answer: 1, why: "Dej sa stal pred odchodom domov → having + 3. tvar." },
+      { type: "fill", q: "___ in 1920, the novel is still popular.", hint: "write", accept: ["Written"], why: "Trpný dej → 3. tvar (Written)." },
+      { type: "choice", q: "___ for the bus, I saw an old friend.", options: ["Waiting", "Waited", "To wait", "Having waited"], answer: 0, why: "Súbežný aktívny dej → -ing (Waiting)." },
+      { type: "fill", q: "___ what to say, she just smiled.", hint: "not / know", accept: ["Not knowing"], why: "Zápor particípiálnej vety: Not knowing…" },
+      { type: "choice", q: "The money ___ at the bank was never found.", options: ["steal", "stolen", "stealing", "stole"], answer: 1, why: "Trpné príčastie ako prívlastok: money stolen at the bank." },
+      { type: "order", sk: "Keďže nemal peniaze, nemohol si nič kúpiť.", answer: "Having no money, he couldn't buy anything.", why: "-ing forma vyjadruje príčinu (Having no money…)." }
+    ]
+  },
+  {
+    id: "subjunctive",
+    title: "Subjunctive a formálne štruktúry",
+    level: "C1",
+    rule: "Po suggest, recommend, demand, insist a po it's essential / important + that nasleduje základný tvar pre všetky osoby (I suggest that he go…, It's essential that she be…). Po it's time a I'd rather + podmet nasleduje minulý čas (It's time we left, I'd rather you didn't…).",
+    questions: [
+      { type: "choice", q: "I suggest that he ___ to the client first.", options: ["speaks", "speak", "speaking", "spoke"], answer: 1, why: "Po suggest that nasleduje základný tvar (speak) – subjunktív." },
+      { type: "fill", q: "It's essential that every employee ___ aware of the policy.", hint: "be", accept: ["be"], why: "It's essential that + subjunktív (be)." },
+      { type: "choice", q: "The manager insisted that the meeting ___ postponed.", options: ["is", "be", "was", "being"], answer: 1, why: "Insist that + základný tvar (be postponed)." },
+      { type: "fill", q: "It's time we ___ – the meeting starts in ten minutes.", hint: "leave", accept: ["left"], why: "It's time + podmet + past simple (left)." },
+      { type: "choice", q: "I'd rather you ___ tell anyone about this.", options: ["don't", "didn't", "won't", "not"], answer: 1, why: "I'd rather + podmet + past simple (didn't tell)." },
+      { type: "order", sk: "Navrhujem, aby sme to odložili.", answer: "I suggest that we postpone it.", why: "Po suggest that + základný tvar (postpone)." }
+    ]
+  },
+  {
+    id: "linking-words",
+    title: "Linking words – nadväzovanie",
+    level: "B2",
+    rule: "however / nevertheless – avšak, napriek tomu; whereas – kým, zatiaľ čo (kontrast dvoch faktov); therefore / consequently / hence – preto, následne; moreover / furthermore – navyše; despite / in spite of + podstatné meno alebo -ing; although / even though + veta.",
+    questions: [
+      { type: "choice", q: "The product is cheap; ___, its quality is poor.", options: ["however", "therefore", "moreover", "whereas"], answer: 0, why: "Kontrast medzi dvoma vetami → however (= avšak)." },
+      { type: "fill", q: "___ the bad weather, the event went ahead.", hint: "despite / although", accept: ["despite", "in spite of"], why: "Po despite nasleduje podstatné meno (the bad weather)." },
+      { type: "choice", q: "Sales rose by 10 %; ___, profits fell.", options: ["whereas", "therefore", "moreover", "hence"], answer: 0, why: "Kontrast dvoch faktov → whereas (= kým, zatiaľ čo)." },
+      { type: "fill", q: "The road was closed; ___, we had to take a detour.", hint: "therefore / although", accept: ["therefore", "consequently", "hence"], why: "Dôsledok → therefore / consequently / hence." },
+      { type: "choice", q: "___ it was late, she kept working.", options: ["Although", "Despite", "However", "Therefore"], answer: 0, why: "Pred vetou (it was late) stojí although; despite by potreboval podstatné meno." },
+      { type: "order", sk: "Produkt je drahý, ale napriek tomu sa dobre predáva.", answer: "The product is expensive; nevertheless, it sells well.", why: "Formálny kontrast → nevertheless (= napriek tomu)." }
     ]
   }
 ];

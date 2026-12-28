@@ -8,10 +8,10 @@ Statická PWA na učenie angličtiny (bez backendu, bez závislostí). Funguje o
 
 | Sekcia | Čo obsahuje |
 |---|---|
-| **Slovíčka** | 16 tém, 199 slovíčok (A1–C1) vrátane **Business English** (korporátna slovná zásoba) – slovenský preklad, slovný druh, príkladová veta. Režimy: **Kartičky** (SRS opakovanie), **Kvíz** (EN → SK, 4 možnosti), **Písanie** (SK → EN). |
-| **Gramatika** | 17 tém, 102 otázok (A1–C1). Tri typy cvičení: **výber možnosti**, **doplnenie slova**, **skladanie vety** z tokenov. Po každej odpovedi vysvetlenie po slovensky; téma má zhrnuté pravidlo. |
-| **Časy** | 9 kariet časov (present simple/continuous, present perfect (continuous), past simple/continuous/perfect, will, going to) s vysvetlením *kedy*, signálnymi slovami, tvarom, príkladom a častou chybou. **Rozhodovačka** (34 otázok: 26 viet na doplnenie + 8 situácií SK → EN veta) trénuje výber správneho času. **Rozprávanie** (30 drilov: povedz nahlas po anglicky → vzorová odpoveď + TTS, vlastný SRS). Vizuálne porovnanie „Jeden nápad, štyri časy“. |
-| **Frázy** | 14 situácií, 112 fráz (A2–B2) vrátane **Korporátnej hovorovej angličtiny, Prezentácií a čísel a Pracovného pohovoru** – preklad, tipy, hlasné čítanie (Prehrať / Pomaly / Prehrať celú sadu). |
+| **Slovíčka** | 24 tém, 325 slovíčok (A1–C1) – **pokročilé a business témy sú na začiatku, základy (Základy, Rodina, Jedlo…) na konci**. Obsahuje Business English (25), Business English II – leadership (18), Financie a ekonomika (16), Marketing a obchod (16), HR a nábor (14), Pokročilé kolokácie (16), Akademická angličtina (16), Idiómy II (15), Nuansy a synonymá (15). Ku každému slovíčku preklad, slovný druh a príkladová veta. Režimy: **Kartičky** (SRS), **Kvíz** (EN → SK), **Písanie** (SK → EN). |
+| **Gramatika** | 23 tém, 138 otázok (A1–C1). Pôvodné témy + nové pokročilé: **Causative (have/get something done), Modálne slovesá v minulosti, Mixed conditionals, Participle clauses, Subjunctive a formálne štruktúry, Linking words**. Tri typy cvičení: **výber možnosti**, **doplnenie slova**, **skladanie vety** z tokenov. Po každej odpovedi vysvetlenie po slovensky; téma má zhrnuté pravidlo. |
+| **Časy** | 10 kariet časov (present simple/continuous, present perfect (continuous), past simple/continuous/perfect, will, going to, **future perfect & continuous**) s vysvetlením *kedy*, signálnymi slovami, tvarom, príkladom a častou chybou. **Rozhodovačka** (42 otázok: 32 viet na doplnenie + 10 situácií SK → EN veta, vrátane C1 mixed conditionals a future perfect) trénuje výber správneho času. **Rozprávanie** (42 drilov: povedz nahlas po anglicky → vzorová odpoveď + TTS, vlastný SRS). Vizuálne porovnanie „Jeden nápad, štyri časy“. |
+| **Frázy** | 17 situácií, 136 fráz (A2–B2/C1) – business a pokročilé prvé: Korporátna hovorová angličtina, Stratégia a projekty, Feedback a leadership, Vyjednávanie a kompromisy, Prezentácie a čísla, Pracovný pohovor, Formálne e-maily, Práca a meetingy… Preklad, tipy, hlasné čítanie (Prehrať / Pomaly / Prehrať celú sadu). |
 | **Počúvanie** | 2 režimy nad frázami: **Výber významu** (vypočuj vetu → vyber preklad) a **Diktát** (vypočuj → napíš vetu). Hlas číta prehliadač (Web Speech API, en-US). |
 | **Denný mix** | 10 otázok: 4× slovíčka (prednostne tie, ktoré sú na opakovanie) + 3× gramatika/časy (prednostne chyby) + 3× počúvanie. |
 | **Prehľad** | Séria dní (streak), celkové XP, 14-dňový graf aktivity, pokrok po sekciách (vrátane rozprávania), presnosť vo cvičeniach, precvičenie chýb, nastavenia (denný cieľ 30/50/80 XP, rýchlosť hlasu, reset pokroku). |
@@ -26,8 +26,9 @@ Statická PWA na učenie angličtiny (bez backendu, bez závislostí). Funguje o
 - **XP** – kartička „viem“ +5 („neviem“ +1), kvíz/písanie/gramatika/rozhodovačka +10, diktát +15, rozprávanie „vedel/a“ +10 („ešte nie“ +2). Denný cieľ = 30/50/80 XP (default 50). Séria dní sa počíta, ak je deň splnený; dnešný nesplnený deň sériu nepretrhne, kým neuplynie.
 - **Štatistiky** – `days` (XP po dňoch), `srs` (karty), `gstat` (správne/chyby na otázku; gramatika aj `tq:<id>` otázky z časov), `gdone` (najlepší výsledok témy), `heard` (vypočuté frázy), `speak` (rozprávacie drily).
 - **Klávesnica v cvičení** – `1–4` výber možnosti, `Enter` skontrolovať / ďalej, `medzerník` otočiť kartičku, `Esc` ukončiť cvičenie.
-- **Offline** – service worker `sw.js` (network-first s obídením HTTP cache, fallback na cache). **Pri každej zmene webu zvyš `CACHE` v `sw.js`** (napr. `engli-v2` → `engli-v3`), inak by staré cache mohli prežiť.
+- **Offline** – service worker `sw.js` (network-first s obídením HTTP cache, fallback na cache). **Pri každej zmene webu zvyš `CACHE` v `sw.js`** (napr. `engli-v3` → `engli-v4`), inak by staré cache mohli prežiť.
 - **Téma** – svetlá/tmavá podľa `prefers-color-scheme`, rešpektuje `prefers-reduced-motion`, safe-area insets pre iPhone, dotykové ciele ≥ 44 px.
+- **Responzívny layout** – mobil 1 stĺpec; ≥ 640 px 4 dlaždice a 4 štatistiky v rade; ≥ 700 px 2-stĺpcové zoznamy (témy, gramatika, frázy, slová, karty časov), 2-stĺpcové frázy a Časy; ≥ 900 px 2-stĺpcový detail témy (pravidlo | tlačidlá), Časy (porovnanie | Rozhodovačka/Rozprávanie), Prehľad (pokrok | nastavenia), Počúvanie centrované na 760 px; ≥ 1000 px úvod ako grid (hero vľavo, slovo dňa + Časy vpravo, 4 dlaždice pod tým), väčšia typografia; ≥ 1180 px 3-stĺpcové zoznamy. Plátno sa na veľkých obrazovkách využije do `--page-max: 1240px`; hlavička je zarovnaná s obsahom. Runner cvičenia má na desktope 780 px.
 - **PWA** – `manifest.webmanifest` (ikony 192/512/maskable, shortcuts na Slovíčka/Gramatiku/Počúvanie), `apple-touch-icon.png`, `icon.svg`, `og.png` (1200×630).
 
 ## Štruktúra
@@ -40,11 +41,11 @@ engli/
 │  ├─ index.html                 # shell, hlavička (séria + úroveň), spodná navigácia
 │  ├─ style.css                  # tokeny, komponenty, responzivita, tmavá téma
 │  ├─ app.js                     # router, views, SRS, XP, session engine, TTS
-│  ├─ data-vocab.js              # 16 tém / 199 slovíčok (vrát. Business English)
-│  ├─ data-grammar.js            # 17 tém / 102 otázok
-│  ├─ data-phrases.js            # 14 situácií / 112 fráz (vrát. korporátnych)
-│  ├─ data-tenses.js             # 9 časov / 34 otázok / 30 rozprávacích drilov / kontrast
-│  ├─ sw.js                      # service worker (CACHE = 'engli-v2')
+│  ├─ data-vocab.js              # 24 tém / 325 slovíčok (pokročilé a business hore, základy dole)
+│  ├─ data-grammar.js            # 23 tém / 138 otázok (vrát. pokročilých C1 štruktúr)
+│  ├─ data-phrases.js            # 17 situácií / 136 fráz (vrát. korporátnych a vyjednávania)
+│  ├─ data-tenses.js             # 10 časov / 42 otázok / 42 rozprávacích drilov / kontrast
+│  ├─ sw.js                      # service worker (CACHE = 'engli-v3')
 │  ├─ manifest.webmanifest
 │  ├─ icon.svg / icon-192.png / icon-512.png / icon-maskable-512.png / apple-touch-icon.png / og.png
 └─ README.md
@@ -104,7 +105,7 @@ ENG_DATA.speakingDrills = [{ id: "sp-01", level: "A1", tense: "present-simple", 
 1. Pridaj záznam do príslušného `data-*.js` (dodrž formát a unikátne `en` / `id`).
 2. Ak je nová téma/situácia, pridaj ju aj do `vocabTopics` / `phraseSituations`.
 3. Skontroluj dáta (unikátne `en`/`id`, `answer` v rozsahu, `___` v otázke, `accept` neprázdne, `tense` existuje).
-4. Zmeň `CACHE` v `sw.js` (`engli-v2` → `engli-v3`), commitni a pushni – GitHub Actions nasadí web.
+4. Zmeň `CACHE` v `sw.js` (`engli-v3` → `engli-v4`), commitni a pushni – GitHub Actions nasadí web.
 
 ## Lokálne spustenie
 
@@ -124,14 +125,14 @@ Skript cez `gh` vytvorí/vytlačí repo, zapne GitHub Pages (build_type=workflow
 
 ## Testovanie / checklist pri zmene
 
-- [ ] Úvodná obrazovka: denný cieľ, séria, slovo dňa, 4 dlaždice + široká dlaždica Časy
-- [ ] Slovíčka: zoznam tém → téma → Kartičky (otočenie, Viem/Neviem, opakovanie „neviem“ na konci), Kvíz, Písanie; Business English téma (25 slovíčok)
-- [ ] Gramatika: výber / doplnenie / skladanie vety, spätná väzba s vysvetlením, najlepší výsledok po dokončení; CTA „Kedy ktorý čas?“
-- [ ] Časy: 9 kariet (Prítomnosť/Minulosť/Budúcnosť), detail karty, „Precvičiť tento čas“, Rozhodovačka (form aj situácia, správne vysvetlenie, `tq:` štatistika), Rozprávanie (odhalenie vzoru, TTS, Vedel/a som / Ešte nie, SRS)
-- [ ] Frázy: sada, Prehrať / Pomaly / Prehrať celú sadu, počítadlo vypočutých; nové situácie (Korporátna hovorová angličtina, Prezentácie a čísla, Pracovný pohovor)
+- [ ] Úvodná obrazovka: denný cieľ, séria, slovo dňa (prednostne B2/C1), 4 dlaždice + široká dlaždica Časy
+- [ ] Slovíčka: zoznam tém (pokročilé/business hore, Základy a Rodina dole) → téma → Kartičky (otočenie, Viem/Neviem, opakovanie „neviem“ na konci), Kvíz, Písanie; nové témy (Business English II, Financie, Marketing, HR, Kolokácie, Akademická angličtina, Idiómy II, Nuansy)
+- [ ] Gramatika: výber / doplnenie / skladanie vety, spätná väzba s vysvetlením, najlepší výsledok po dokončení; CTA „Kedy ktorý čas?“; nové B2/C1 témy (Causative, Modálne slovesá v minulosti, Mixed conditionals, Participle clauses, Subjunctive, Linking words)
+- [ ] Časy: 10 kariet (Prítomnosť/Minulosť/Budúcnosť), detail karty, „Precvičiť tento čas“, Rozhodovačka 42 otázok (form aj situácia, vysvetlenie, `tq:` štatistika), Rozprávanie 42 drilov (odhalenie vzoru, TTS, Vedel/a som / Ešte nie, SRS)
+- [ ] Frázy: sada, Prehrať / Pomaly / Prehrať celú sadu, počítadlo vypočutých; nové situácie (Stratégia a projekty, Feedback a leadership, Vyjednávanie a kompromisy)
 - [ ] Počúvanie: Výber významu aj Diktát, automatické prehratie vety
 - [ ] Denný mix: 10 položiek (4 slovíčka + 3 gramatika/časy + 3 počúvanie), C1 = 7 položiek bez počúvania
 - [ ] Prehľad: graf 14 dní, štatistiky, Rozprávanie (časy) progress, Precvičiť chyby z cvičení (vrátane časov), zmena cieľa, rýchlosť hlasu, reset
 - [ ] Prepnutie úrovne vo hlavičke filtruje všetky sekcie (časové otázky/drily sa pri prázdnej úrovni doplnia); C1 vypne počúvanie
-- [ ] Mobil 390×844 aj desktop: žiadne horizontálne pretečenie, tabbar neskladá obsah
-- [ ] SW: po reloadi `caches.keys()` obsahuje aktuálnu verziu (engli-v2), offline reload funguje
+- [ ] Responzivita: 390×844 mobil 1 stĺpec / 2 dlaždice; 768×1024 tablet 4 dlaždice, 2-stĺpcové zoznamy a Časy; 1280×900 desktop úvod v gride (hero | slovo dňa + Časy), 3-stĺpcové zoznamy, 2-stĺpcový Prehľad; nikde `scrollWidth > innerWidth`
+- [ ] SW: po reloadi `caches.keys()` obsahuje aktuálnu verziu (engli-v3), offline reload funguje

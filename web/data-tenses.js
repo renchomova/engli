@@ -1,4 +1,4 @@
-/* Engli – Časy (kedy ktorý čas použiť): 9 kariet časov, 34 otázok, 30 rozprávacích drilov
+/* Engli – Časy (kedy ktorý čas použiť): 10 kariet časov, 42 otázok, 42 rozprávacích drilov
    + vizuálne porovnanie „jeden nápad, štyri časy“ */
 window.ENG_DATA = window.ENG_DATA || {};
 
@@ -156,6 +156,23 @@ ENG_DATA.tenses = [
     exEn: "We're going to hire two more people next quarter.",
     exSk: "V budúcom kvartáli prijmeme dvoch ďalších ľudí.",
     trap: "Častá chyba: ❌ Look at those clouds – it will rain. → ✅ It's going to rain. Pri dôkaze, ktorý vidíš, použi going to."
+  },
+  {
+    id: "future-perfect",
+    name: "Future perfect & continuous",
+    level: "B2",
+    time: "future",
+    summary: "do budúcna dokončené alebo práve prebiehajúce",
+    when: [
+      "Future perfect: dej bude hotový pred určitým bodom v budúcnosti: By Friday I will have finished the report.",
+      "Future continuous: dej bude práve prebiehať v určitom čase v budúcnosti: This time tomorrow I'll be flying to London.",
+      "Často s by, by the time, this time next week a s for + dĺžka"
+    ],
+    signals: ["by", "by the time", "by Friday", "this time tomorrow", "this time next week", "for + dĺžka"],
+    form: "will have + 3. tvar (I'll have done) · will be + sloveso s -ing (I'll be working)",
+    exEn: "By Friday, we'll have sent the proposal.",
+    exSk: "Do piatku budeme mať odoslanú ponuku.",
+    trap: "Častá chyba: ❌ Till Friday I will finish it. → ✅ By Friday I will have finished it. „By“ + budúce dokončenie si žiada will have + 3. tvar."
   }
 ];
 
@@ -207,7 +224,16 @@ ENG_DATA.tenseQuestions = [
   { id: "tq-31", level: "B2", tense: "present-perfect-continuous", type: "form", q: "How long ___ you ___ for this company?", options: ["do … work", "have … been working", "did … work", "are … working"], answer: 1, why: "„How long“ + trvanie do teraz → present perfect continuous." },
   { id: "tq-32", level: "B2", tense: "present-perfect-continuous", type: "form", q: "I'm sorry I'm late – I ___ for the bus for twenty minutes.", options: ["wait", "am waiting", "have been waiting", "waited"], answer: 2, why: "Trvá do teraz a stále → present perfect continuous." },
   { id: "tq-33", level: "B2", tense: "past-perfect", type: "form", q: "She was out of breath because she ___.", options: ["ran", "runs", "had been running", "has been running"], answer: 2, why: "Príčina pred minulým dejom → past perfect continuous (had been running)." },
-  { id: "tq-34", level: "B2", tense: "past-perfect", type: "form", q: "When I got to the office, everyone ___ home.", options: ["went", "has gone", "had gone", "goes"], answer: 2, why: "Dej pred príchodom → past perfect (had gone)." }
+  { id: "tq-34", level: "B2", tense: "past-perfect", type: "form", q: "When I got to the office, everyone ___ home.", options: ["went", "has gone", "had gone", "goes"], answer: 2, why: "Dej pred príchodom → past perfect (had gone)." },
+  // B2–C1 – zložené budúce časy a mixed conditionals
+  { id: "tq-35", level: "B2", tense: "future-perfect", type: "form", q: "By the end of the month, we ___ the new website.", options: ["launch", "will launch", "will have launched", "have launched"], answer: 2, why: "„By the end of the month“ → dej bude dokončený do toho času → future perfect." },
+  { id: "tq-36", level: "B2", tense: "future-perfect", type: "form", q: "Don't worry – I ___ the report by Friday.", options: ["will finish", "will have finished", "finish", "have finished"], answer: 1, why: "By Friday → future perfect (will have finished)." },
+  { id: "tq-37", level: "B2", tense: "future-perfect", type: "form", q: "This time tomorrow, I ___ to London.", options: ["fly", "am flying", "will be flying", "will fly"], answer: 2, why: "„This time tomorrow“ = dej bude prebiehať → future continuous (will be flying)." },
+  { id: "tq-38", level: "C1", tense: "future-perfect", type: "form", q: "By next June, she ___ at the company for ten years.", options: ["will work", "will be working", "will have been working", "works"], answer: 2, why: "Trvanie „for ten years“ do bodu v budúcnosti → future perfect continuous." },
+  { id: "tq-39", level: "C1", tense: "third-conditional", type: "situation", sk: "Keby si bol prijal tú ponuku, teraz by si pracoval v Londýne.", options: ["If you accepted that offer, you would work in London now.", "If you had accepted that offer, you would be working in London now.", "If you had accepted that offer, you will work in London now.", "If you accept that offer, you would have worked in London now."], answer: 1, why: "Minulá podmienka (had accepted) + prítomný výsledok (would be working now) → mixed conditional." },
+  { id: "tq-40", level: "C1", tense: "third-conditional", type: "form", q: "If we ___ more time, we would have finished yesterday.", options: ["had", "have", "had had", "would have"], answer: 2, why: "Minulá podmienka → if + past perfect (had had)." },
+  { id: "tq-41", level: "B2", tense: "future-perfect", type: "form", q: "At this time next week, we ___ on a beach.", options: ["will lie", "will be lying", "lie", "will have lain"], answer: 1, why: "This time next week = prebiehajúci dej v budúcnosti → future continuous." },
+  { id: "tq-42", level: "C1", tense: "past-perfect", type: "situation", sk: "Bol unavený, pretože celú noc pracoval.", options: ["He was tired because he worked all night.", "He was tired because he had been working all night.", "He was tired because he has been working all night.", "He was tired because he works all night."], answer: 1, why: "Príčina pred minulým dejom a trvanie → past perfect continuous (had been working)." }
 ];
 
 /* Rozprávacie drily: slovenská inštrukcia → povedz nahlas po anglicky → vzorová odpoveď + TTS */
@@ -241,5 +267,17 @@ ENG_DATA.speakingDrills = [
   { id: "sp-27", level: "B2", tense: "past-simple", sk: "Povedz, že minulý mesiac ste prekročili cieľ o 12 %.", model: "Last month we exceeded the target by 12%." },
   { id: "sp-28", level: "B2", tense: "future-will", sk: "Povedz, že mu pošlem súhrn do konca dňa.", model: "I'll send him a summary by the end of the day." },
   { id: "sp-29", level: "B2", tense: "future-going-to", sk: "Povedz, že v budúcom kvartáli spustíme novú kampaň (je to už naplánované).", model: "We're going to launch a new campaign next quarter." },
-  { id: "sp-30", level: "B2", tense: "present-perfect-continuous", sk: "Povedz, že na tom projekte pracuješ od januára.", model: "I've been working on that project since January." }
+  { id: "sp-30", level: "B2", tense: "present-perfect-continuous", sk: "Povedz, že na tom projekte pracuješ od januára.", model: "I've been working on that project since January." },
+  { id: "sp-31", level: "B2", tense: "future-perfect", sk: "Povedz, že do piatku budeš mať dokončenú tú správu.", model: "I'll have finished the report by Friday." },
+  { id: "sp-32", level: "B2", tense: "future-perfect", sk: "Povedz, že do konca týždňa budeme mať podpísanú zmluvu.", model: "We'll have signed the contract by the end of the week." },
+  { id: "sp-33", level: "B2", tense: "future-perfect", sk: "Povedz, že zajtra touto dobou budeš sedieť na porade.", model: "This time tomorrow, I'll be sitting in a meeting." },
+  { id: "sp-34", level: "B2", tense: "future-perfect", sk: "Povedz, že do konca roka budeš v tejto firme pracovať päť rokov.", model: "By the end of the year, I'll have been working at this company for five years." },
+  { id: "sp-35", level: "C1", tense: "third-conditional", sk: "Povedz, že keby si bol prijal tú ponuku, teraz by si pracoval v zahraničí.", model: "If I had taken that offer, I'd be working abroad now." },
+  { id: "sp-36", level: "C1", tense: "past-perfect", sk: "Povedz, že keď si prišiel na poradu, všetci už odišli.", model: "When I arrived at the meeting, everyone had already left." },
+  { id: "sp-37", level: "C1", tense: "present-perfect-continuous", sk: "Povedz, že celý týždeň sa snažíš dokončiť túto prezentáciu.", model: "I've been trying to finish this presentation all week." },
+  { id: "sp-38", level: "C1", tense: "", sk: "Povedz, že by sme sa mali najprv zladiť na rozsahu projektu.", model: "We should align on the scope of the project first." },
+  { id: "sp-39", level: "C1", tense: "present-continuous", sk: "Povedz, že tento problém eskalujeme na manažment.", model: "We're escalating this issue to management." },
+  { id: "sp-40", level: "C1", tense: "", sk: "Povedz, že ak to do piatku nepotvrdia, budeme musieť zmeniť plán.", model: "If they don't confirm by Friday, we'll have to change the plan." },
+  { id: "sp-41", level: "B1", tense: "past-simple", sk: "Povedz, že sa nám podarilo dokončiť projekt o dva týždne skôr.", model: "We managed to finish the project two weeks ahead of schedule." },
+  { id: "sp-42", level: "B1", tense: "present-continuous", sk: "Povedz, že si dávaš opraviť auto.", model: "I'm having my car repaired." }
 ];
