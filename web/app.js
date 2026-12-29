@@ -225,7 +225,7 @@
   function navFromRoute(name) {
     if (!name || name === 'home') return 'home';
     if (name === 'slovicka') return 'slovicka';
-    if (name === 'gramatika' || name === 'casy') return 'gramatika';
+    if (name === 'gramatika' || name === 'casy' || name === 'tipy') return 'gramatika';
     if (name === 'frazy' || name === 'pocuvanie') return 'frazy';
     if (name === 'prehlad') return 'prehlad';
     return '';
@@ -258,6 +258,7 @@
       case 'slovicka': r.args.length ? renderTopic(parseInt(r.args[0], 10)) : renderVocab(); break;
       case 'gramatika': r.args.length ? renderGrammarSet(parseInt(r.args[0], 10)) : renderGrammar(); break;
       case 'casy': renderTenses(); break;
+      case 'tipy': renderTips(); break;
       case 'frazy': r.args.length ? renderPhraseSit(parseInt(r.args[0], 10)) : renderPhrases(); break;
       case 'pocuvanie': renderListen(); break;
       case 'prehlad': renderStats(); break;
@@ -284,6 +285,14 @@
     return pool[h % pool.length];
   }
 
+  function pickTipOfDay() {
+    const pool = (D.tips || []).filter(t => t.kind !== 'bloopers');
+    if (!pool.length) return null;
+    let h = 0;
+    for (const ch of TODAY()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return pool[h % pool.length];
+  }
+
   function renderHome() {
     document.title = 'Engli – angličtina každý deň';
     const xp = todayXp(), goal = P.goal;
@@ -297,6 +306,7 @@
     const phr = phrasesAll();
     const sits = (D.phraseSituations || []).filter(s => phrasesForSit(s.name).length);
     const wotd = pickWordOfDay(vAll);
+    const tipDay = pickTipOfDay();
 
     const hour = new Date().getHours();
     const greet = hour < 9 ? 'Dobré ráno' : hour < 18 ? 'Dobrý deň' : 'Dobrý večer';
@@ -313,6 +323,18 @@
         <div class="wotd-sk">${esc(wotd.sk)}</div>
         <p class="wotd-ex">${esc(wotd.ex)}</p>
         <a class="wotd-link" href="#/slovicka/${TOPIC_INDEX[wotd.topic]}">Prejsť na tému ${esc(wotd.topic)} →</a>
+      </section>`;
+    }
+
+    let tipDayHtml = '';
+    if (tipDay) {
+      const tdSub = tipDay.kind === 'duel' ? tipDay.question : tipDay.hook;
+      tipDayHtml = `
+      <section class="card tip-day">
+        <div class="tip-day-top"><span class="overline">Fígeľ dňa</span><span class="tip-day-emoji">${tipDay.kind === 'duel' ? '⚔️' : (tipDay.emoji || '💡')}</span></div>
+        <div class="tip-day-title">${esc(tipDay.title)}</div>
+        <p class="tip-day-sub">${esc(tdSub)}</p>
+        <a class="wotd-link" href="#/tipy">Všetky tipy a triky →</a>
       </section>`;
     }
 
@@ -369,6 +391,7 @@
       </a>
 
       ${wotdHtml}
+      ${tipDayHtml}
       </div>
     `;
 
@@ -517,6 +540,7 @@
             <span class="sk">${esc(t.exSk)}</span>
           </div>
           <div class="tense-trap">⚠️ ${esc(t.trap)}</div>
+          ${t.trick ? `<div class="tense-trick">💡 <b>Fígeľ:</b> ${esc(t.trick)}</div>` : ''}
           ${cnt ? `<button class="btn btn-soft btn-sm" data-tense-quiz="${t.id}">Precvičiť tento čas (${cnt})</button>` : ''}
         </div>
       </details>`;
@@ -571,6 +595,78 @@
   }
 
   // =========================================================
+  //  TIPY A TRIKY
+  // =========================================================
+  function renderTips() {
+    document.title = 'Tipy a triky – Engli';
+    const tips = D.tips || [];
+    const duels = tips.filter(t => t.kind === 'duel');
+    const tricks = tips.filter(t => t.kind === 'trick');
+    const bloops = tips.filter(t => t.kind === 'bloopers');
+
+    const accentTitle = (title, accent) => {
+      const t = esc(title);
+      if (!accent) return t;
+      const a = esc(accent);
+      const i = t.indexOf(a);
+      if (i === -1) return t;
+      return t.slice(0, i) + '<span class="duel-accent">' + a + '</span>' + t.slice(i + a.length);
+    };
+    const duelEx = ex => `<div class="duel-ex"><span class="duel-ex-en">${esc(ex.en)} <button class="speak-btn" data-speak="${esc(ex.en)}" aria-label="Prečítať vetu">${ICON.speaker}</button></span><span class="duel-ex-sk">${esc(ex.sk)}</span></div>`;
+    const duelCol = (c, side) => `
+      <div class="duel-col duel-col-${side}">
+        <div class="duel-head"><span class="duel-label">${esc(c.label)}</span><span class="duel-word">${esc(c.word)}</span></div>
+        <div class="duel-body">
+          <ul class="duel-when">${c.when.map(w => '<li>' + esc(w) + '</li>').join('')}</ul>
+          <div class="duel-form">${esc(c.form)}</div>
+          ${c.examples.map(duelEx).join('')}
+        </div>
+      </div>`;
+    const duelHtml = d => `
+      <article class="tip-card duel-card">
+        <h2 class="duel-title">${accentTitle(d.title, d.accent)}</h2>
+        <p class="duel-q">${esc(d.question)}</p>
+        <div class="duel-grid">${duelCol(d.left, 'left')}${duelCol(d.right, 'right')}</div>
+        ${d.trap ? `<div class="duel-trap"><b>Pozor na túto chybu</b><span class="duel-trap-ctx">${esc(d.trap.context)}</span><span class="duel-trap-wrong">Menej prirodzené: <s>${esc(d.trap.wrong)}</s></span><span class="duel-trap-right">✓ ${esc(d.trap.right)}</span></div>` : ''}
+      </article>`;
+
+    const sample = ex => `<div class="tip-sample"><span class="tip-sample-en">${esc(ex.en)} <button class="speak-btn" data-speak="${esc(ex.en)}" aria-label="Prečítať vetu">${ICON.speaker}</button></span><span class="tip-sample-sk">${esc(ex.sk)}</span></div>`;
+    const trickHtml = t => `
+      <article class="tip-card trick-card">
+        <div class="tip-head"><span class="tip-emoji">${t.emoji || '💡'}</span><div class="tip-headtext"><h2>${esc(t.title)}</h2></div></div>
+        <div class="tip-hook">${esc(t.hook)}</div>
+        <ul class="tip-lines">
+          ${t.lines.map(l => `<li><b>${esc(l.label)}</b> ${esc(l.text)}${l.ex ? `<span class="tip-ex">${esc(l.ex)}</span>` : ''}</li>`).join('')}
+        </ul>
+        ${t.example ? sample(t.example) : ''}
+        ${(t.examples || []).map(sample).join('')}
+        ${t.tip ? `<p class="tip-foot">💡 ${esc(t.tip)}</p>` : ''}
+      </article>`;
+
+    const bloopHtml = b => `
+      <article class="tip-card bloops-card">
+        <div class="tip-head"><span class="tip-emoji">${b.emoji || '🚨'}</span><div class="tip-headtext"><h2>${esc(b.title)}</h2>${b.sub ? `<p class="tip-sub">${esc(b.sub)}</p>` : ''}</div></div>
+        <ul class="bloop-list">
+          ${b.rows.map(r => `<li>
+            <div class="bloop-wrong">❌ ${esc(r.wrong)}</div>
+            <div class="bloop-right">✓ ${esc(r.right)} <button class="speak-btn" data-speak="${esc(r.right)}" aria-label="Prečítať správnu vetu">${ICON.speaker}</button></div>
+            <div class="bloop-why">${esc(r.why)}</div>
+          </li>`).join('')}
+        </ul>
+      </article>`;
+
+    app.innerHTML = `
+      ${pageHead('Tipy a triky', 'Fígle a mnemotechniky na zapamätanie gramatiky – aj chyby, ktoré prezrádzajú Slováka. 😅')}
+      <div class="card tips-intro">
+        <p>Najlepšie fungujú <b>rozhodovacie otázky</b>: namiesto memorovania pravidla si v hlave polož jednu otázku (napr. „Kedy padlo rozhodnutie?“) a čas sa rozhodne sám. Ku každej karte patria príklady – ťukni na 🔊 a prečítaj si vetu nahlas.</p>
+      </div>
+      ${duels.length ? `<h2 class="section-title">⚔️ Dvojice, ktoré sa pletú najčastejšie</h2>${duels.map(duelHtml).join('')}` : ''}
+      ${tricks.length ? `<h2 class="section-title">🧠 Fígle a mnemotechniky</h2>${tricks.map(trickHtml).join('')}` : ''}
+      ${bloops.length ? `<h2 class="section-title">🚨 Chyby, ktoré prezrádzajú</h2>${bloops.map(bloopHtml).join('')}` : ''}
+    `;
+  }
+
+  // =========================================================
   //  GRAMATIKA
   // =========================================================
   function renderGrammar() {
@@ -583,6 +679,11 @@
       <a class="tense-cta" href="#/casy">
         <span class="tense-cta-ico">🧭</span>
         <span class="tense-cta-body"><b>Kedy ktorý čas?</b><small>Prehľad časov, rozhodovačka zo situácií a rozprávanie nahlas</small></span>
+        <span class="tile-arrow">→</span>
+      </a>
+      <a class="tips-cta" href="#/tipy">
+        <span class="tips-cta-ico">🧠</span>
+        <span class="tips-cta-body"><b>Tipy a triky na zapamätanie</b><small>Rozhodovacie otázky, mnemotechniky a chyby, ktoré prezrádzajú Slováka</small></span>
         <span class="tile-arrow">→</span>
       </a>
       <section class="card progress-card">

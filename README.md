@@ -12,6 +12,7 @@ Statická PWA na učenie angličtiny (bez backendu, bez závislostí). Funguje o
 | **Gramatika** | 23 tém, 138 otázok (A1–C1). Pôvodné témy + nové pokročilé: **Causative (have/get something done), Modálne slovesá v minulosti, Mixed conditionals, Participle clauses, Subjunctive a formálne štruktúry, Linking words**. Tri typy cvičení: **výber možnosti**, **doplnenie slova**, **skladanie vety** z tokenov. Po každej odpovedi vysvetlenie po slovensky; téma má zhrnuté pravidlo. |
 | **Časy** | 10 kariet časov (present simple/continuous, present perfect (continuous), past simple/continuous/perfect, will, going to, **future perfect & continuous**) s vysvetlením *kedy*, signálnymi slovami, tvarom, príkladom a častou chybou. **Rozhodovačka** (42 otázok: 32 viet na doplnenie + 10 situácií SK → EN veta, vrátane C1 mixed conditionals a future perfect) trénuje výber správneho času. **Rozprávanie** (42 drilov: povedz nahlas po anglicky → vzorová odpoveď + TTS, vlastný SRS). Vizuálne porovnanie „Jeden nápad, štyri časy“. |
 | **Frázy** | 17 situácií, 136 fráz (A2–B2/C1) – business a pokročilé prvé: Korporátna hovorová angličtina, Stratégia a projekty, Feedback a leadership, Vyjednávanie a kompromisy, Prezentácie a čísla, Pracovný pohovor, Formálne e-maily, Práca a meetingy… Preklad, tipy, hlasné čítanie (Prehrať / Pomaly / Prehrať celú sadu). |
+| **Tipy a triky** | 15 kariet na zapamätanie gramatiky: 4 **rozhodovacie duely** (will vs going to, present simple vs continuous, past simple vs present perfect, for vs since) ako farebné karty v štýle vzdelávacích kariet – otázka „Opýtaj sa…“, dve stĺpcové karty s tvarom a príkladmi, box „Pozor na túto chybu“; 10 **fígľov a mnemotechník** (predložková pyramída AT → ON → IN, He/she/it = tím S, Did je šéf, lenivé slovesá bez -ing, I-A-U partia, a/an podľa zvuku, some/any, komparatívy, kondicionály, mustn't vs don't have to); 16 **slovenských chýb** ❌ → ✅ s vysvetlením a TTS. Vstup z Gramatiky (modrá karta) a z úvodu ako „Fígeľ dňa“; každá karta času má v sebe 💡 Fígeľ. |
 | **Počúvanie** | 2 režimy nad frázami: **Výber významu** (vypočuj vetu → vyber preklad) a **Diktát** (vypočuj → napíš vetu). Hlas číta prehliadač (Web Speech API, en-US). |
 | **Denný mix** | 10 otázok: 4× slovíčka (prednostne tie, ktoré sú na opakovanie) + 3× gramatika/časy (prednostne chyby) + 3× počúvanie. |
 | **Prehľad** | Séria dní (streak), celkové XP, 14-dňový graf aktivity, pokrok po sekciách (vrátane rozprávania), presnosť vo cvičeniach, precvičenie chýb, nastavenia (denný cieľ 30/50/80 XP, rýchlosť hlasu, reset pokroku). |
@@ -20,15 +21,15 @@ Statická PWA na učenie angličtiny (bez backendu, bez závislostí). Funguje o
 
 ## Ako to funguje
 
-- **Čistý statický web** – `web/index.html` + `style.css` + `app.js` + 4 dátové súbory. Žiadny build, žiadne knižnice.
+- **Čistý statický web** – `web/index.html` + `style.css` + `app.js` + 5 dátových súborov. Žiadny build, žiadne knižnice.
 - **Routing** – hash (`#/`, `#/slovicka`, `#/slovicka/0`, `#/gramatika/0`, `#/casy`, `#/frazy/0`, `#/pocuvanie`, `#/prehlad`, `#/session`).
 - **SRS (kartičky)** – box 0–7, intervaly `0, 1, 2, 4, 7, 15, 30, 60` dní. Správne → box +1, neviem → box 0 a karta sa vráti na koniec cvičenia. „Zvládnutá“ karta = box ≥ 3. Kartička sa ukladá kľúčom `w:<slug(en)>`; rozprávací dril `s:<id>` (rovnaký SRS, uložené v `speak`).
 - **XP** – kartička „viem“ +5 („neviem“ +1), kvíz/písanie/gramatika/rozhodovačka +10, diktát +15, rozprávanie „vedel/a“ +10 („ešte nie“ +2). Denný cieľ = 30/50/80 XP (default 50). Séria dní sa počíta, ak je deň splnený; dnešný nesplnený deň sériu nepretrhne, kým neuplynie.
 - **Štatistiky** – `days` (XP po dňoch), `srs` (karty), `gstat` (správne/chyby na otázku; gramatika aj `tq:<id>` otázky z časov), `gdone` (najlepší výsledok témy), `heard` (vypočuté frázy), `speak` (rozprávacie drily).
 - **Klávesnica v cvičení** – `1–4` výber možnosti, `Enter` skontrolovať / ďalej, `medzerník` otočiť kartičku, `Esc` ukončiť cvičenie.
-- **Offline** – service worker `sw.js` (network-first s obídením HTTP cache, fallback na cache). **Pri každej zmene webu zvyš `CACHE` v `sw.js`** (napr. `engli-v3` → `engli-v4`), inak by staré cache mohli prežiť.
+- **Offline** – service worker `sw.js` (network-first s obídením HTTP cache, fallback na cache). **Pri každej zmene webu zvyš `CACHE` v `sw.js`** (napr. `engli-v4` → `engli-v5`), inak by staré cache mohli prežiť.
 - **Téma** – svetlá/tmavá podľa `prefers-color-scheme`, rešpektuje `prefers-reduced-motion`, safe-area insets pre iPhone, dotykové ciele ≥ 44 px.
-- **Responzívny layout** – mobil 1 stĺpec; ≥ 640 px 4 dlaždice a 4 štatistiky v rade; ≥ 700 px 2-stĺpcové zoznamy (témy, gramatika, frázy, slová, karty časov), 2-stĺpcové frázy a Časy; ≥ 900 px 2-stĺpcový detail témy (pravidlo | tlačidlá), Časy (porovnanie | Rozhodovačka/Rozprávanie), Prehľad (pokrok | nastavenia), Počúvanie centrované na 760 px; ≥ 1000 px úvod ako grid (hero vľavo, slovo dňa + Časy vpravo, 4 dlaždice pod tým), väčšia typografia; ≥ 1180 px 3-stĺpcové zoznamy. Plátno sa na veľkých obrazovkách využije do `--page-max: 1240px`; hlavička je zarovnaná s obsahom. Runner cvičenia má na desktope 780 px.
+- **Responzívny layout** – mobil 1 stĺpec; ≥ 640 px 4 dlaždice a 4 štatistiky v rade; ≥ 700 px 2-stĺpcové zoznamy (témy, gramatika, frázy, slová, karty časov), 2-stĺpcové frázy a Časy; ≥ 900 px 2-stĺpcový detail témy (pravidlo | tlačidlá), Časy (porovnanie | Rozhodovačka/Rozprávanie), Prehľad (pokrok | nastavenia), Počúvanie centrované na 760 px; ≥ 1000 px úvod ako grid (hero vľavo, slovo dňa + Fígeľ dňa + Časy vpravo, 4 dlaždice pod tým), väčšia typografia; ≥ 1180 px 3-stĺpcové zoznamy. Plátno sa na veľkých obrazovkách využije do `--page-max: 1240px`; hlavička je zarovnaná s obsahom. Runner cvičenia má na desktope 780 px.
 - **PWA** – `manifest.webmanifest` (ikony 192/512/maskable, shortcuts na Slovíčka/Gramatiku/Počúvanie), `apple-touch-icon.png`, `icon.svg`, `og.png` (1200×630).
 
 ## Štruktúra
@@ -44,8 +45,9 @@ engli/
 │  ├─ data-vocab.js              # 24 tém / 325 slovíčok (pokročilé a business hore, základy dole)
 │  ├─ data-grammar.js            # 23 tém / 138 otázok (vrát. pokročilých C1 štruktúr)
 │  ├─ data-phrases.js            # 17 situácií / 136 fráz (vrát. korporátnych a vyjednávania)
-│  ├─ data-tenses.js             # 10 časov / 42 otázok / 42 rozprávacích drilov / kontrast
-│  ├─ sw.js                      # service worker (CACHE = 'engli-v3')
+│  ├─ data-tenses.js             # 10 časov / 42 otázok / 42 rozprávacích drilov / kontrast (+ trick)
+│  ├─ data-tips.js               # 15 tipov: 4 duely / 10 fígľov / 1 bloopers (16 riadkov)
+│  ├─ sw.js                      # service worker (CACHE = 'engli-v4')
 │  ├─ manifest.webmanifest
 │  ├─ icon.svg / icon-192.png / icon-512.png / icon-maskable-512.png / apple-touch-icon.png / og.png
 └─ README.md
@@ -99,13 +101,31 @@ ENG_DATA.tenseQuestions = [
 ];
 ENG_DATA.speakingDrills = [{ id: "sp-01", level: "A1", tense: "present-simple", sk: "Povedz, že …", model: "I go to work by bus every day." }];
 ```
-`tense` sa musí zhodovať s `tenses[].id` (alebo `"third-conditional"`); `type` je `form` (veta s `___`, 4 možnosti) alebo `situation` (SK situácia → vyber vetu). Otázky sa štatisticky ukladajú pod kľúč `tq:<id>`, drily pod `s:<id>`.
+`tense` sa musí zhodovať s `tenses[].id` (alebo `"third-conditional"`, prípadne `""` pri driloch bez časovej značky); `type` je `form` (veta s `___`, 4 možnosti) alebo `situation` (SK situácia → vyber vetu). Otázky sa štatisticky ukladajú pod kľúč `tq:<id>`, drily pod `s:<id>`. Karta času môže mať `trick` – krátky fígeľ zobrazený pod chybovou hláškou.
+
+**`data-tips.js`**
+
+```js
+ENG_DATA.tips = [
+  { kind: "duel", id: "will-vs-going-to", title: "will alebo going to?", accent: "alebo",
+    question: "Opýtaj sa: Kedy padlo rozhodnutie?",
+    left:  { label: "…", word: "will", when: ["…"], form: "S + will + sloveso",
+             examples: [{ en: "…", sk: "…" }] },
+    right: { label: "…", word: "be going to", when: ["…"], form: "…", examples: [ … ] },
+    trap:  { context: "…", wrong: "…", right: "…" } },               // nepovinné
+  { kind: "trick", id: "did-sef", emoji: "👔", title: "…", hook: "…",
+    lines: [{ label: "…", text: "…", ex: "…" }], example: { en: "…", sk: "…" }, tip: "…" },
+  { kind: "bloopers", id: "slovenske-chyby", emoji: "🚨", title: "…", sub: "…",
+    rows: [{ wrong: "…", right: "…", why: "…" }] }
+];
+```
+`kind` je `duel` | `trick` | `bloopers`; `id` unikátne. Duely majú `left` aj `right` s `examples`, `trick` má `lines`, `bloopers` má `rows` (`wrong` / `right` / `why`). „Fígeľ dňa“ na úvode vyberá deterministicky z `duel` + `trick` (bez bloopers).
 
 ### Ako pridať obsah
 1. Pridaj záznam do príslušného `data-*.js` (dodrž formát a unikátne `en` / `id`).
 2. Ak je nová téma/situácia, pridaj ju aj do `vocabTopics` / `phraseSituations`.
 3. Skontroluj dáta (unikátne `en`/`id`, `answer` v rozsahu, `___` v otázke, `accept` neprázdne, `tense` existuje).
-4. Zmeň `CACHE` v `sw.js` (`engli-v3` → `engli-v4`), commitni a pushni – GitHub Actions nasadí web.
+4. Zmeň `CACHE` v `sw.js` (`engli-v4` → `engli-v5`), commitni a pushni – GitHub Actions nasadí web.
 
 ## Lokálne spustenie
 
@@ -127,7 +147,8 @@ Skript cez `gh` vytvorí/vytlačí repo, zapne GitHub Pages (build_type=workflow
 
 - [ ] Úvodná obrazovka: denný cieľ, séria, slovo dňa (prednostne B2/C1), 4 dlaždice + široká dlaždica Časy
 - [ ] Slovíčka: zoznam tém (pokročilé/business hore, Základy a Rodina dole) → téma → Kartičky (otočenie, Viem/Neviem, opakovanie „neviem“ na konci), Kvíz, Písanie; nové témy (Business English II, Financie, Marketing, HR, Kolokácie, Akademická angličtina, Idiómy II, Nuansy)
-- [ ] Gramatika: výber / doplnenie / skladanie vety, spätná väzba s vysvetlením, najlepší výsledok po dokončení; CTA „Kedy ktorý čas?“; nové B2/C1 témy (Causative, Modálne slovesá v minulosti, Mixed conditionals, Participle clauses, Subjunctive, Linking words)
+- [ ] Gramatika: výber / doplnenie / skladanie vety, spätná väzba s vysvetlením, najlepší výsledok po dokončení; CTA „Kedy ktorý čas?“ + modré CTA „Tipy a triky na zapamätanie“; nové B2/C1 témy (Causative, Modálne slovesá v minulosti, Mixed conditionals, Participle clauses, Subjunctive, Linking words)
+- [ ] Tipy a triky (`#/tipy`): 4 duel karty (farebné, 2 stĺpce na ≥560 px, otázka, príklady s 🔊, „Pozor na túto chybu“), 10 fígeľ kariet (hook, riadky, príklad s 🔊, 💡 tip), bloopers karta ❌ → ✅ s vysvetlením (2 stĺpce na ≥900 px); tab v tabbare zvýrazní Gramatiku; Fígeľ dňa na úvode (klik → #/tipy); v každej karte času je 💡 Fígeľ
 - [ ] Časy: 10 kariet (Prítomnosť/Minulosť/Budúcnosť), detail karty, „Precvičiť tento čas“, Rozhodovačka 42 otázok (form aj situácia, vysvetlenie, `tq:` štatistika), Rozprávanie 42 drilov (odhalenie vzoru, TTS, Vedel/a som / Ešte nie, SRS)
 - [ ] Frázy: sada, Prehrať / Pomaly / Prehrať celú sadu, počítadlo vypočutých; nové situácie (Stratégia a projekty, Feedback a leadership, Vyjednávanie a kompromisy)
 - [ ] Počúvanie: Výber významu aj Diktát, automatické prehratie vety
@@ -135,4 +156,4 @@ Skript cez `gh` vytvorí/vytlačí repo, zapne GitHub Pages (build_type=workflow
 - [ ] Prehľad: graf 14 dní, štatistiky, Rozprávanie (časy) progress, Precvičiť chyby z cvičení (vrátane časov), zmena cieľa, rýchlosť hlasu, reset
 - [ ] Prepnutie úrovne vo hlavičke filtruje všetky sekcie (časové otázky/drily sa pri prázdnej úrovni doplnia); C1 vypne počúvanie
 - [ ] Responzivita: 390×844 mobil 1 stĺpec / 2 dlaždice; 768×1024 tablet 4 dlaždice, 2-stĺpcové zoznamy a Časy; 1280×900 desktop úvod v gride (hero | slovo dňa + Časy), 3-stĺpcové zoznamy, 2-stĺpcový Prehľad; nikde `scrollWidth > innerWidth`
-- [ ] SW: po reloadi `caches.keys()` obsahuje aktuálnu verziu (engli-v3), offline reload funguje
+- [ ] SW: po reloadi `caches.keys()` obsahuje aktuálnu verziu (engli-v4), offline reload funguje; `data-tips.js` v cache

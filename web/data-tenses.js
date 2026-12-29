@@ -19,7 +19,8 @@ ENG_DATA.tenses = [
     form: "I / you / we / they work · he / she / it works · don't / doesn't work · Do / Does … work?",
     exEn: "I usually start work at nine.",
     exSk: "Zvyčajne začínam pracovať o deviatej.",
-    trap: "Častá chyba: ❌ I have 30 years. → ✅ I am 30 (years old). Pri veku sa používa be, nie have."
+    trap: "Častá chyba: ❌ I have 30 years. → ✅ I am 30 (years old). Pri veku sa používa be, nie have.",
+    trick: "Zvyk = signál. Keď vidíš every day / usually, hľadaj -s (he works), nie -ing."
   },
   {
     id: "present-continuous",
@@ -36,7 +37,8 @@ ENG_DATA.tenses = [
     form: "am / is / are + sloveso s -ing (I'm working, she's working) · zápor: isn't / aren't + -ing · otázka: Are you working…?",
     exEn: "We're launching the new product next week.",
     exSk: "Budúci týždeň uvádzame na trh nový produkt.",
-    trap: "Častá chyba: ❌ I am knowing him. → ✅ I know him. Slovesá know, like, want, need, believe sa v priebehu nepoužívajú."
+    trap: "Častá chyba: ❌ I am knowing him. → ✅ I know him. Slovesá know, like, want, need, believe sa v priebehu nepoužívajú.",
+    trick: "Pýtaj sa: deje sa to TERAZ? → am/is/are + -ing. „Look!“ a „now“ sú ako zvonček."
   },
   {
     id: "present-perfect",
@@ -54,7 +56,8 @@ ENG_DATA.tenses = [
     form: "have / has + 3. tvar (I've worked, she's gone) · zápor: haven't / hasn't + 3. tvar · otázka: Have you ever…?",
     exEn: "I've worked in this team for three years.",
     exSk: "V tomto tíme pracujem už tri roky.",
-    trap: "Častá chyba: ❌ I am here since Monday. → ✅ I have been here since Monday. Trvanie so since / for volá present perfect."
+    trap: "Častá chyba: ❌ I am here since Monday. → ✅ I have been here since Monday. Trvanie so since / for volá present perfect.",
+    trick: "Most medzi minulosťou a teraz: have/has + 3. tvar. Keď povieš presný čas (yesterday), most spadne → past simple."
   },
   {
     id: "present-perfect-continuous",
@@ -71,7 +74,8 @@ ENG_DATA.tenses = [
     form: "have / has been + sloveso s -ing (I've been waiting) · zápor: haven't / hasn't been + -ing",
     exEn: "I've been preparing the report all morning.",
     exSk: "Celé ráno pripravujem tú správu.",
-    trap: "Častá chyba: ❌ since three years → ✅ since 2019 (since + bod v čase) alebo for three years (for + dĺžka)."
+    trap: "Častá chyba: ❌ since three years → ✅ since 2019 (since + bod v čase) alebo for three years (for + dĺžka).",
+    trick: "Trvá to a vidno výsledok? have/has been + -ing: I've been waiting = čakám už nejakú dobu."
   },
   {
     id: "past-simple",
@@ -88,7 +92,8 @@ ENG_DATA.tenses = [
     form: "pravidelné slovesá + -ed · nepravidelné 2. tvar (go → went) · zápor: didn't + základný tvar · otázka: Did you…?",
     exEn: "We signed the contract last Friday.",
     exSk: "Minulý piatok sme podpísali zmluvu.",
-    trap: "Častá chyba: ❌ Did you went…? → ✅ Did you go…? Po did je vždy základný tvar slovesa."
+    trap: "Častá chyba: ❌ Did you went…? → ✅ Did you go…? Po did je vždy základný tvar slovesa.",
+    trick: "Did je šéf – po did/didn't ide sloveso v základnom tvare (Did you go?)."
   },
   {
     id: "past-continuous",
@@ -105,7 +110,8 @@ ENG_DATA.tenses = [
     form: "was / were + sloveso s -ing (I was working, they were waiting) · zápor: wasn't / weren't + -ing",
     exEn: "I was talking to a client when the fire alarm went off.",
     exSk: "Hovoril som s klientom, keď sa spustil požiarny alarm.",
-    trap: "Častá chyba: ❌ When I came home, she watched TV. → ✅ …she was watching TV. Pozadie dlhšieho deja je v past continuous."
+    trap: "Častá chyba: ❌ When I came home, she watched TV. → ✅ …she was watching TV. Pozadie dlhšieho deja je v past continuous.",
+    trick: "Pozadie príbehu: was/were + -ing. „I was having lunch when…“ = dlhý dej, ktorý niečo prerušilo."
   },
   {
     id: "past-perfect",
@@ -122,7 +128,8 @@ ENG_DATA.tenses = [
     form: "had + 3. tvar (I had finished) · zápor: hadn't + 3. tvar",
     exEn: "By the time I called, they had already sent the offer.",
     exSk: "Keď som zavolal, už mi boli poslali ponuku.",
-    trap: "Častá chyba: ❌ When I arrived, the meeting already started. → ✅ …had already started. Krok pred minulosťou si vyžaduje had + 3. tvar."
+    trap: "Častá chyba: ❌ When I arrived, the meeting already started. → ✅ …had already started. Krok pred minulosťou si vyžaduje had + 3. tvar.",
+    trick: "Krok späť: had + 3. tvar = stalo sa PRED inou minulosťou (When I arrived, they had left)."
   },
   {
     id: "future-will",
@@ -139,7 +146,8 @@ ENG_DATA.tenses = [
     form: "will + základný tvar (I'll call, won't call) · otázka: Will you…?",
     exEn: "Don't worry – I'll send you the file right away.",
     exSk: "Neboj sa – hneď ti pošlem ten súbor.",
-    trap: "Častá chyba: ❌ I think it is going to work. (po I think) → ✅ I think it will work. Po „I think“ použi will."
+    trap: "Častá chyba: ❌ I think it is going to work. (po I think) → ✅ I think it will work. Po „I think“ použi will.",
+    trick: "Rozhoduješ sa TERAZ? will. Sľub a „I think“ tiež will."
   },
   {
     id: "future-going-to",
@@ -155,7 +163,8 @@ ENG_DATA.tenses = [
     form: "am / is / are + going to + základný tvar (I'm going to start, she's going to leave)",
     exEn: "We're going to hire two more people next quarter.",
     exSk: "V budúcom kvartáli prijmeme dvoch ďalších ľudí.",
-    trap: "Častá chyba: ❌ Look at those clouds – it will rain. → ✅ It's going to rain. Pri dôkaze, ktorý vidíš, použi going to."
+    trap: "Častá chyba: ❌ Look at those clouds – it will rain. → ✅ It's going to rain. Pri dôkaze, ktorý vidíš, použi going to.",
+    trick: "Plán z hlavy, dôkaz pred očami? going to. (Careful! You're going to fall.)"
   },
   {
     id: "future-perfect",
@@ -172,7 +181,8 @@ ENG_DATA.tenses = [
     form: "will have + 3. tvar (I'll have done) · will be + sloveso s -ing (I'll be working)",
     exEn: "By Friday, we'll have sent the proposal.",
     exSk: "Do piatku budeme mať odoslanú ponuku.",
-    trap: "Častá chyba: ❌ Till Friday I will finish it. → ✅ By Friday I will have finished it. „By“ + budúce dokončenie si žiada will have + 3. tvar."
+    trap: "Častá chyba: ❌ Till Friday I will finish it. → ✅ By Friday I will have finished it. „By“ + budúce dokončenie si žiada will have + 3. tvar.",
+    trick: "By + čas = will have + 3. tvar (do piatku hotové). This time tomorrow = will be + -ing."
   }
 ];
 

@@ -1,4 +1,4 @@
-const CACHE = 'engli-v3';
+const CACHE = 'engli-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './data-grammar.js',
   './data-phrases.js',
   './data-tenses.js',
+  './data-tips.js',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',
