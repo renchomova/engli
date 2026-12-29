@@ -296,7 +296,14 @@ ENG_DATA.tips = [
       { wrong: "Can you borrow me a pen?", right: "Can you lend me a pen?", why: "borrow = požičiam si, lend = požičiam niekomu." },
       { wrong: "I have hungry.", right: "I'm hungry.", why: "Pocity idú cez be: I'm hungry / thirsty / cold." },
       { wrong: "How do you call it?", right: "What do you call it?", why: "„Ako sa to volá?“ je po anglicky What…? (nie How…?)." },
-      { wrong: "I'm living here since 2019.", right: "I've lived here since 2019.", why: "since + trvá do teraz → present perfect." }
+      { wrong: "I'm living here since 2019.", right: "I've lived here since 2019.", why: "since + trvá do teraz → present perfect." },
+      { wrong: "I am agree.", right: "I agree.", why: "„Súhlasím“ je v angličtine sloveso – žiadne am: I agree with you." },
+      { wrong: "He don't know.", right: "He doesn't know.", why: "He / she / it + doesn't (tretia osoba)." },
+      { wrong: "Can you say me the time?", right: "Can you tell me the time?", why: "Komu sa hovorí tell: tell me / tell him; say something." },
+      { wrong: "I'm here since Monday.", right: "I've been here since Monday.", why: "since + trvá do teraz → present perfect: have been." },
+      { wrong: "He asked me where am I from.", right: "He asked me where I am from.", why: "V nepriamej otázke ostáva poradie podmet + sloveso." },
+      { wrong: "I don't know nothing.", right: "I don't know anything.", why: "V angličtine len jeden zápor: don't + anything." },
+      { wrong: "Can you open the light?", right: "Can you turn on the light?", why: "Svetlo sa „zapína“ – turn on / turn off." }
     ]
   },
 
@@ -480,7 +487,13 @@ ENG_DATA.tips = [
       { en: "genial", looks: "„geniálny“", real: "milý, príjemný (geniálny = brilliant)", example: "He's a genial host." },
       { en: "brilliant", looks: "„briliant“", real: "skvelý, úžasný (drahokam = diamond)", example: "That's a brilliant idea!" },
       { en: "sympathy", looks: "„sympatia“", real: "súcit (sympatia = liking, crush)", example: "You have my deepest sympathy." },
-      { en: "receipt", looks: "„recept“", real: "potvrdenie, pokladničný blok – vyslovuje sa /rɪˈsiːt/, p sa nečíta (recept = recipe /ˈresəpi/)", example: "Keep the receipt, please." }
+      { en: "receipt", looks: "„recept“", real: "potvrdenie, pokladničný blok – vyslovuje sa /rɪˈsiːt/, p sa nečíta (recept = recipe /ˈresəpi/)", example: "Keep the receipt, please." },
+      { en: "pathetic", looks: "„patetický“", real: "žalostný, úbohý (patetický = pretentious, melodramatic)", example: "The film was absolutely pathetic." },
+      { en: "familiar", looks: "„familiárny“", real: "známy, dôverne známy (familiárny = informal)", example: "His face looks familiar." },
+      { en: "comprehensive", looks: "„komprehenzívny“", real: "obsiahly, úplný (komplexný = complex)", example: "We offer comprehensive insurance." },
+      { en: "liquor", looks: "„likér“", real: "tvrdý alkohol (likér = liqueur)", example: "He doesn't drink liquor." },
+      { en: "billion", looks: "„bilión“", real: "miliarda (bilión = trillion)", example: "The deal is worth two billion euros." },
+      { en: "eventual", looks: "„eventuálny“", real: "výsledný, konečný", example: "The eventual decision was to stay." }
     ]
   },
 
@@ -604,5 +617,347 @@ ENG_DATA.tips = [
     title: "Husband = „pán domu“",
     text: "Husband je zo staroseverčiny – húsbóndi, doslova „pán domu“ (hús = dom, bóndi = hospodár). Pôvodne to znamenalo gazdu, muža, ktorý vedie domácnosť.",
     word: "husband"
+  },
+
+  // ================= ĎALŠIA VÁRKA: DUEL =================
+  {
+    kind: "duel",
+    id: "during-vs-for",
+    title: "during alebo for?",
+    accent: "alebo",
+    question: "Opýtaj sa: Ako dlho, alebo počas čoho?",
+    left: {
+      label: "Ako dlho? (dĺžka)",
+      word: "for",
+      when: ["for two hours, for a week, for ages", "Vždy s číslom alebo dĺžkou"],
+      form: "for + dĺžka (two hours, a week)",
+      examples: [
+        { en: "We talked for two hours.", sk: "Rozprávali sme sa dve hodiny." },
+        { en: "I've lived here for a year.", sk: "Žijem tu už rok." }
+      ]
+    },
+    right: {
+      label: "Počas čoho? (podstatné meno)",
+      word: "during",
+      when: ["during the meeting, during the film, during my stay", "Nikdy nepridávaj číslo dĺžky"],
+      form: "during + podstatné meno",
+      examples: [
+        { en: "I fell asleep during the film.", sk: "Zaspal som počas filmu." },
+        { en: "Don't use your phone during dinner.", sk: "Počas večere nepoužívaj telefón." }
+      ]
+    },
+    trap: {
+      context: "„Počas dvoch hodín som sa učil.“",
+      wrong: "During two hours I studied.",
+      right: "I studied for two hours."
+    }
+  },
+
+  // ================= ĎALŠIA VÁRKA: FÍGLE =================
+  {
+    kind: "trick",
+    id: "by-vs-until",
+    emoji: "⏳",
+    title: "By vs until: deadline alebo trvanie",
+    hook: "By = najneskôr do (deadline). Until = až do (dej trvá celý čas).",
+    lines: [
+      { label: "by", text: "najneskôr do – deadline", ex: "Finish it by Friday. (do piatku)" },
+      { label: "until", text: "až do – činnosť trvá celý čas", ex: "Wait until Friday. (čakaj až do piatku)" },
+      { label: "Pozor", text: "po until sa nedáva will: ❌ until he will come → ✅ until he comes" }
+    ],
+    example: { en: "Send me the draft by Wednesday – I'll be on holiday until Monday.", sk: "Pošli mi návrh do stredy – do pondelka som na dovolenke." },
+    tip: "Ak môžeš povedať „najneskôr“, použi by. Ak „až do“, použi until."
+  },
+  {
+    kind: "trick",
+    id: "on-time-in-time",
+    emoji: "⏰",
+    title: "On time vs in time",
+    hook: "On time = presne načas (nič nezmeškáš). In time = včas, s rezervou (stihol/a si).",
+    lines: [
+      { label: "on time", text: "presne podľa plánu", ex: "The train arrived on time." },
+      { label: "in time", text: "včas – s rezervou, stihol si", ex: "We arrived just in time for dinner." },
+      { label: "in time to", text: "stihnúť niečo urobiť", ex: "I was in time to catch the bus." }
+    ],
+    example: { en: "The meeting started on time – I got there just in time.", sk: "Porada začala presne – prišiel som na poslednú chvíľu včas." },
+    tip: "Predstav si: ON = presne na sekunde, IN = vnútri časového okna."
+  },
+  {
+    kind: "trick",
+    id: "do-vs-make",
+    emoji: "🧰",
+    title: "Do vs make",
+    hook: "Do = robíš činnosť alebo povinnosť (do homework, do the dishes). Make = vytváraš nové (make a cake, make a decision).",
+    lines: [
+      { label: "do", text: "práca, povinnosť, činnosť", ex: "do homework · do the shopping · do the dishes · do business" },
+      { label: "make", text: "vytvoríš niečo nové (aj chybu)", ex: "make a cake · make a decision · make a mistake · make money" },
+      { label: "Pozor", text: "slovenské „robiť“ pokrýva oboje – preto z toho bývajú rozpaky" }
+    ],
+    example: { en: "I made a mistake, so I have to do the washing-up again.", sk: "Urobil som chybu, takže musím znova umyť riad." },
+    tip: "Do = robota okolo domu a školy; make = niečo, čo vznikne (koláč, rozhodnutie, chyba)."
+  },
+  {
+    kind: "trick",
+    id: "borrow-vs-lend",
+    emoji: "🤝",
+    title: "Borrow vs lend",
+    hook: "Borrow = požičať si (berieš k sebe). Lend = požičať niekomu (dávaš ďalej).",
+    lines: [
+      { label: "borrow", text: "požičiam si", ex: "Can I borrow your pen? · I borrowed a book from the library." },
+      { label: "lend", text: "požičiam niekomu", ex: "Can you lend me your pen? · She lent me her notes." },
+      { label: "Pozor", text: "❌ Can you borrow me…? → ✅ Can you lend me…?" }
+    ],
+    example: { en: "She lent me her notes, so I borrowed them for the weekend.", sk: "Požičala mi poznámky, tak som si ich na víkend požičal." },
+    tip: "Borrow si berieš (b = beriem), lend požičiavaš ďalej."
+  },
+  {
+    kind: "trick",
+    id: "too-vs-very",
+    emoji: "🌶️",
+    title: "Too vs very",
+    hook: "Too = príliš (negatívne – nedá sa to). Very = veľmi (neutrálne).",
+    lines: [
+      { label: "too", text: "príliš – problém", ex: "This coffee is too hot to drink." },
+      { label: "very", text: "veľmi – len konštatuješ", ex: "This coffee is very hot." },
+      { label: "too + prídavné meno + to", text: "príliš na to, aby…", ex: "I'm too tired to cook." }
+    ],
+    example: { en: "The room is very small, but it isn't too small for us.", sk: "Izba je veľmi malá, ale nie je pre nás príliš malá." },
+    tip: "Ak môžeš povedať „príliš“, je to too; „veľmi“ je very."
+  },
+  {
+    kind: "trick",
+    id: "question-tags",
+    emoji: "🏓",
+    title: "Question tags: ping-pong",
+    hook: "Kladná veta → záporný tag; záporná veta → kladný tag. Pomocné sloveso len zopakuj.",
+    lines: [
+      { label: "klad → zápor", text: "You're a student, aren't you?", ex: "She likes tea, doesn't she?" },
+      { label: "zápor → klad", text: "You don't smoke, do you?", ex: "He isn't here, is he?" },
+      { label: "pomocné sloveso", text: "can → can't you? · went → didn't they?", ex: "They went home, didn't they?" }
+    ],
+    example: { en: "It's a nice day, isn't it? You don't like coffee, do you?", sk: "Je pekný deň, však? Kávu nemáš rád, však nie?" },
+    tip: "Tag je vždy opak vety – ako ping-pong: áno → nie, nie → áno."
+  },
+  {
+    kind: "trick",
+    id: "already-yet-still",
+    emoji: "🕰️",
+    title: "Already, yet, still",
+    hook: "Already = už (stalo sa). Yet = ešte (otázka a zápor). Still = stále (trvá).",
+    lines: [
+      { label: "already", text: "už – skôr, ako čakáme", ex: "I've already finished." },
+      { label: "yet", text: "ešte – v otázke a zápore", ex: "Have you finished yet? – I haven't finished yet." },
+      { label: "still", text: "stále – dej trvá", ex: "He's still working." }
+    ],
+    example: { en: "I've already eaten, but she hasn't eaten yet – she's still waiting.", sk: "Ja som sa už najedol, ale ona sa ešte nejedla – stále čaká." },
+    tip: "Already = hotovo, yet = otázka/zápor, still = trvá to ďalej."
+  },
+
+  // ================= NOVÁ KATEGÓRIA: VÝSLOVNOSŤ =================
+  {
+    kind: "pron",
+    id: "pr-th",
+    emoji: "👅",
+    title: "TH: jazyk medzi zuby",
+    hook: "Pri th sa špička jazyka oprie o horné zuby a vzduch ide popri nej – nikdy nie „t“, „s“ ani „d“.",
+    lines: [
+      { label: "think /θ/", text: "tichý zvuk – bez hlasu", ex: "think · three · thanks · through" },
+      { label: "this /ð/", text: "znejúci – ako „d“ so vzduchom", ex: "this · that · they · mother" },
+      { label: "Pozor", text: "three ≠ tree · think ≠ sink · they ≠ day", ex: "Three trees – tri stromy." }
+    ],
+    example: { en: "I think that these three things are worth trying.", sk: "Myslím, že tieto tri veci stoja za vyskúšanie." },
+    tip: "Jazyk musí byť vidieť medzi zubami – potom vzduch ide popri zuboch, nie cez ne."
+  },
+  {
+    kind: "pron",
+    id: "pr-vw",
+    emoji: "💋",
+    title: "V vs W: pery a zuby",
+    hook: "V = horné zuby sa dotýkajú spodnej pery. W = pery zaoblené ako pri „u“ – zuby sa ničoho nedotýkajú.",
+    lines: [
+      { label: "V", text: "zuby na pere", ex: "very · voice · visit · vest" },
+      { label: "W", text: "pery ako „u“", ex: "water · week · wine · west" },
+      { label: "Pozor", text: "very ≠ wary · vest ≠ west · vet ≠ wet" }
+    ],
+    example: { en: "We visited a very wet village in the west.", sk: "Navštívili sme veľmi mokrú dedinu na západe." },
+    tip: "Pred W si povedz „u“ – pery sa samy zaoblia: u-water, u-week."
+  },
+  {
+    kind: "pron",
+    id: "pr-ae",
+    emoji: "😬",
+    title: "Æ vs E: široký a úzky úsmev",
+    hook: "Æ (cat, man) je široké – ústa ako pri „a“; E (bed, men) je úzke – ako slovenské „e“.",
+    lines: [
+      { label: "æ", text: "široké, otvorené", ex: "cat · man · bad · hand · happy" },
+      { label: "e", text: "úzke, krátke", ex: "bed · men · said · head · pen" },
+      { label: "Pozor", text: "man ≠ men · bad ≠ bed · pan ≠ pen" }
+    ],
+    example: { en: "That man said the bed was bad.", sk: "Ten muž povedal, že tá posteľ bola zlá." },
+    tip: "Pri æ sa usmej naširoko a otvor ústa; pri e drž úsmev úzky."
+  },
+  {
+    kind: "pron",
+    id: "pr-long",
+    emoji: "📏",
+    title: "Krátke vs dlhé samohlásky: sit × seat",
+    hook: "Dĺžka mení význam: sit (sedieť) ≠ seat (sedačka), live (žiť) ≠ leave (odísť).",
+    lines: [
+      { label: "krátke", text: "rýchlo a krátko", ex: "sit · live · bit · fill · ship" },
+      { label: "dlhé", text: "natiahnuté", ex: "seat · leave · beat · feel · sheep" },
+      { label: "Pozor", text: "ship (loď) ≠ sheep (ovca) · live ≠ leave" }
+    ],
+    example: { en: "Please sit in this seat and don't leave.", sk: "Sadni si prosím na toto sedadlo a neodchádzaj." },
+    tip: "Dlhú samohlásku natiahni ako dve slabiky: se-eat, le-eave – pomáha rytmus."
+  },
+  {
+    kind: "pron",
+    id: "pr-ed",
+    emoji: "🔚",
+    title: "-ed a -s: tri zvuky na konci",
+    hook: "-ed má tri výslovnosti: /t/ po sykavkách, /d/ po znených a /ɪd/ po t, d. A -s znie ako /s/, /z/ alebo /ɪz/.",
+    lines: [
+      { label: "-ed", text: "/t/ · /d/ · /ɪd/", ex: "worked /t/ · played /d/ · wanted /ɪd/" },
+      { label: "-s", text: "/s/ · /z/ · /ɪz/", ex: "books /s/ · dogs /z/ · boxes /ɪz/" },
+      { label: "Pozor", text: "wanted = 2 slabiky (won-tid), nie „wontd“" }
+    ],
+    example: { en: "She watched a film, played two games and wanted more.", sk: "Pozrela film, zahrala dve hry a chcela viac." },
+    tip: "Po /t, d/ sa pridáva celá slabika „id“ – preto wanted znie ako „won-tid“."
+  },
+  {
+    kind: "pron",
+    id: "pr-stress",
+    emoji: "🥁",
+    title: "Prízvuk: kde je to „ťuknutie“",
+    hook: "Angličtina má prízvuk na jednej slabike – tú silnú vytlieskaj: PHOtograph, phoTOgraphy, inforMAtion.",
+    lines: [
+      { label: "-tion / -sion", text: "prízvuk je na slabike pred ňou", ex: "inforMAtion · deCIsion · eduCAtion" },
+      { label: "-ity", text: "tiež predposledná slabika", ex: "aBIlity · possiBIlity · univerSity" },
+      { label: "Pozor", text: "photograph → phoTOgraphy (prízvuk sa posúva)" }
+    ],
+    example: { en: "Photography is my favourite hobby.", sk: "Fotografovanie je moja obľúbená záľuba." },
+    tip: "V slovenčine je prízvuk na prvej slabike – v angličtine sa presúva: „inforMÁcia“ → inforMAtion."
+  },
+  {
+    kind: "pron",
+    id: "pr-schwa",
+    emoji: "😶",
+    title: "Schwa /ə/: slabiky, ktoré takmer zmiznú",
+    hook: "Neprízvučné samohlásky sa stiahnu na krátke „ə“ (mäkké „e“): banana = b-NA-nə, chocolate = CHOC-lət.",
+    lines: [
+      { label: "banana", text: "/bəˈnɑːnə/", ex: "b-NA-nə – stredná slabika je silná" },
+      { label: "computer", text: "/kəmˈpjuːtə/", ex: "kəm-PJU-tə" },
+      { label: "chocolate", text: "/ˈtʃɒklət/", ex: "CHOC-lət – tri písmená „o“ zmiznú" }
+    ],
+    example: { en: "A computer and a chocolate bar – both have a schwa.", sk: "Počítač a čokoládová tyčinka – v oboch je schwa." },
+    tip: "Nesnaž sa vysloviť každú samohlásku naplno – schwa zrýchli reč a zníži slovenský prízvuk."
+  },
+  {
+    kind: "pron",
+    id: "pr-linking",
+    emoji: "🔗",
+    title: "Počúvanie: want to → wanna",
+    hook: "V hovorovej reči sa slová zlievajú: want to → wanna, going to → gonna, got to → gotta.",
+    lines: [
+      { label: "wanna", text: "want to", ex: "I wanna go home. (chcem ísť domov)" },
+      { label: "gonna", text: "going to", ex: "I'm gonna call you later." },
+      { label: "gotta", text: "got to / have got to", ex: "I gotta go now." }
+    ],
+    example: { en: "I'm gonna tell you what I wanna do.", sk: "Poviem ti, čo chcem urobiť." },
+    tip: "Tieto skrátené tvary nepíš do testov, ale v počúvaní (seriály, podcasty) ich stretneš stále – teraz ich rozpoznáš."
+  },
+
+  // ================= ĎALŠIA VÁRKA: RIEKANKY =================
+  {
+    kind: "rhyme",
+    id: "rh-questions",
+    emoji: "🎵",
+    title: "Otázkové slová: 5 W + H",
+    verses: [
+      "WHAT je čo, WHERE je kde,",
+      "WHEN je kedy, WHY je prečo,",
+      "WHO je kto a HOW je ako –",
+      "šesť slov a rozhovor ti ide!"
+    ],
+    note: "Otázkové slová stoja vždy na začiatku vety: Where do you live? How often…? What time…?",
+    example: "Where did you go, and why?"
+  },
+  {
+    kind: "rhyme",
+    id: "rh-some-any",
+    emoji: "🎵",
+    title: "Some vs any",
+    verses: [
+      "SOME mám – some bread, some money,",
+      "ANY riešim – Do you have any?",
+      "V otázke a v zápore any,",
+      "v kladnej vete some – a hotovo!"
+    ],
+    note: "Výnimka: zdvorilá ponuka „Would you like some tea?“ (some znie prirodzenejšie).",
+    example: "I have some time. Do you have any questions?"
+  },
+  {
+    kind: "rhyme",
+    id: "rh-a-an",
+    emoji: "🎵",
+    title: "A vs an podľa zvuku",
+    verses: [
+      "AN pred samohláskou zvuku:",
+      "an apple, an hour, an egg,",
+      "A pred všetkým ostatným:",
+      "a book, a university, a one-way ticket!"
+    ],
+    note: "Rozhoduje zvuk: an hour (h nepočuť), ale a university (číta sa „jú“) a a one-way ticket (číta sa „uan“).",
+    example: "I need an umbrella – and a one-way ticket."
+  },
+
+  // ================= ĎALŠIA VÁRKA: ZAUJÍMAVOSTI =================
+  {
+    kind: "fact",
+    id: "fact-days",
+    emoji: "📅",
+    title: "Dni a mesiace: bohovia a cisári",
+    text: "Sunday je deň Slnka, Monday deň Mesiaca; Wednesday = Woden, Thursday = Thor, Friday = Frigg. Mesiace: January podľa boha Janusa, March podľa Marsa, July podľa Júlia Caesara a August podľa cisára Augusta.",
+    word: "Thursday"
+  },
+  {
+    kind: "fact",
+    id: "fact-money",
+    emoji: "🪙",
+    title: "Money = bohyňa Juno Moneta",
+    text: "Money je z latinčiny moneta – Rímska mincovňa sídlila v chráme bohyne Juno Moneta. Z rovnakého slova vzniklo aj mint (mincovňa).",
+    word: "money"
+  },
+  {
+    kind: "fact",
+    id: "fact-deadline",
+    emoji: "⏱️",
+    title: "Deadline = „mŕtva čiara“",
+    text: "Deadline je z prostredia vojnových táborov: za čiarou, ktorú nesmel zajatec prekročiť, hrozila smrť – doslova „mŕtva čiara“. Dnes je to najneskorší termín.",
+    word: "deadline"
+  },
+  {
+    kind: "fact",
+    id: "fact-freelance",
+    emoji: "🗡️",
+    title: "Freelance = voľná kopija",
+    text: "Freelance je zo stredoveku: „free lance“ bola kopija, ktorú si rytier bez pána požičal komukoľvek, kto zaplatil. Dnes je to práca na voľnej nohe.",
+    word: "freelance"
+  },
+  {
+    kind: "fact",
+    id: "fact-school",
+    emoji: "🎒",
+    title: "School = voľný čas",
+    text: "School je z gréckeho scholé = voľný čas (ten, keď sa človek mohol venovať učeniu). Rovnaký koreň majú scholar aj scholarship.",
+    word: "school"
+  },
+  {
+    kind: "fact",
+    id: "fact-food",
+    emoji: "🍫",
+    title: "Čokoláda a paradajka z Mexika",
+    text: "Chocolate je z aztéckeho jazyka nahuatl (xocolātl), tomato z tomatl. Z indických jazykov máme shampoo (chāmpo), pyjama, bungalow aj jungle (jangal).",
+    word: "chocolate"
   }
 ];

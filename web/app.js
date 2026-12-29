@@ -299,6 +299,7 @@
     const defs = [
       { k: 'duel', emoji: '⚔️', label: 'Duely' },
       { k: 'trick', emoji: '🧠', label: 'Fígle' },
+      { k: 'pron', emoji: '🎤', label: 'Výslovnosť' },
       { k: 'rhyme', emoji: '🎵', label: 'Riekanky' },
       { k: 'falsefriends', emoji: '🎭', label: 'Falošní priatelia' },
       { k: 'fact', emoji: '💡', label: 'Zaujímavosti' },
@@ -642,6 +643,7 @@
     const tips = D.tips || [];
     const duels = tips.filter(t => t.kind === 'duel');
     const tricks = tips.filter(t => t.kind === 'trick');
+    const prons = tips.filter(t => t.kind === 'pron');
     const rhymes = tips.filter(t => t.kind === 'rhyme');
     const ffs = tips.filter(t => t.kind === 'falsefriends');
     const facts = tips.filter(t => t.kind === 'fact');
@@ -728,6 +730,7 @@
       const cats = [
       { k: 'duel', emoji: '⚔️', label: 'Duely', items: duels, render: duelHtml, desc: 'Dvojice, ktoré sa pletú najčastejšie – rozhodovacia otázka, dve karty vedľa seba a „Pozor na túto chybu“.' },
       { k: 'trick', emoji: '🧠', label: 'Fígle', items: tricks, render: trickHtml, desc: 'Mnemotechniky a fígle na zapamätanie pravidiel.' },
+      { k: 'pron', emoji: '🎤', label: 'Výslovnosť', items: prons, render: trickHtml, desc: 'Ako vysloviť th, v/w, æ, dlhé samohlásky, prízvuk, schwa – s príkladmi a 🔊.' },
       { k: 'rhyme', emoji: '🎵', label: 'Riekanky', items: rhymes, render: rhymeHtml, desc: 'Krátke rýmovačky na odriekanie nahlas – s príkladom a vysvetlením.' },
       { k: 'falsefriends', emoji: '🎭', label: 'Falošní priatelia', items: ffs, render: ffHtml, desc: 'Slová, ktoré vyzerajú ako slovenčina, ale znamenajú niečo iné.' },
       { k: 'fact', emoji: '💡', label: 'Zaujímavosti', items: facts, render: factHtml, desc: 'Prečo sa anglické slová volajú tak, ako sa volajú – pôvod a príbehy.' },
