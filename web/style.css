@@ -1495,10 +1495,11 @@ body.in-session .app { padding-bottom: calc(44px + env(safe-area-inset-bottom));
 
 /* duel – karta v štýle vzdelávacích kariet (will vs going to) */
 .duel-card {
-  background: linear-gradient(180deg, #1a2966 0%, #111c4c 100%);
-  color: #f4f1e6;
+  background: linear-gradient(180deg, #fffefb 0%, #fbf6ea 100%);
+  color: var(--ink);
+  border: 1px solid var(--line);
   padding: 20px 16px 18px;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 .duel-title {
   font-family: var(--serif);
@@ -1508,13 +1509,13 @@ body.in-session .app { padding-bottom: calc(44px + env(safe-area-inset-bottom));
   margin: 0 0 4px;
   line-height: 1.15;
 }
-.duel-accent { color: #f08a3c; }
-.duel-q { text-align: center; font-size: 13px; opacity: .85; margin: 0 0 14px; }
+.duel-accent { color: var(--acc); }
+.duel-q { text-align: center; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
 .duel-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-.duel-col { border-radius: 16px; overflow: hidden; background: #fff; color: #1e2a23; display: flex; flex-direction: column; }
-.duel-head { padding: 10px 14px 9px; color: #fff; display: flex; flex-direction: column; gap: 1px; }
-.duel-col-left .duel-head { background: linear-gradient(135deg, #e56a1f, #cf4f10); }
-.duel-col-right .duel-head { background: linear-gradient(135deg, #4168d8, #2e54b4); }
+.duel-col { border-radius: 16px; overflow: hidden; background: var(--card); color: var(--ink); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.duel-head { padding: 10px 14px 9px; color: var(--acc-ink); display: flex; flex-direction: column; gap: 1px; }
+.duel-col-left .duel-head { background: linear-gradient(135deg, #c18529, #a86b1a); }
+.duel-col-right .duel-head { background: linear-gradient(135deg, #357a58, #2b6447); }
 .duel-label { font-size: 11.5px; opacity: .92; }
 .duel-word { font-size: clamp(24px, 5vw, 34px); font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
 .duel-body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 8px; }
@@ -1525,32 +1526,34 @@ body.in-session .app { padding-bottom: calc(44px + env(safe-area-inset-bottom));
   font-weight: 700;
   padding: 7px 6px;
   border-radius: 10px;
-  border: 1.5px dashed #b4bedb;
-  color: #1e2a23;
-  background: #fbfcff;
+  border: 1.5px dashed var(--line);
+  color: var(--ink);
+  background: var(--bg);
 }
-.duel-col-left .duel-form { border-color: #e08a52; }
-.duel-col-right .duel-form { border-color: #7e9ae6; }
-.duel-ex { background: #eef2fc; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; }
+.duel-col-left .duel-form { border-color: #d9a04a; }
+.duel-col-right .duel-form { border-color: #9cc4ab; }
+.duel-ex { background: var(--bg); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; }
+.duel-col-left .duel-ex { background: var(--amber-soft); }
+.duel-col-right .duel-ex { background: var(--acc-soft); }
 .duel-ex-en { font-size: 13.5px; font-weight: 700; line-height: 1.35; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.duel-ex-sk { font-size: 12px; color: #5d6b7e; }
-.duel-card .speak-btn { width: 26px; height: 26px; border-color: #cdd6ee; color: #2e54b4; background: #fff; }
+.duel-ex-sk { font-size: 12px; color: var(--muted); }
+.duel-card .speak-btn { width: 26px; height: 26px; border-color: var(--line); color: var(--acc); background: var(--card); }
 .duel-card .speak-btn svg { width: 14px; height: 14px; }
 .duel-trap {
   margin-top: 12px;
-  background: #fff2e8;
-  color: #3a2415;
+  background: var(--amber-soft);
+  color: var(--ink);
   border-radius: 14px;
   padding: 11px 14px 12px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-.duel-trap b { color: #b4440f; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; }
+.duel-trap b { color: var(--amber-ink); font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; }
 .duel-trap-ctx { font-size: 13px; }
-.duel-trap-wrong { font-size: 13px; color: #8a6a5a; }
+.duel-trap-wrong { font-size: 13px; color: var(--muted); }
 .duel-trap-wrong s { text-decoration-thickness: 1.5px; }
-.duel-trap-right { font-size: 13.5px; font-weight: 700; }
+.duel-trap-right { font-size: 13.5px; font-weight: 700; color: var(--good-ink); }
 
 /* bloopers – ❌ → ✅ */
 .bloop-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
