@@ -17,7 +17,7 @@ Statická PWA na učenie angličtiny (bez backendu, bez závislostí). Funguje o
 | **Denný mix** | 10 otázok: 4× slovíčka (prednostne tie, ktoré sú na opakovanie) + 3× gramatika/časy (prednostne chyby) + 3× počúvanie. |
 | **Prehľad** | Séria dní (streak), celkové XP, 14-dňový graf aktivity, pokrok po sekciách (vrátane rozprávania), presnosť vo cvičeniach, precvičenie chýb, nastavenia (denný cieľ 30/50/80 XP, rýchlosť hlasu, reset pokroku). |
 
-**Úrovne:** A1, A2, B1, B2, C1, C2 alebo „Všetky úrovne“ – prepína sa v hlavičke (uložené v pokroku). Filtrujú sa slovíčka, gramatika, frázy, otázky na časy, rozprávanie aj denný mix. Karty časov sú vždy všetky (referencia); ak pre úroveň nie sú otázky/drily, časy a rozprávanie sa doplnia z ostatných úrovní. Pre C1 nie sú frázy (počúvanie sa automaticky vypne); C2 má zatiaľ len slovíčka – gramatika ukáže prázdny stav s výzvou prepnúť úroveň, časy a rozprávanie sa doplnia z celého poolu.
+**Úrovne:** A1, A2, B1, B2, C1, C2 alebo „Všetky úrovne“ – prepína sa v hlavičke (uložené v pokroku). Filtrujú sa slovíčka, gramatika, frázy, otázky na časy, rozprávanie aj denný mix. Karty časov sú vždy všetky (referencia); ak pre úroveň nie sú otázky/drily, časy a rozprávanie sa doplnia z ostatných úrovní. Pre C1 je teraz 11 fráz v 2 situáciách (Stratégia a projekty, Diskusia a argumentácia), takže počúvanie je dostupné aj pre C1; C2 má zatiaľ len slovíčka – gramatika ukáže prázdny stav s výzvou prepnúť úroveň, časy a rozprávanie sa doplnia z celého poolu.
 
 ## Ako to funguje
 
