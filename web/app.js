@@ -382,6 +382,11 @@
           <span class="tile-body"><b>Počúvanie</b><small>Výber významu aj diktát</small></span>
           <span class="tile-arrow">→</span>
         </a>
+        <a class="tile tile-wide tile-tips" href="#/tipy">
+          <span class="tile-ico">🧠</span>
+          <span class="tile-body"><b>Tipy a triky – čo kedy použiť a prečo</b><small>4 rozhodovacie duely (will vs going to…), 10 fígľov a 16 slovenských chýb</small></span>
+          <span class="tile-arrow">→</span>
+        </a>
       </div>
 
       <a class="tile tile-wide" href="#/casy">
@@ -574,6 +579,12 @@
         </button>
       </div>
       </div>
+
+      <a class="tips-cta" href="#/tipy">
+        <span class="tips-cta-ico">🧠</span>
+        <span class="tips-cta-body"><b>Tipy a triky – čo kedy použiť a prečo</b><small>Rozhodovacie duely (will vs going to, present perfect vs past simple…), fígle na zapamätanie a chyby, ktoré prezrádzajú Slováka</small></span>
+        <span class="tile-arrow">→</span>
+      </a>
 
       ${groups.map(g => {
         const list = tenses.filter(t => t.time === g.id);

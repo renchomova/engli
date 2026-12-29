@@ -1725,3 +1725,14 @@ body {
   .home .hero-row { flex: none; align-items: flex-start; gap: 26px; }
   .home .hero-cta { margin-top: auto; }
 }
+
+/* Tipy a triky – dlaždica medzi úvodnými dlaždicami + výraznejší odkaz vo Fígeli dňa */
+.tiles .tile-wide { grid-column: 1 / -1; margin-bottom: 0; }
+.tile-tips .tile-ico { background: var(--amber-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc-2) 25%, transparent); }
+.tip-day .wotd-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 10px; padding: 7px 12px; border-radius: 999px;
+  background: var(--acc-soft); color: var(--acc);
+  font-size: 13px; font-weight: 650; text-decoration: none;
+}
+.tip-day .wotd-link:hover { text-decoration: none; background: color-mix(in srgb, var(--acc-soft) 85%, var(--acc) 8%); }
