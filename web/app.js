@@ -3,7 +3,7 @@
   'use strict';
 
   const D = window.ENG_DATA || {};
-  const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   const STORE_KEY = 'engli.v1';
   const INTERVALS = [0, 1, 2, 4, 7, 15, 30, 60];
   const GOALS = [30, 50, 80];
@@ -258,7 +258,7 @@
       case 'slovicka': r.args.length ? renderTopic(parseInt(r.args[0], 10)) : renderVocab(); break;
       case 'gramatika': r.args.length ? renderGrammarSet(parseInt(r.args[0], 10)) : renderGrammar(); break;
       case 'casy': renderTenses(); break;
-      case 'tipy': renderTips(); break;
+      case 'tipy': renderTips(r.args[0]); break;
       case 'frazy': r.args.length ? renderPhraseSit(parseInt(r.args[0], 10)) : renderPhrases(); break;
       case 'pocuvanie': renderListen(); break;
       case 'prehlad': renderStats(); break;
@@ -369,7 +369,7 @@
         </a>
         <a class="tile" href="#/gramatika">
           <span class="tile-ico">✏️</span>
-          <span class="tile-body"><b>Gramatika</b><small>${gDone} z ${gSets.length} tém hotových</small></span>
+          <span class="tile-body"><b>Gramatika</b><small>${gSets.length ? gDone + ' z ' + gSets.length + ' tém hotových' : 'Pre túto úroveň zatiaľ bez cvičení'}</small></span>
           <span class="tile-arrow">→</span>
         </a>
         <a class="tile" href="#/frazy">
@@ -608,7 +608,7 @@
   // =========================================================
   //  TIPY A TRIKY
   // =========================================================
-  function renderTips() {
+  function renderTips(catArg) {
     document.title = 'Tipy a triky – Engli';
     const tips = D.tips || [];
     const duels = tips.filter(t => t.kind === 'duel');
@@ -696,18 +696,35 @@
         ${f.word ? `<span class="fact-word">slovíčko: <b>${esc(f.word)}</b></span>` : ''}
       </article>`;
 
+      const cats = [
+      { k: 'duel', emoji: '⚔️', label: 'Duely', items: duels, render: duelHtml, desc: 'Dvojice, ktoré sa pletú najčastejšie – rozhodovacia otázka, dve karty vedľa seba a „Pozor na túto chybu“.' },
+      { k: 'trick', emoji: '🧠', label: 'Fígle', items: tricks, render: trickHtml, desc: 'Mnemotechniky a fígle na zapamätanie pravidiel.' },
+      { k: 'rhyme', emoji: '🎵', label: 'Riekanky', items: rhymes, render: rhymeHtml, desc: 'Krátke rýmovačky na odriekanie nahlas – s príkladom a vysvetlením.' },
+      { k: 'falsefriends', emoji: '🎭', label: 'Falošní priatelia', items: ffs, render: ffHtml, desc: 'Slová, ktoré vyzerajú ako slovenčina, ale znamenajú niečo iné.' },
+      { k: 'fact', emoji: '💡', label: 'Zaujímavosti', items: facts, render: factHtml, desc: 'Prečo sa anglické slová volajú tak, ako sa volajú – pôvod a príbehy.' },
+      { k: 'bloopers', emoji: '🚨', label: 'Chyby', items: bloops, render: bloopHtml, desc: 'Typické slovenské chyby – ❌ nesprávne → ✅ správne a prečo.' }
+    ].filter(c => c.items.length);
+    cats.forEach(c => {
+      if (c.k === 'falsefriends') c.count = ffs.reduce((n, f) => n + f.rows.length, 0);
+      else if (c.k === 'bloopers') c.count = bloops.reduce((n, b) => n + b.rows.length, 0);
+      else c.count = c.items.length;
+    });
+    let catIdx = cats.findIndex(c => c.k === catArg);
+    if (catIdx < 0) catIdx = 0;
+    const cat = cats[catIdx];
+    const nextCat = cats[(catIdx + 1) % cats.length];
+
     app.innerHTML = `
-      ${pageHead('Tipy a triky', 'Fígle a mnemotechniky na zapamätanie gramatiky – aj chyby, ktoré prezrádzajú Slováka. 😅')}
-      <div class="card tips-intro">
-        <p>Najlepšie fungujú <b>rozhodovacie otázky</b>: namiesto memorovania pravidla si v hlave polož jednu otázku (napr. „Kedy padlo rozhodnutie?“) a čas sa rozhodne sám. Nižšie nájdeš aj <b>riekanky</b> na odriekanie, <b>falošných priateľov</b> a <b>zaujímavosti</b> o pôvode slov. Ku každej karte patria príklady – ťukni na 🔊 a prečítaj si vetu nahlas.</p>
-      </div>
-      ${duels.length ? `<h2 class="section-title">⚔️ Dvojice, ktoré sa pletú najčastejšie</h2>${duels.map(duelHtml).join('')}` : ''}
-      ${tricks.length ? `<h2 class="section-title">🧠 Fígle a mnemotechniky</h2>${tricks.map(trickHtml).join('')}` : ''}
-      ${rhymes.length ? `<h2 class="section-title">🎵 Pomocné riekanky a rýmovačky</h2>${rhymes.map(rhymeHtml).join('')}` : ''}
-      ${ffs.length ? `<h2 class="section-title">🎭 Falošní priatelia (false friends)</h2>${ffs.map(ffHtml).join('')}` : ''}
-      ${facts.length ? `<h2 class="section-title">💡 Zaujímavosti – prečo sa to tak volá</h2>${facts.map(factHtml).join('')}` : ''}
-      ${bloops.length ? `<h2 class="section-title">🚨 Chyby, ktoré prezrádzajú</h2>${bloops.map(bloopHtml).join('')}` : ''}
+      ${pageHead('Tipy a triky', 'Fígle a mnemotechniky na zapamätanie gramatiky – vyber si kategóriu.')}
+      <nav class="tip-cats" aria-label="Kategórie tipov">
+        ${cats.map(c => `<a class="tip-cat${c.k === cat.k ? ' is-active' : ''}" href="#/tipy/${c.k}"${c.k === cat.k ? ' aria-current="page"' : ''}>${c.emoji} ${esc(c.label)}<span class="tip-cat-n">${c.count}</span></a>`).join('')}
+      </nav>
+      <p class="tip-catdesc">${esc(cat.desc)}</p>
+      ${cat.k === 'duel' ? `<div class="card tips-intro"><p>Najlepšie fungujú <b>rozhodovacie otázky</b>: namiesto memorovania pravidla si v hlave polož jednu otázku (napr. „Kedy padlo rozhodnutie?“) a čas sa rozhodne sám. Hore si prepni kategóriu – <b>fígle</b>, <b>riekanky</b>, <b>falošných priateľov</b>, <b>zaujímavosti</b> a <b>chyby</b>. Ku každej karte patria príklady – ťukni na 🔊 a prečítaj si vetu nahlas.</p></div>` : ''}
+      <div class="tip-cat-list">${cat.items.map(cat.render).join('')}</div>
+      <a class="tip-next" href="#/tipy/${nextCat.k}"><span>Ďalej: ${nextCat.emoji} ${esc(nextCat.label)}</span><span aria-hidden="true">→</span></a>
     `;
+    window.scrollTo(0, 0);
   }
 
   // =========================================================
@@ -730,10 +747,11 @@
         <span class="tips-cta-body"><b>Tipy a triky na zapamätanie</b><small>Rozhodovacie otázky, mnemotechniky a chyby, ktoré prezrádzajú Slováka</small></span>
         <span class="tile-arrow">→</span>
       </a>
+      ${sets.length ? `
       <section class="card progress-card">
         <div class="pc-row"><span>Hotové témy</span><b>${done} / ${sets.length}</b></div>
-        <div class="bar"><span style="width:${sets.length ? Math.round(done / sets.length * 100) : 0}%"></span></div>
-      </section>
+        <div class="bar"><span style="width:${Math.round(done / sets.length * 100)}%"></span></div>
+      </section>` : ''}
       <div class="rows">
         ${sets.map(s => {
           const i = D.grammar.indexOf(s);

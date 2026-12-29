@@ -1,7 +1,8 @@
-/* Engli – slovná zásoba (24 tém, 325 slovíčok, úrovne A1–C1; pokročilé a business témy hore, základy dole) */
+/* Engli – slovná zásoba (25 tém, 349 slovíčok, úrovne A1–C2; najťažšie a business témy hore, základy dole) */
 window.ENG_DATA = window.ENG_DATA || {};
 
 ENG_DATA.vocabTopics = [
+  { name: "C2: Majstrovské slovíčka", emoji: "🏆", desc: "Najtvršie oriešky: nuansy, ktoré odlíšia C1 od C2" },
   { name: "Business English II – leadership", emoji: "🧭", desc: "Vedenie ľudí, stratégia a strategické rozhodovanie" },
   { name: "Business English", emoji: "🏢", desc: "Korporátna slovná zásoba: meetingy, čísla, projekty" },
   { name: "Financie a ekonomika", emoji: "📈", desc: "Trhy, peniaze a ekonomické ukazovatele" },
@@ -400,5 +401,31 @@ ENG_DATA.vocab = [
   { topic: "Nuansy a synonymá", level: "C1", en: "conversely", sk: "naopak", pos: "adv.", ex: "Conversely, higher prices can reduce demand." },
   { topic: "Nuansy a synonymá", level: "C1", en: "notably", sk: "najmä, pozoruhodne", pos: "adv.", ex: "Sales grew, most notably in the Asian market." },
   { topic: "Nuansy a synonymá", level: "C1", en: "profound", sk: "hlboký, výrazný", pos: "adj.", ex: "AI will have a profound impact on the job market." },
-  { topic: "Nuansy a synonymá", level: "C1", en: "viable", sk: "životaschopný, uskutočniteľný", pos: "adj.", ex: "We need a viable alternative before we drop the old system." }
+  { topic: "Nuansy a synonymá", level: "C1", en: "viable", sk: "životaschopný, uskutočniteľný", pos: "adj.", ex: "We need a viable alternative before we drop the old system." },
+
+  // 25. C2: Majstrovské slovíčka (C2)
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "ubiquitous", sk: "všadeprítomný", pos: "adj.", ex: "Smartphones have become ubiquitous in everyday life." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "ephemeral", sk: "pominuteľný, krátko trvajúci", pos: "adj.", ex: "The fame of most viral videos is ephemeral." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "capricious", sk: "vrtkavý, náladový", pos: "adj.", ex: "The weather in the mountains is capricious." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "fastidious", sk: "pedantský, prehnane vyberavý", pos: "adj.", ex: "He is fastidious about his handwriting." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "gregarious", sk: "spoločenský, družný", pos: "adj.", ex: "My gregarious colleague makes friends everywhere." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "tacit", sk: "nevyslovený, mlčky predpokladaný", pos: "adj.", ex: "We had a tacit agreement not to mention it." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "reticent", sk: "zdržanlivý, málovravný", pos: "adj.", ex: "She was reticent about her plans." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "ostentatious", sk: "okázalý, nápadný", pos: "adj.", ex: "They live in an ostentatious villa by the lake." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "perfunctory", sk: "povrchný, len zo zvyku", pos: "adj.", ex: "He gave a perfunctory nod and left." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "nonchalant", sk: "ľahostajný, nenútený", pos: "adj.", ex: "She tried to sound nonchalant about the promotion." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "idiosyncratic", sk: "osobitý, zvláštny", pos: "adj.", ex: "His idiosyncratic style makes him easy to recognise." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "insidious", sk: "zákerný, nenápadne škodlivý", pos: "adj.", ex: "Stress can have an insidious effect on health." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "quintessential", sk: "typický, stelesnený", pos: "adj.", ex: "It's the quintessential English village." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "sanguine", sk: "optimistický, bezstarostný", pos: "adj.", ex: "She remains sanguine about the outcome." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "unequivocal", sk: "jednoznačný, nepochybný", pos: "adj.", ex: "The board gave unequivocal support to the plan." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "circumvent", sk: "obísť, vyhnúť sa", pos: "v.", ex: "They tried to circumvent the new rules." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "exacerbate", sk: "zhoršiť, vyhrotiť", pos: "v.", ex: "The delay only exacerbated the problem." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "corroborate", sk: "potvrdiť, podporiť (dôkazmi)", pos: "v.", ex: "Two witnesses corroborated his story." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "scrutinize", sk: "dôkladne skúmať", pos: "v.", ex: "Auditors will scrutinize every invoice." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "placate", sk: "upokojiť, udobriť", pos: "v.", ex: "They offered a refund to placate the customer." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "prolific", sk: "plodný, tvorivý", pos: "adj.", ex: "She is a prolific writer of short stories." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "austere", sk: "strohý, asketický", pos: "adj.", ex: "The office was austere but spotless." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "benevolent", sk: "dobrosrdečný, zhovievavý", pos: "adj.", ex: "A benevolent uncle paid for her studies." },
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "hinder", sk: "brániť, prekážať", pos: "v.", ex: "Heavy rain hindered the rescue operation." }
 ];

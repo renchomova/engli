@@ -308,6 +308,7 @@ body.in-session .app { padding-bottom: calc(44px + env(safe-area-inset-bottom));
 .lv-B1 { background: #faeed3; color: #8a5a12; }
 .lv-B2 { background: #ece4f7; color: #5a3d8a; }
 .lv-C1 { background: #f8e0dd; color: #9a3b34; }
+.lv-C2 { background: #2f3b35; color: #f1f5ef; }
 .level-tile {
   width: 46px;
   height: 46px;
@@ -1783,3 +1784,37 @@ body {
 @media (min-width: 900px) {
   .ff-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
 }
+
+/* ============================================================
+   Tipy a triky – kategórie (chips) + „Ďalej“ odkaz
+   ============================================================ */
+.tip-cats {
+  display: flex; gap: 7px; overflow-x: auto;
+  padding: 2px 2px 8px; margin: 0 -2px 6px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.tip-cats::-webkit-scrollbar { display: none; }
+.tip-cat {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  padding: 8px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font-size: 13.5px; font-weight: 650; text-decoration: none; white-space: nowrap;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.tip-cat:hover { border-color: color-mix(in srgb, var(--acc) 40%, var(--line)); }
+.tip-cat.is-active { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+.tip-cat-n {
+  font-size: 11.5px; font-weight: 700; padding: 0 5px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent); opacity: .8;
+}
+.tip-cat.is-active .tip-cat-n { background: rgba(255, 255, 255, .22); opacity: 1; }
+.tip-catdesc { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+.tip-next {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin: 16px 0 4px; padding: 14px 16px;
+  border-radius: var(--r-lg); border: 1px dashed color-mix(in srgb, var(--acc) 35%, var(--line));
+  background: var(--card); color: var(--acc); font-weight: 650; font-size: 15px; text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.tip-next:hover { background: var(--acc-soft); border-style: solid; border-color: var(--acc); }
