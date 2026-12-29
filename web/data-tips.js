@@ -1102,5 +1102,391 @@ ENG_DATA.tips = [
     title: "Múzeum = dom Múz",
     text: "Museum je z gréckeho mouseion – chrám Múz, patrónok umení a vied. Z rovnakého koreňa je aj music (hudba).",
     word: "museum"
+  },
+
+  // ================= DUELY – ĎALŠIA VÁRKA =================
+  {
+    kind: "duel",
+    id: "speak-vs-talk",
+    title: "speak alebo talk?",
+    accent: "alebo",
+    question: "Opýtaj sa: Ide o jazyk a oficiálnu situáciu, alebo o rozhovor?",
+    left: {
+      label: "Jazyk a oficiálne situácie",
+      word: "speak",
+      when: ["Predmet: speak English, speak French", "Formálne: speak to the class, speak at a conference"],
+      form: "speak + jazyk / speak to somebody",
+      examples: [
+        { en: "She speaks three languages.", sk: "Hovorí tromi jazykmi." },
+        { en: "The manager will speak to the team.", sk: "Manažér prehovorí k tímu." }
+      ]
+    },
+    right: {
+      label: "Rozhovor medzi ľuďmi",
+      word: "talk",
+      when: ["talk to / talk with sb = rozprávať sa s niekým", "Neformálne: We talked for hours."],
+      form: "talk to / talk with sb · talk about sth",
+      examples: [
+        { en: "I talked to my sister for an hour.", sk: "Hodinu som sa rozprával so sestrou." },
+        { en: "Let's talk about it later.", sk: "Pohovoríme o tom neskôr." }
+      ]
+    },
+    trap: {
+      context: "„Hovoríš po anglicky?“",
+      wrong: "Do you talk English?",
+      right: "Do you speak English?"
+    }
+  },
+  {
+    kind: "duel",
+    id: "rob-vs-steal",
+    title: "rob alebo steal?",
+    accent: "alebo",
+    question: "Opýtaj sa: Okrádam osobu, alebo kradnem vec?",
+    left: {
+      label: "Niekomu – osoba je predmet",
+      word: "rob",
+      when: ["rob somebody = okradnúť niekoho (osoba)", "rob a bank, rob a house"],
+      form: "rob + somebody / rob + miesto",
+      examples: [
+        { en: "Someone robbed the bank last night.", sk: "Niekto v noci vykradol banku." },
+        { en: "They robbed an old man in the street.", sk: "Na ulici okradli starého muža." }
+      ]
+    },
+    right: {
+      label: "Vec – čo zmizlo",
+      word: "steal",
+      when: ["steal something = ukradnúť vec", "steal from sb = ukradnúť niekomu (niečo)"],
+      form: "steal + something (from somebody)",
+      examples: [
+        { en: "Someone stole my bike.", sk: "Niekto mi ukradol bicykel." },
+        { en: "He stole money from the till.", sk: "Ukradol peniaze z pokladne." }
+      ]
+    },
+    trap: {
+      context: "„Ukradli mi peňaženku.“",
+      wrong: "They robbed my wallet.",
+      right: "They stole my wallet."
+    }
+  },
+  {
+    kind: "duel",
+    id: "remember-vs-remind",
+    title: "remember alebo remind?",
+    accent: "alebo",
+    question: "Opýtaj sa: Pamätám si ja, alebo pripomínam niekomu?",
+    left: {
+      label: "Pamätať si (ja)",
+      word: "remember",
+      when: ["remember sth / remember doing", "remember to do = nezabudni urobiť"],
+      form: "remember + (to) sloveso / podstatné meno",
+      examples: [
+        { en: "I remember my first day at school.", sk: "Pamätám si svoj prvý deň v škole." },
+        { en: "Remember to lock the door.", sk: "Nezabudni zamknúť dvere." }
+      ]
+    },
+    right: {
+      label: "Pripomenúť (niekomu)",
+      word: "remind",
+      when: ["remind sb of sth = pripomenúť niekomu niečo", "remind sb to do sth = pripomenúť, aby…"],
+      form: "remind + somebody + to / that…",
+      examples: [
+        { en: "Please remind me to call the doctor.", sk: "Pripomeň mi prosím, aby som zavolal lekárovi." },
+        { en: "She reminds me of my mother.", sk: "Pripomína mi moju mamu." }
+      ]
+    },
+    trap: {
+      context: "„Pripomeň mi to zajtra.“",
+      wrong: "Remember me it tomorrow.",
+      right: "Remind me of it tomorrow."
+    }
+  },
+  {
+    kind: "duel",
+    id: "teach-vs-learn",
+    title: "teach alebo learn?",
+    accent: "alebo",
+    question: "Opýtaj sa: Učí niekto niekoho, alebo sa niekto učí?",
+    left: {
+      label: "Učiť (niekoho)",
+      word: "teach",
+      when: ["teach sb sth = učiť niekoho", "teach English, teach children"],
+      form: "teach + somebody + something",
+      examples: [
+        { en: "She teaches English at a high school.", sk: "Učí angličtinu na strednej škole." },
+        { en: "My grandfather taught me to swim.", sk: "Starý otec ma naučil plávať." }
+      ]
+    },
+    right: {
+      label: "Učiť sa (sám)",
+      word: "learn",
+      when: ["learn sth = učiť sa niečo", "learn to do = naučiť sa robiť"],
+      form: "learn + something / learn to do",
+      examples: [
+        { en: "I'm learning Spanish this year.", sk: "Tento rok sa učím španielčinu." },
+        { en: "He learned to play the guitar.", sk: "Naučil sa hrať na gitare." }
+      ]
+    },
+    trap: {
+      context: "„Učím sa po anglicky.“",
+      wrong: "I teach English.",
+      right: "I'm learning English."
+    }
+  },
+  {
+    kind: "duel",
+    id: "fun-vs-funny",
+    title: "fun alebo funny?",
+    accent: "alebo",
+    question: "Opýtaj sa: Je to zábava, alebo je to smiešne?",
+    left: {
+      label: "Zábava (baví ma to)",
+      word: "fun",
+      when: ["fun = zábava, pôžitok (have fun, it's fun)", "o činnosti: The party was fun."],
+      form: "fun (podstatné meno / it's fun)",
+      examples: [
+        { en: "We had a lot of fun at the beach.", sk: "Na pláži sme sa veľmi zabávali." },
+        { en: "The game was really fun.", sk: "Hra bola naozaj zábavná." }
+      ]
+    },
+    right: {
+      label: "Smiešne, vtipné",
+      word: "funny",
+      when: ["funny = vtipný, smiešny (rozosmeje ťa)", "o človeku alebo vtipe: He's so funny."],
+      form: "funny (prídavné meno: a funny story)",
+      examples: [
+        { en: "That's a funny joke!", sk: "To je vtipný vtip!" },
+        { en: "Why are you laughing? Is it funny?", sk: "Prečo sa smeješ? Je to smiešne?" }
+      ]
+    },
+    trap: {
+      context: "„Včera sme sa skvelo zabávali.“",
+      wrong: "We had very funny yesterday.",
+      right: "We had a lot of fun yesterday."
+    }
+  },
+  {
+    kind: "duel",
+    id: "bored-vs-boring",
+    title: "bored alebo boring?",
+    accent: "alebo",
+    question: "Opýtaj sa: Nudí sa ten človek, alebo tá vec nudí?",
+    left: {
+      label: "Človek sa nudí (-ed)",
+      word: "bored",
+      when: ["bored = nudí sa (pocit človeka)", "interested, excited, tired… rovnako -ed"],
+      form: "be / feel + bored",
+      examples: [
+        { en: "The children were bored at the party.", sk: "Deti sa na oslave nudili." },
+        { en: "I'm bored – let's go out.", sk: "Nudím sa – poďme von." }
+      ]
+    },
+    right: {
+      label: "Vec nudí (-ing)",
+      word: "boring",
+      when: ["boring = nudný (vlastnosť veci)", "interesting, exciting, tiring… rovnako -ing"],
+      form: "a boring film / book / lesson",
+      examples: [
+        { en: "The film was really boring.", sk: "Film bol naozaj nudný." },
+        { en: "I have a boring job.", sk: "Mám nudnú prácu." }
+      ]
+    },
+    trap: {
+      context: "„Nudí ma to.“",
+      wrong: "I am boring.",
+      right: "I am bored (with it)."
+    }
+  },
+  {
+    kind: "duel",
+    id: "between-vs-among",
+    title: "between alebo among?",
+    accent: "alebo",
+    question: "Opýtaj sa: Medzi dvoma, alebo v skupine?",
+    left: {
+      label: "Medzi dvoma (alebo každým zvlášť)",
+      word: "between",
+      when: ["between A and B", "between the two houses, between you and me"],
+      form: "between + A and B",
+      examples: [
+        { en: "The bank is between the bakery and the pharmacy.", sk: "Banka je medzi pekárňou a lekárňou." },
+        { en: "We shared the pizza between the two of us.", sk: "Pizzu sme si rozdelili medzi sebou dvaja." }
+      ]
+    },
+    right: {
+      label: "V skupine viacerých",
+      word: "among",
+      when: ["among + tri a viac / skupina", "among the trees, among friends"],
+      form: "among + skupina / množstvo",
+      examples: [
+        { en: "She found the keys among the toys.", sk: "Našla kľúče medzi hračkami." },
+        { en: "The house is hidden among the trees.", sk: "Dom je ukrytý medzi stromami." }
+      ]
+    },
+    trap: {
+      context: "„Sme medzi priateľmi.“ (v skupine priateľov)",
+      wrong: "We are between friends.",
+      right: "We are among friends."
+    }
+  },
+  {
+    kind: "duel",
+    id: "beside-vs-besides",
+    title: "beside alebo besides?",
+    accent: "alebo",
+    question: "Opýtaj sa: Je to vedľa (pri), alebo okrem (navyše)?",
+    left: {
+      label: "Vedľa, pri",
+      word: "beside",
+      when: ["beside = vedľa, pri (miesto)", "sit beside me, beside the window"],
+      form: "beside + podstatné meno (miesto)",
+      examples: [
+        { en: "Come and sit beside me.", sk: "Poď si sadnúť vedľa mňa." },
+        { en: "There's a lamp beside the bed.", sk: "Vedľa postele je lampa." }
+      ]
+    },
+    right: {
+      label: "Okrem, navyše",
+      word: "besides",
+      when: ["besides = okrem, navyše", "Besides, … = Navyše, …"],
+      form: "besides + podstatné meno / besides, …",
+      examples: [
+        { en: "Besides English, she speaks French.", sk: "Okrem angličtiny hovorí po francúzsky." },
+        { en: "I don't want to go – besides, I'm tired.", sk: "Nechcem ísť – navyše som unavený." }
+      ]
+    },
+    trap: {
+      context: "„Okrem toho je to drahé.“",
+      wrong: "Beside that, it's expensive.",
+      right: "Besides that, it's expensive."
+    }
+  },
+  {
+    kind: "duel",
+    id: "as-vs-like",
+    title: "as alebo like?",
+    accent: "alebo",
+    question: "Opýtaj sa: Je to ako v skutočnosti (funkcia), alebo sa to len podobá?",
+    left: {
+      label: "Ako v skutočnosti (+ veta, funkcia)",
+      word: "as",
+      when: ["as + veta (podmet + sloveso)", "as = v postavení/funkcii: work as a teacher"],
+      form: "as + veta / as + podstatné meno (funkcia)",
+      examples: [
+        { en: "She works as a nurse.", sk: "Pracuje ako zdravotná sestra." },
+        { en: "Do as I say, not as I do.", sk: "Rob ako hovorím, nie ako robím." }
+      ]
+    },
+    right: {
+      label: "Podoba (like + podstatné meno)",
+      word: "like",
+      when: ["like + podstatné meno / zámeno", "like me, like a child, like this"],
+      form: "like + podstatné meno (podoba)",
+      examples: [
+        { en: "He looks like his father.", sk: "Vyzerá ako jeho otec." },
+        { en: "It tastes like chocolate.", sk: "Chutí ako čokoláda." }
+      ]
+    },
+    trap: {
+      context: "„Robí ako učiteľ.“ (je učiteľ)",
+      wrong: "He works like a teacher.",
+      right: "He works as a teacher."
+    }
+  },
+  {
+    kind: "duel",
+    id: "so-vs-such",
+    title: "so alebo such?",
+    accent: "alebo",
+    question: "Opýtaj sa: Nasleduje prídavné meno, alebo podstatné meno?",
+    left: {
+      label: "Pred prídavným menom",
+      word: "so",
+      when: ["so + prídavné meno / príslovka", "so hot, so fast, so many / much"],
+      form: "so + adj/adv (+ that)",
+      examples: [
+        { en: "It's so cold today!", sk: "Dnes je taká zima!" },
+        { en: "He speaks so quickly.", sk: "Hovorí tak rýchlo." }
+      ]
+    },
+    right: {
+      label: "Pred podstatným menom",
+      word: "such",
+      when: ["such + (a/an) + príd. meno + podstatné meno", "such a nice day, such beautiful weather"],
+      form: "such + (a/an) + adj + noun",
+      examples: [
+        { en: "It was such a nice day.", sk: "Bol to taký pekný deň." },
+        { en: "They're such good friends.", sk: "Sú to takí dobrí priatelia." }
+      ]
+    },
+    trap: {
+      context: "„Bolo také chladné počasie!“",
+      wrong: "It was so a cold weather.",
+      right: "It was such cold weather."
+    }
+  },
+  {
+    kind: "duel",
+    id: "hear-vs-listen",
+    title: "hear alebo listen to?",
+    accent: "alebo",
+    question: "Opýtaj sa: Počujem to (aj keby som nechcel), alebo to zámerne počúvam?",
+    left: {
+      label: "Počuť – nezámerne",
+      word: "hear",
+      when: ["hear sth = počuť (zvuk príde k tebe)", "I can hear you. · Did you hear that?"],
+      form: "hear + podstatné meno / sloveso",
+      examples: [
+        { en: "I can hear music from the next room.", sk: "Počujem hudbu z vedľajšej izby." },
+        { en: "Did you hear what she said?", sk: "Počul si, čo povedala?" }
+      ]
+    },
+    right: {
+      label: "Počúvať – zámerne",
+      word: "listen to",
+      when: ["listen to sth/sb = počúvať (vždy s to)", "listen to music, listen to me"],
+      form: "listen to + podstatné meno / osoba",
+      examples: [
+        { en: "I listen to podcasts every morning.", sk: "Každé ráno počúvam podcasty." },
+        { en: "Listen to this song!", sk: "Vypočuj si túto pesničku!" }
+      ]
+    },
+    trap: {
+      context: "„Počúvam rádio.“",
+      wrong: "I hear the radio.",
+      right: "I listen to the radio."
+    }
+  },
+  {
+    kind: "duel",
+    id: "wear-vs-put-on",
+    title: "wear alebo put on?",
+    accent: "alebo",
+    question: "Opýtaj sa: Mám to na sebe (stav), alebo si to práve obliekam (dej)?",
+    left: {
+      label: "Nosiť – stav",
+      word: "wear",
+      when: ["wear clothes / glasses / a watch = mať na sebe, nosiť", "She wears glasses."],
+      form: "wear + oblečenie (a watch, glasses)",
+      examples: [
+        { en: "She wears a red coat.", sk: "Má na sebe červený kabát." },
+        { en: "He wears glasses every day.", sk: "Každý deň nosí okuliare." }
+      ]
+    },
+    right: {
+      label: "Obliecť si – dej",
+      word: "put on",
+      when: ["put on clothes = obliecť si (vziať na seba)", "Put on your shoes before you go out."],
+      form: "put on + oblečenie",
+      examples: [
+        { en: "Put on your jacket – it's cold.", sk: "Obleč si bundu – je zima." },
+        { en: "She put on her coat and left.", sk: "Obliekla si kabát a odišla." }
+      ]
+    },
+    trap: {
+      context: "„Mám na sebe nové šaty.“",
+      wrong: "I put on new dress.",
+      right: "I'm wearing a new dress."
+    }
   }
 ];
