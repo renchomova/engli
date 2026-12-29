@@ -383,5 +383,33 @@ ENG_DATA.grammar = [
       { type: "choice", q: "This coffee is ___ hot to drink.", options: ["too", "enough", "very", "much"], answer: 0, why: "Príliš = too hot." },
       { type: "fill", q: "The room isn't big ___ for three people.", hint: "enough", accept: ["enough"], why: "Enough ide po prídavnom mene: big enough." }
     ]
+  },
+  {
+    id: "cleft-sentences",
+    title: "Cleft sentences: It was… / What… is",
+    level: "C1",
+    rule: "Zdôraznenie (cleft): It + be + zdôraznený prvok + that/who… (It was Petra who called me. / It's the price that bothers me.) Alebo What + podmet + sloveso + is… (What I need is a holiday. / What she said surprised me.) Po „What I want“ ide vždy is, aj pred množným číslom.",
+    questions: [
+      { type: "choice", q: "___ was Tom who broke the window.", options: ["It", "What", "That", "There"], answer: 0, why: "Cleft: It + was + zdôraznený prvok + who…" },
+      { type: "choice", q: "What I really need ___ a good night's sleep.", options: ["is", "are", "was being", "being"], answer: 0, why: "Po What… nasleduje is: What I need is…" },
+      { type: "fill", q: "___ she said surprised me.", hint: "What / That", accept: ["What"], why: "What + veta = to, čo… (What she said = to, čo povedala)." },
+      { type: "choice", q: "It's the price ___ bothers me.", options: ["that", "what", "it", "when"], answer: 0, why: "Cleft s vecou: It's + podstatné meno + that…" },
+      { type: "order", sk: "Bol to Marek, kto mi to povedal.", answer: "It was Marek who told me.", why: "Cleft zdôrazňuje osobu: It was + Marek + who…" },
+      { type: "fill", q: "All I want ___ a cup of tea.", hint: "is", accept: ["is"], why: "All I want is… = jediné, čo chcem, je…" }
+    ]
+  },
+  {
+    id: "short-agree",
+    title: "Krátke odpovede: so do I / neither do I",
+    level: "C1",
+    rule: "Kladná reakcia: So + pomocné sloveso + podmet (I like coffee. – So do I.). Záporná: Neither (Nor) + pomocné sloveso + podmet (I don't smoke. – Neither do I.). Pomocné sloveso sa berie z vety podľa času: So did I, So have I, So will I, So can I. Po I think/hope/believe sa kráti: I think so / I don't think so; I hope so / I hope not.",
+    questions: [
+      { type: "choice", q: "I love pizza. – So ___ I.", options: ["do", "am", "have", "did"], answer: 0, why: "Kladná reakcia: so + do + I (present simple)." },
+      { type: "choice", q: "She can't drive. – Neither ___ I.", options: ["can", "do", "am", "have"], answer: 0, why: "Záporná reakcia: neither + can + I." },
+      { type: "fill", q: "I'm tired. – So ___ I.", hint: "am / do", accept: ["am"], why: "Po be → so am I." },
+      { type: "choice", q: "He went home early. – So ___ I.", options: ["did", "do", "was", "have"], answer: 0, why: "Past simple → so did I." },
+      { type: "choice", q: "Will you come? – I hope ___ .", options: ["so", "not", "yes", "that"], answer: 0, why: "Kladná nádej: I hope so." },
+      { type: "fill", q: "Is it going to rain? – I hope ___ .", hint: "not / so", accept: ["not"], why: "Záporná nádej: I hope not." }
+    ]
   }
 ];

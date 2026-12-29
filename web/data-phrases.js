@@ -21,7 +21,8 @@ ENG_DATA.phraseSituations = [
   { name: "Small talk", emoji: "👋", desc: "Zoznamovanie a prvé vety s novými ľuďmi" },
   { name: "Bývanie a hľadanie bytu", emoji: "🏠", desc: "Hľadanie bytu, nájom, kaucia a susedia" },
   { name: "Banka a peniaze", emoji: "🏦", desc: "Účet, platby, karta a poplatky" },
-  { name: "Technológie a počítač", emoji: "💻", desc: "Internet, heslá a pomoc s technikou" }
+  { name: "Technológie a počítač", emoji: "💻", desc: "Internet, heslá a pomoc s technikou" },
+  { name: "Diskusia a argumentácia", emoji: "💬", desc: "Formálna diskusia: súhlas, nesúhlas a podložený názor" }
 ];
 
 ENG_DATA.phrases = [
@@ -223,5 +224,15 @@ ENG_DATA.phrases = [
   { situation: "Technológie a počítač", level: "B2", en: "The file is too large to attach to the email.", sk: "Súbor je príliš veľký na priloženie k e-mailu." },
   { situation: "Technológie a počítač", level: "B2", en: "Did you back up your data before the crash?", sk: "Zálohoval si dáta pred pádom systému?" },
   { situation: "Technológie a počítač", level: "B2", en: "You need to turn on two-factor authentication.", sk: "Musíš zapnúť dvojfaktorové overenie.", tip: "two-factor authentication = dvojfaktorové overenie." },
-  { situation: "Technológie a počítač", level: "B2", en: "Let me send you the link.", sk: "Pošlem ti odkaz." }
+  { situation: "Technológie a počítač", level: "B2", en: "Let me send you the link.", sk: "Pošlem ti odkaz." },
+
+  // Diskusia a argumentácia (C1)
+  { situation: "Diskusia a argumentácia", level: "C1", en: "I'd like to play devil's advocate and look at the other side.", sk: "Chcem si zahrať na diablovo advokáta a pozrieť sa aj na druhú stranu." },
+  { situation: "Diskusia a argumentácia", level: "C1", en: "That's a valid point, but the evidence suggests otherwise.", sk: "To je platný argument, ale dôkazy svedčia o inom." },
+  { situation: "Diskusia a argumentácia", level: "C1", en: "To put it another way, we're simply too expensive.", sk: "Inými slovami, sme jednoducho príliš drahí." },
+  { situation: "Diskusia a argumentácia", level: "C1", en: "On balance, I'd argue that the benefits outweigh the risks.", sk: "Po zvážení všetkých strán by som tvrdil, že výhody prevažujú nad rizikami.", tip: "on balance = po zvážení všetkých strán." },
+  { situation: "Diskusia a argumentácia", level: "C1", en: "Let's weigh up the pros and cons before we decide.", sk: "Zvážme výhody a nevýhody, kým sa rozhodneme." },
+  { situation: "Diskusia a argumentácia", level: "C1", en: "It goes without saying that communication matters.", sk: "Netreba ani hovoriť, že komunikácia je dôležitá." },
+  { situation: "Diskusia a argumentácia", level: "C1", en: "I see your point, but have you considered the costs?", sk: "Chápem váš argument, ale zvážili ste náklady?" },
+  { situation: "Diskusia a argumentácia", level: "C1", en: "We need to examine the implications before we commit.", sk: "Musíme zvážiť dôsledky, kým sa do toho pustíme." }
 ];

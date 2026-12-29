@@ -1,10 +1,12 @@
-/* Engli – slovná zásoba (29 tém, 409 slovíčok, úrovne A1–C2; najťažšie a business témy hore, základy dole) */
+/* Engli – slovná zásoba (31 tém, 439 slovíčok, úrovne A1–C2; najťažšie a business témy hore, základy dole) */
 window.ENG_DATA = window.ENG_DATA || {};
 
 ENG_DATA.vocabTopics = [
   { name: "C2: Majstrovské slovíčka", emoji: "🏆", desc: "Najtvršie oriešky: nuansy, ktoré odlíšia C1 od C2" },
   { name: "C1: Frázové slovesá II", emoji: "🔗", desc: "Pokročilé phrasal verbs: come up with, look into, put up with…" },
   { name: "C1: Slovotvorba – predpony a prípony", emoji: "🧩", desc: "Ako z koreňa vyrobiť nové slová: un-, mis-, over-, -ful, -ness…" },
+  { name: "C1: Idiómy III", emoji: "💎", desc: "Obraty pre C1: the last straw, hit the nail on the head, throw in the towel…" },
+  { name: "C1: Abstraktné pojmy a spoločnosť", emoji: "🌐", desc: "Nuansy pre C1: ambiguous, inherent, plausible, mitigate, consensus…" },
   { name: "B2–C1: Technológie a AI", emoji: "🤖", desc: "Dnešná digitálna angličtina: dáta, umelá inteligencia, bezpečnosť" },
   { name: "B1–B2: Cestovanie a dovolenka", emoji: "🧳", desc: "Na ceste: letisko, ubytovanie, výlety a problémy" },
   { name: "Business English II – leadership", emoji: "🧭", desc: "Vedenie ľudí, stratégia a strategické rozhodovanie" },
@@ -499,5 +501,39 @@ ENG_DATA.vocab = [
   { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "landmark", sk: "pamiatka, orientačný bod", pos: "n.", ex: "The Eiffel Tower is the city's most famous landmark." },
   { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "backpacking", sk: "batôžkovanie", pos: "n.", ex: "They went backpacking around Asia." },
   { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "baggage claim", sk: "výdaj batožiny", pos: "n.", ex: "Our suitcases arrived at baggage claim." },
-  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "jet lag", sk: "pásmová choroba", pos: "n.", ex: "It took me two days to get over jet lag." }
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "jet lag", sk: "pásmová choroba", pos: "n.", ex: "It took me two days to get over jet lag." },
+
+  // 30. C1: Idiómy III
+  { topic: "C1: Idiómy III", level: "C1", en: "the last straw", sk: "posledná kvapka (trpezlivosti)", pos: "idiom", ex: "That was the last straw – I'm leaving." },
+  { topic: "C1: Idiómy III", level: "C1", en: "hit the nail on the head", sk: "trafiť klinec po hlavičke", pos: "idiom", ex: "You hit the nail on the head with that comment." },
+  { topic: "C1: Idiómy III", level: "C1", en: "throw in the towel", sk: "vzdať to, hodiť uterák do ringu", pos: "idiom", ex: "After three failed attempts, he threw in the towel." },
+  { topic: "C1: Idiómy III", level: "C1", en: "let the cat out of the bag", sk: "prezradiť tajomstvo", pos: "idiom", ex: "He let the cat out of the bag about the surprise party." },
+  { topic: "C1: Idiómy III", level: "C1", en: "pull someone's leg", sk: "robiť si z niekoho žarty", pos: "idiom", ex: "Relax – I'm just pulling your leg!" },
+  { topic: "C1: Idiómy III", level: "C1", en: "the tip of the iceberg", sk: "špička ľadovca", pos: "idiom", ex: "These complaints are just the tip of the iceberg." },
+  { topic: "C1: Idiómy III", level: "C1", en: "a storm in a teacup", sk: "búrka v pohári vody", pos: "idiom", ex: "The whole argument was a storm in a teacup." },
+  { topic: "C1: Idiómy III", level: "C1", en: "by the skin of one's teeth", sk: "o vlások, tesne", pos: "idiom", ex: "We passed the exam by the skin of our teeth." },
+  { topic: "C1: Idiómy III", level: "C1", en: "in hot water", sk: "v úzkych, v problémoch", pos: "idiom", ex: "He's in hot water with his boss again." },
+  { topic: "C1: Idiómy III", level: "C1", en: "not my cup of tea", sk: "nie moja šálka kávy (nie pre mňa)", pos: "idiom", ex: "Opera isn't really my cup of tea." },
+  { topic: "C1: Idiómy III", level: "C1", en: "off the top of my head", sk: "z hlavy, bez prípravy", pos: "idiom", ex: "Off the top of my head, I'd say about fifty people came." },
+  { topic: "C1: Idiómy III", level: "C1", en: "take something with a pinch of salt", sk: "brať niečo s rezervou", pos: "idiom", ex: "Take his stories with a pinch of salt." },
+  { topic: "C1: Idiómy III", level: "C1", en: "the bottom line", sk: "hlavná vec, podstata (aj: čistý zisk)", pos: "idiom", ex: "The bottom line is that we need more time." },
+  { topic: "C1: Idiómy III", level: "C1", en: "in the same boat", sk: "na jednej lodi, v rovnakej situácii", pos: "idiom", ex: "Don't worry – we're all in the same boat." },
+  { topic: "C1: Idiómy III", level: "C1", en: "a wild goose chase", sk: "zbytočná naháňačka", pos: "idiom", ex: "Looking for that shop was a wild goose chase." },
+
+  // 31. C1: Abstraktné pojmy a spoločnosť
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "ambiguous", sk: "nejednoznačný, dvojzmyselný", pos: "adj.", ex: "His answer was deliberately ambiguous." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "inherent", sk: "vlastný, neoddeliteľne spojený", pos: "adj.", ex: "There are risks inherent in any new business." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "plausible", sk: "vierohodný, pravdepodobný", pos: "adj.", ex: "She gave a plausible explanation for the delay." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "arbitrary", sk: "svojvoľný, náhodný", pos: "adj.", ex: "The rules seemed completely arbitrary." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "nuanced", sk: "nuansovaný, s jemnými odtieňmi", pos: "adj.", ex: "The report takes a nuanced view of the problem." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "mitigate", sk: "zmierniť, zmenšiť (riziko)", pos: "v.", ex: "The company took steps to mitigate the risk." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "advocate", sk: "obhajovať, presadzovať; zástanca", pos: "v./n.", ex: "She advocates a shorter working week." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "deprive", sk: "pripraviť (niekoho o niečo)", pos: "v.", ex: "The new law deprives people of their rights." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "concede", sk: "pripustiť, uznať", pos: "v.", ex: "He finally conceded that he was wrong." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "consensus", sk: "všeobecná zhoda, konsenzus", pos: "n.", ex: "The team reached a consensus on the plan." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "disparity", sk: "veľký rozdiel, nerovnomernosť", pos: "n.", ex: "There is a growing disparity between rich and poor." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "paradigm", sk: "paradigma, vzor (spôsob myslenia)", pos: "n.", ex: "The discovery created a new paradigm in physics." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "trajectory", sk: "vývojová dráha, trajektória", pos: "n.", ex: "Her career has followed an impressive trajectory." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "lucid", sk: "jasný, zrozumiteľný", pos: "adj.", ex: "She gave a lucid explanation of the theory." },
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "ramification", sk: "dôsledok, následok", pos: "n.", ex: "The decision had serious ramifications for the company." }
 ];

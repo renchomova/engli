@@ -1488,5 +1488,35 @@ ENG_DATA.tips = [
       wrong: "I put on new dress.",
       right: "I'm wearing a new dress."
     }
+  },
+
+  // ================= C1 FÍGLE =================
+  {
+    kind: "trick",
+    id: "inversion-after-negative",
+    emoji: "🔄",
+    title: "Inverzia: Never have I seen…",
+    hook: "Keď vetu začneš negatívnym výrazom (never, rarely, seldom, hardly, not only), podmet a pomocné sloveso sa vymenia – znie to ako otázka.",
+    lines: [
+      { label: "never", text: "Never + pomocné sloveso + podmet…", ex: "Never have I seen such a mess. (Nikdy som nevidel taký neporiadok.)" },
+      { label: "rarely / seldom", text: "Rarely + pomocné sloveso + podmet…", ex: "Rarely does she complain. (Zriedka sa sťažuje.)" },
+      { label: "not only… but also", text: "Po not only nasleduje inverzia", ex: "Not only did he apologise, but he also paid. (Nielenže sa ospravedlnil, ale aj zaplatil.)" }
+    ],
+    example: { en: "Never have I met anyone so patient.", sk: "Nikdy som nestretol nikoho takého trpezlivého." },
+    tip: "Ak stojí negatívny výraz na začiatku vety, pomysli: otázka! (Have I… → Never have I…)"
+  },
+  {
+    kind: "trick",
+    id: "used-to-vs-be-used-to",
+    emoji: "🔁",
+    title: "Used to vs be used to",
+    hook: "Used to do = kedysi som robil (už nie). Be used to doing = som zvyknutý robiť (stav teraz). Get used to doing = zvykám si.",
+    lines: [
+      { label: "used to + infinitív", text: "kedysi, už nie", ex: "I used to live in Bratislava. (býval som)" },
+      { label: "be used to + -ing", text: "byť zvyknutý (teraz)", ex: "I'm used to living here. (som zvyknutý)" },
+      { label: "get used to + -ing", text: "zvykať si (proces)", ex: "I'm getting used to working from home." }
+    ],
+    example: { en: "I used to walk to school, but now I'm used to taking the bus.", sk: "Kedysi som chodil do školy pešo, ale teraz som zvyknutý chodiť autobusom." },
+    tip: "Po be/get used to nasleduje -ing; po used to nasleduje infinitív."
   }
 ];

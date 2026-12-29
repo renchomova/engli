@@ -253,7 +253,11 @@ ENG_DATA.tenseQuestions = [
   { id: "tq-49", level: "B2", tense: "past-perfect", type: "form", q: "By the time we got to the cinema, the film ___ .", options: ["had already started", "already started", "has already started", "was already starting"], answer: 0, why: "Dej skorší ako minulý → past perfect." },
   { id: "tq-50", level: "B1", tense: "future-will", type: "form", q: "I don't think he ___ the exam.", options: ["will pass", "passes", "is passing", "passed"], answer: 0, why: "Predpoveď po I don't think → will pass." },
   { id: "tq-51", level: "B1", tense: "future-going-to", type: "form", q: "Look at those clouds – it ___ rain.", options: ["is going to", "will", "goes", "would"], answer: 0, why: "Dôkaz prítomný (obloha) → going to." },
-  { id: "tq-52", level: "C1", tense: "future-perfect", type: "form", q: "By 2030, scientists ___ a cure for many diseases.", options: ["will have found", "will find", "have found", "are finding"], answer: 0, why: "By + budúci čas → future perfect (will have found)." }
+  { id: "tq-52", level: "C1", tense: "future-perfect", type: "form", q: "By 2030, scientists ___ a cure for many diseases.", options: ["will have found", "will find", "have found", "are finding"], answer: 0, why: "By + budúci čas → future perfect (will have found)." },
+  { id: "tq-53", level: "C1", tense: "third-conditional", type: "form", q: "___ I known earlier, I would have changed my plans.", options: ["Had", "If", "Have", "Did"], answer: 0, why: "Inverzia namiesto if: Had I known = Keby som bol vedel." },
+  { id: "tq-54", level: "C1", tense: "past-perfect", type: "situation", sk: "Keď som prišiel na stanicu, vlak už odišiel.", options: ["When I got to the station, the train had already left.", "When I got to the station, the train already left.", "When I had got to the station, the train already left.", "When I get to the station, the train had already left."], answer: 0, why: "Vlak odišiel pred mojím príchodom → past perfect (had left)." },
+  { id: "tq-55", level: "C1", tense: "present-perfect", type: "form", q: "This is the first time I ___ to London.", options: ["have been", "am", "was", "had been"], answer: 0, why: "This is the first time + present perfect (have been)." },
+  { id: "tq-56", level: "C1", tense: "future-perfect", type: "form", q: "By the end of this year, she ___ her degree.", options: ["will have completed", "will complete", "has completed", "completes"], answer: 0, why: "By + budúci termín → future perfect (will have completed)." }
 ];
 
 /* Rozprávacie drily: slovenská inštrukcia → povedz nahlas po anglicky → vzorová odpoveď + TTS */
@@ -309,5 +313,9 @@ ENG_DATA.speakingDrills = [
   { id: "sp-49", level: "B2", tense: "past-perfect", sk: "Povedz, že keď si prišiel, všetci už odišli.", model: "When I arrived, everybody had already left." },
   { id: "sp-50", level: "A2", tense: "future-will", sk: "Povedz, že mu zavoláš zajtra.", model: "I'll call him tomorrow." },
   { id: "sp-51", level: "B1", tense: "future-going-to", sk: "Povedz, že sa zajtra chystáš upratovať dom.", model: "I'm going to clean the house tomorrow." },
-  { id: "sp-52", level: "C1", tense: "future-perfect", sk: "Povedz, že do piatku skončíš správu.", model: "By Friday I will have finished the report." }
+  { id: "sp-52", level: "C1", tense: "future-perfect", sk: "Povedz, že do piatku skončíš správu.", model: "By Friday I will have finished the report." },
+  { id: "sp-53", level: "C1", tense: "third-conditional", sk: "Povedz, že keby si bol vedel, bol by si prišiel skôr.", model: "If I had known, I would have come earlier." },
+  { id: "sp-54", level: "C1", tense: "past-perfect", sk: "Povedz, že keď si prišiel na stanicu, vlak už odišiel.", model: "When I got to the station, the train had already left." },
+  { id: "sp-55", level: "C1", tense: "present-perfect", sk: "Povedz, že toto je prvýkrát, čo si v Londýne.", model: "This is the first time I've been to London." },
+  { id: "sp-56", level: "C1", tense: "future-perfect", sk: "Povedz, že do konca roka dokončíš diplomovku.", model: "By the end of the year, I will have finished my thesis." }
 ];
