@@ -298,5 +298,311 @@ ENG_DATA.tips = [
       { wrong: "How do you call it?", right: "What do you call it?", why: "„Ako sa to volá?“ je po anglicky What…? (nie How…?)." },
       { wrong: "I'm living here since 2019.", right: "I've lived here since 2019.", why: "since + trvá do teraz → present perfect." }
     ]
+  },
+
+  // ================= RIEKANKY A RÝMOVAČKY =================
+  {
+    kind: "rhyme",
+    id: "rh-in-on-at",
+    emoji: "🎵",
+    title: "In, on, at – rýmovačka",
+    verses: [
+      "AT je hodina, ON je deň,",
+      "IN je mesiac, rok – tak si to zaveď!",
+      "at 7 o'clock, on Monday, in May,",
+      "a predložky máš v hlave hneď!"
+    ],
+    note: "Výnimky: at night, at the weekend, at Christmas – tam ide AT, hoci je to „obdobie“.",
+    example: "The meeting is at nine on Monday."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-ed",
+    emoji: "🎵",
+    title: "-ed na konci: id, t, d",
+    verses: [
+      "Po T a D znie /ɪd/ – wanted, needed,",
+      "po sykavke /t/ – worked, kissed,",
+      "po zvyšku /d/ – played, opened,",
+      "tri skupinky a -ed máš isté!"
+    ],
+    note: "Pozor: sykavky sú s, ss, sh, ch, x, k, p, f, th (kissed, watched, worked, stopped).",
+    example: "We needed more time, so we worked late and played music."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-say-tell",
+    emoji: "🎵",
+    title: "Say vs tell – kto komu",
+    verses: [
+      "SAY povie VEC (say hello, say sorry),",
+      "TELL povie KOMU (tell me, tell Anna).",
+      "Say something, tell someone –",
+      "a nikdy už neurobíš chybu takúto!"
+    ],
+    note: "Tell má pri sebe poslucháča: tell me / tell him. Pozor: tell the truth, tell a story – tam ide o vec.",
+    example: "She said goodbye and told me the news."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-much-many",
+    emoji: "🎵",
+    title: "Much vs many",
+    verses: [
+      "MANY počítaš – many books, many coins,",
+      "MUCH nepočítaš – much time, much noise.",
+      "Koľko čoho? – How many? How much?",
+      "A hneď je z toho angličtiny kus!"
+    ],
+    note: "Lots of / a lot of sa hodí k obom a znie prirodzene v každej vete.",
+    example: "How much time do we have? Not many minutes – we have too much to do."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-been-gone",
+    emoji: "🎵",
+    title: "Have been vs have gone",
+    verses: [
+      "BEEN = bol si tam a vrátil sa (späť ťa vidno),",
+      "GONE = odišiel si a ešte tam si (doma prázdno).",
+      "I've been to Paris – som tam a späť,",
+      "she's gone to Paris – ešte tam musí byť!"
+    ],
+    note: "Porovnaj: I've been to Rome (bol som tam, už som doma) × I've gone to Rome (odišiel som do Ríma, som tam).",
+    example: "I've been to Paris twice. She's gone to Paris – she'll be back on Friday."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-i-before-e",
+    emoji: "🎵",
+    title: "I pred E, len nie po C",
+    verses: [
+      "I pred E – believe, achieve, field,",
+      "po C však E – receive, ceiling, receipt.",
+      "A potom tu je weird, seize, either –",
+      "pár výnimiek a píšeš ako Angličan!"
+    ],
+    note: "Klasické anglické pravidlo „I before E except after C“ – výnimky sa uč ako zoznam: weird, seize, either, neither, leisure, protein, receipt.",
+    example: "I believe she received the receipt by email."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-months",
+    emoji: "🎵",
+    title: "Koľko dní má ktorý mesiac",
+    verses: [
+      "Thirty days hath September,",
+      "April, June and November;",
+      "all the rest have thirty-one,",
+      "except February alone!"
+    ],
+    note: "September, apríl, jún a november majú 30 dní; február 28 (a raz za štyri roky 29), ostatné 31.",
+    example: "Thirty days hath September, April, June and November."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-silent",
+    emoji: "🎵",
+    title: "Nemé písmená",
+    verses: [
+      "K sa schová v knife, knee, knock,",
+      "W v write, wrong, wrist,",
+      "B v lamb, climb, comb,",
+      "T v listen, castle, Christmas,",
+      "a L v could, should, would –",
+      "čítaj, akoby tam neboli!"
+    ],
+    note: "Trik: „kn“ je vždy /n/ (know, knife, knee), „wr“ je /r/ (write, wrong), „-mb“ je /m/ (lamb, comb) a „-stle“ je /sl/ (castle, whistle).",
+    example: "I know the knife is on the table, but listen – I can't find it."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-was-were",
+    emoji: "🎵",
+    title: "Was vs were",
+    verses: [
+      "I, he, she, it – WAS (jeden jediný),",
+      "you, we, they – WERE (dav, celá partia).",
+      "Was je sólo, were je tím,",
+      "zapamätaj – a máš to hneď!"
+    ],
+    note: "Básničková pomôcka: „Was = jeden / were = dav“. You bol vždy were (aj jednotné you).",
+    example: "I was at work, and they were at home."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-will-going-to",
+    emoji: "🎵",
+    title: "Will vs going to – rozhodnutie",
+    verses: [
+      "WILL – hneď padlo rozhodnutie (I'll help you!),",
+      "GOING TO – plán v hlave už dlhšie (I'm going to start a course).",
+      "Opýtaj sa: kedy padlo rozhodnutie?",
+      "a čas sa vyberie sám – bez učenia!"
+    ],
+    note: "Opýtaj sa: Kedy padlo rozhodnutie? Teraz (will) alebo už predtým (going to)?",
+    example: "It's cold – I'll close the window. I'm going to start a course next month."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-mustnt",
+    emoji: "🎵",
+    title: "Mustn't vs don't have to",
+    verses: [
+      "MUSTN'T = nesmieš (červená, zákaz!),",
+      "DON'T HAVE TO = nemusíš (sivá, nie je to povinné).",
+      "SHOULD = mal by si (rada od učiteľa),",
+      "a zákaz aj povinnosť máš v hlave hneď."
+    ],
+    note: "Slováci často povedia „mustn't“, keď myslia „nemusíš“ – z povinnosti tak vznikne zákaz.",
+    example: "You mustn't park here. You don't have to bring lunch – we have plenty."
+  },
+
+  // ================= FALOŠNÍ PRIATELIA =================
+  {
+    kind: "falsefriends",
+    id: "false-friends",
+    emoji: "🎭",
+    title: "Falošní priatelia (false friends)",
+    sub: "Slová, ktoré vyzerajú ako slovenčina, ale znamenajú niečo úplne iné – na tieto si daj pozor.",
+    rows: [
+      { en: "actually", looks: "„aktuálne“", real: "v skutočnosti (aktuálne = currently)", example: "Actually, I don't agree." },
+      { en: "eventually", looks: "„eventuálne“", real: "nakoniec, časom", example: "Eventually, we found the right solution." },
+      { en: "sensible", looks: "„senzibilný“", real: "rozumný, praktický (citlivý = sensitive)", example: "That's a sensible idea." },
+      { en: "sympathetic", looks: "„sympatický“", real: "súcitný, chápavý (sympatický = likeable, nice)", example: "She was very sympathetic when I lost my job." },
+      { en: "gymnasium", looks: "„gymnázium“", real: "telocvičňa (gymnázium = grammar school)", example: "We had PE in the gymnasium." },
+      { en: "control", looks: "„kontrola“", real: "ovládať, riadiť (skontrolovať = check)", example: "Can you check the figures? She controls the budget." },
+      { en: "fabric", looks: "„fabrika“", real: "látka, textília (fabrika = factory)", example: "The dress is made of soft fabric." },
+      { en: "magazine", looks: "„magazín“ (sklad)", real: "časopis", example: "I read it in a magazine." },
+      { en: "chef", looks: "„šéf“", real: "šéfkuchár (šéf = boss)", example: "The chef prepared a tasting menu." },
+      { en: "actual", looks: "„aktuálny“", real: "skutočný (aktuálny = current)", example: "The actual cost was higher than we expected." },
+      { en: "college", looks: "„kolégium“", real: "vysoká škola / univerzita (v UK aj stredná škola)", example: "She's at college studying law." },
+      { en: "genial", looks: "„geniálny“", real: "milý, príjemný (geniálny = brilliant)", example: "He's a genial host." },
+      { en: "brilliant", looks: "„briliant“", real: "skvelý, úžasný (drahokam = diamond)", example: "That's a brilliant idea!" },
+      { en: "sympathy", looks: "„sympatia“", real: "súcit (sympatia = liking, crush)", example: "You have my deepest sympathy." },
+      { en: "receipt", looks: "„recept“", real: "potvrdenie, pokladničný blok – vyslovuje sa /rɪˈsiːt/, p sa nečíta (recept = recipe /ˈresəpi/)", example: "Keep the receipt, please." }
+    ]
+  },
+
+  // ================= ZAUJÍMAVOSTI (ETYMOLÓGIA) =================
+  {
+    kind: "fact",
+    id: "fact-robot",
+    emoji: "🤖",
+    title: "Robot je slovanské slovo!",
+    text: "Slovo robot pochádza z češtiny – z „robota“ (nútená práca). Vymyslel ho Karel Čapek pre hru R.U.R. (1920), na návrh svojho brata Josefa. Z češtiny sa rozšírilo do celého sveta – a angličtina si ho požičala ako robot.",
+    word: "robot"
+  },
+  {
+    kind: "fact",
+    id: "fact-salary",
+    emoji: "🧂",
+    title: "Salary = peniaze na soľ",
+    text: "Salary (mzda, plat) je z latinského salarium – peniaze na soľ. Soľ bola v starom Ríme taká vzácna, že z nej vznikol aj výraz „to be worth one's salt“ (byť užitočný). Latinské sal (soľ) je príbuzné so slovenskou soľou aj s anglickým saline.",
+    word: "salary"
+  },
+  {
+    kind: "fact",
+    id: "fact-nice",
+    emoji: "🙂",
+    title: "Nice kedysi znamenalo „hlúpy“",
+    text: "Nice je z latinského nescius – nevedomý, hlúpy. Cez starú francúzštinu a strednú angličtinu sa jeho význam zmierňoval (bláznivý → zdvorilý → milý) až po dnešné „príjemný, milý“.",
+    word: "nice"
+  },
+  {
+    kind: "fact",
+    id: "fact-window",
+    emoji: "🪟",
+    title: "Window = „veterné oko“",
+    text: "Window je zo staroseverčiny – vindauga, doslova „veterné oko“ (vindr = vietor, auga = oko). Pôvodne to bol otvor v streche, cez ktorý unikal dym a vchádzal vzduch.",
+    word: "window"
+  },
+  {
+    kind: "fact",
+    id: "fact-breakfast",
+    emoji: "🍳",
+    title: "Breakfast = prerušenie pôstu",
+    text: "Breakfast je doslova break + fast = „prerušiť pôst“. Fast znamená aj „rýchly“, ale v tomto slove ide o pôst – raňajkami pôst prerušuješ.",
+    word: "breakfast"
+  },
+  {
+    kind: "fact",
+    id: "fact-goodbye",
+    emoji: "👋",
+    title: "Goodbye = „nech je Boh s tebou“",
+    text: "Goodbye je skrátené z „God be with ye“ (nech je Boh s tebou). Podobne aj pozdrav „hello“ je zvolaním, ktorým sa volalo na ľudí.",
+    word: "goodbye"
+  },
+  {
+    kind: "fact",
+    id: "fact-sandwich",
+    emoji: "🥪",
+    title: "Sendvič vymyslel gróf zo Sandwiche",
+    text: "Sandwich pomenovali po 4. grófovi zo Sandwiche (18. storočie). Podľa legendy si dal mäso medzi dva chleby, aby nemusel odísť od hracieho stola.",
+    word: "sandwich"
+  },
+  {
+    kind: "fact",
+    id: "fact-quarantine",
+    emoji: "🚢",
+    title: "Quarantine = 40 dní",
+    text: "Karanténa je z talianskeho quaranta giorni = 40 dní. Lode v Benátkach museli pred vyložením nákladu kotviť 40 dní, aby sa nešírila nákaza.",
+    word: "quarantine"
+  },
+  {
+    kind: "fact",
+    id: "fact-colonel",
+    emoji: "🎖️",
+    title: "Colonel sa číta „kernel“",
+    text: "Colonel (plukovník) je z talianskeho colonnello, ale vyslovuje sa /ˈkɜːnl/ – „kernel“. Zvíťazila tu francúzska výslovnosť, ktorá sa do angličtiny dostala cez stredovekú francúzštinu, hoci pravopis zostal taliansky.",
+    word: "colonel"
+  },
+  {
+    kind: "fact",
+    id: "fact-island",
+    emoji: "🏝️",
+    title: "V island je „s“ omyl",
+    text: "Island (ostrov) je zo staroanglického īegland. Písmeno „s“ pribudlo omylom – pisári si ho pomýlili s latinským insula (ostrov). Preto sa island vyslovuje /ˈaɪlənd/, bez s.",
+    word: "island"
+  },
+  {
+    kind: "fact",
+    id: "fact-places",
+    emoji: "🍔",
+    title: "Slová z miest a ľudí",
+    text: "Hamburger je z nemeckého Hamburg, jeans z talianskeho Janova (Genoa), cardigan podľa lorda Cardigana a boycott podľa kapitána Boycotta, ktorého nájomcovia bojkotovali. Silhouette je po francúzskom ministrovi financií. Kuchyňa je plná miest!",
+    word: "hamburger"
+  },
+  {
+    kind: "fact",
+    id: "fact-tulip",
+    emoji: "🌷",
+    title: "Tulipán = turban",
+    text: "Tulip je z tureckého tülbend = turban – kvet tvarom pripomínal turban. Do angličtiny sa dostal cez novú latinčinu a francúzštinu.",
+    word: "tulip"
+  },
+  {
+    kind: "fact",
+    id: "fact-coffee",
+    emoji: "☕",
+    title: "Coffee a sugar z arabského sveta",
+    text: "Coffee je z arabského qahwa (cez tureckú káhu), sugar z arabského sukkar. Cukor sa do Európy dostal s arabskými obchodníkmi – aj preto je v angličtine slovo sugar a nie „zucker“ ako v nemčine.",
+    word: "coffee"
+  },
+  {
+    kind: "fact",
+    id: "fact-algebra",
+    emoji: "🔢",
+    title: "Algebra, algorithm aj šach – z arabských kníh",
+    text: "Algebra je z arabského al-džabr („zlomenie“, prenášanie), algorithm z mena perzského matematika al-Chvárizmího, check/šach z perzského šáha (šach-mat = kráľ je mŕtvy).",
+    word: "algebra"
+  },
+  {
+    kind: "fact",
+    id: "fact-husband",
+    emoji: "💍",
+    title: "Husband = „pán domu“",
+    text: "Husband je zo staroseverčiny – húsbóndi, doslova „pán domu“ (hús = dom, bóndi = hospodár). Pôvodne to znamenalo gazdu, muža, ktorý vedie domácnosť.",
+    word: "husband"
   }
 ];

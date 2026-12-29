@@ -613,6 +613,9 @@
     const tips = D.tips || [];
     const duels = tips.filter(t => t.kind === 'duel');
     const tricks = tips.filter(t => t.kind === 'trick');
+    const rhymes = tips.filter(t => t.kind === 'rhyme');
+    const ffs = tips.filter(t => t.kind === 'falsefriends');
+    const facts = tips.filter(t => t.kind === 'fact');
     const bloops = tips.filter(t => t.kind === 'bloopers');
 
     const accentTitle = (title, accent) => {
@@ -641,7 +644,7 @@
         ${d.trap ? `<div class="duel-trap"><b>Pozor na túto chybu</b><span class="duel-trap-ctx">${esc(d.trap.context)}</span><span class="duel-trap-wrong">Menej prirodzené: <s>${esc(d.trap.wrong)}</s></span><span class="duel-trap-right">✓ ${esc(d.trap.right)}</span></div>` : ''}
       </article>`;
 
-    const sample = ex => `<div class="tip-sample"><span class="tip-sample-en">${esc(ex.en)} <button class="speak-btn" data-speak="${esc(ex.en)}" aria-label="Prečítať vetu">${ICON.speaker}</button></span><span class="tip-sample-sk">${esc(ex.sk)}</span></div>`;
+    const sample = ex => `<div class="tip-sample"><span class="tip-sample-en">${esc(ex.en)} <button class="speak-btn" data-speak="${esc(ex.en)}" aria-label="Prečítať vetu">${ICON.speaker}</button></span>${ex.sk ? `<span class="tip-sample-sk">${esc(ex.sk)}</span>` : ''}</div>`;
     const trickHtml = t => `
       <article class="tip-card trick-card">
         <div class="tip-head"><span class="tip-emoji">${t.emoji || '💡'}</span><div class="tip-headtext"><h2>${esc(t.title)}</h2></div></div>
@@ -666,13 +669,43 @@
         </ul>
       </article>`;
 
+    const rhymeHtml = r => `
+      <article class="tip-card rhyme-card">
+        <div class="tip-head"><span class="tip-emoji">${r.emoji || '🎵'}</span><div class="tip-headtext"><h2>${esc(r.title)}</h2></div></div>
+        <div class="rhyme-verses">${r.verses.map(v => `<p>${esc(v)}</p>`).join('')}</div>
+        ${r.example ? sample({ en: r.example, sk: '' }) : ''}
+        ${r.note ? `<p class="tip-foot">💡 ${esc(r.note)}</p>` : ''}
+      </article>`;
+
+    const ffHtml = f => `
+      <article class="tip-card ff-card">
+        <div class="tip-head"><span class="tip-emoji">${f.emoji || '🎭'}</span><div class="tip-headtext"><h2>${esc(f.title)}</h2>${f.sub ? `<p class="tip-sub">${esc(f.sub)}</p>` : ''}</div></div>
+        <ul class="ff-list">
+          ${f.rows.map(r => `<li>
+            <div class="ff-en">${esc(r.en)}</div>
+            <div class="ff-mean"><span class="ff-looks">ty myslíš: ${esc(r.looks)}</span><span class="ff-real">✓ ${esc(r.real)}</span></div>
+            <div class="ff-ex">${esc(r.example)} <button class="speak-btn" data-speak="${esc(r.example)}" aria-label="Prečítať vetu">${ICON.speaker}</button></div>
+          </li>`).join('')}
+        </ul>
+      </article>`;
+
+    const factHtml = f => `
+      <article class="tip-card fact-card">
+        <div class="tip-head"><span class="tip-emoji">${f.emoji || '💡'}</span><div class="tip-headtext"><h2>${esc(f.title)}</h2></div></div>
+        <p class="fact-text">${esc(f.text)}</p>
+        ${f.word ? `<span class="fact-word">slovíčko: <b>${esc(f.word)}</b></span>` : ''}
+      </article>`;
+
     app.innerHTML = `
       ${pageHead('Tipy a triky', 'Fígle a mnemotechniky na zapamätanie gramatiky – aj chyby, ktoré prezrádzajú Slováka. 😅')}
       <div class="card tips-intro">
-        <p>Najlepšie fungujú <b>rozhodovacie otázky</b>: namiesto memorovania pravidla si v hlave polož jednu otázku (napr. „Kedy padlo rozhodnutie?“) a čas sa rozhodne sám. Ku každej karte patria príklady – ťukni na 🔊 a prečítaj si vetu nahlas.</p>
+        <p>Najlepšie fungujú <b>rozhodovacie otázky</b>: namiesto memorovania pravidla si v hlave polož jednu otázku (napr. „Kedy padlo rozhodnutie?“) a čas sa rozhodne sám. Nižšie nájdeš aj <b>riekanky</b> na odriekanie, <b>falošných priateľov</b> a <b>zaujímavosti</b> o pôvode slov. Ku každej karte patria príklady – ťukni na 🔊 a prečítaj si vetu nahlas.</p>
       </div>
       ${duels.length ? `<h2 class="section-title">⚔️ Dvojice, ktoré sa pletú najčastejšie</h2>${duels.map(duelHtml).join('')}` : ''}
       ${tricks.length ? `<h2 class="section-title">🧠 Fígle a mnemotechniky</h2>${tricks.map(trickHtml).join('')}` : ''}
+      ${rhymes.length ? `<h2 class="section-title">🎵 Pomocné riekanky a rýmovačky</h2>${rhymes.map(rhymeHtml).join('')}` : ''}
+      ${ffs.length ? `<h2 class="section-title">🎭 Falošní priatelia (false friends)</h2>${ffs.map(ffHtml).join('')}` : ''}
+      ${facts.length ? `<h2 class="section-title">💡 Zaujímavosti – prečo sa to tak volá</h2>${facts.map(factHtml).join('')}` : ''}
       ${bloops.length ? `<h2 class="section-title">🚨 Chyby, ktoré prezrádzajú</h2>${bloops.map(bloopHtml).join('')}` : ''}
     `;
   }

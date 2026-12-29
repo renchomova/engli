@@ -1736,3 +1736,50 @@ body {
   font-size: 13px; font-weight: 650; text-decoration: none;
 }
 .tip-day .wotd-link:hover { text-decoration: none; background: color-mix(in srgb, var(--acc-soft) 85%, var(--acc) 8%); }
+
+/* ============================================================
+   Tipy a triky: riekanky, falošní priatelia, zaujímavosti
+   ============================================================ */
+.tip-card.rhyme-card,
+.tip-card.ff-card,
+.tip-card.fact-card { background: var(--card); border: 1px solid var(--line); padding: 18px; box-shadow: var(--shadow-sm); }
+
+.rhyme-verses {
+  margin: 4px 0 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  border-left: 3px solid var(--acc-2);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.rhyme-verses p { margin: 0 0 2px; }
+.rhyme-verses p:last-child { margin-bottom: 0; }
+
+.ff-list { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; }
+.ff-list li { padding: 11px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; }
+.ff-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.ff-en { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.2; }
+.ff-mean { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; align-items: baseline; }
+.ff-looks { color: var(--bad-ink); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--bad) 55%, transparent); }
+.ff-real { color: var(--good-ink); font-weight: 650; }
+.ff-ex { font-size: 13.5px; color: var(--muted); font-style: italic; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ff-ex .speak-btn { width: 28px; height: 28px; font-style: normal; }
+
+.fact-text { margin: 0 0 10px; font-size: 15px; line-height: 1.6; }
+.fact-word {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--acc-soft);
+  color: var(--acc);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+.fact-word b { font-weight: 750; }
+
+@media (min-width: 900px) {
+  .ff-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+}
