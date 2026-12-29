@@ -293,6 +293,25 @@
     return pool[h % pool.length];
   }
 
+  // kategórie Tipov a trikov (rovnaké poradie ako na stránke #/tipy) – používa úvod aj renderTips
+  function tipCategories() {
+    const tips = D.tips || [];
+    const defs = [
+      { k: 'duel', emoji: '⚔️', label: 'Duely' },
+      { k: 'trick', emoji: '🧠', label: 'Fígle' },
+      { k: 'rhyme', emoji: '🎵', label: 'Riekanky' },
+      { k: 'falsefriends', emoji: '🎭', label: 'Falošní priatelia' },
+      { k: 'fact', emoji: '💡', label: 'Zaujímavosti' },
+      { k: 'bloopers', emoji: '🚨', label: 'Chyby' }
+    ];
+    return defs.map(d => {
+      const items = tips.filter(t => t.kind === d.k);
+      let count = items.length;
+      if (d.k === 'falsefriends' || d.k === 'bloopers') count = items.reduce((n, it) => n + it.rows.length, 0);
+      return Object.assign({}, d, { count, items });
+    }).filter(c => c.count > 0);
+  }
+
   function renderHome() {
     document.title = 'Engli – angličtina každý deň';
     const xp = todayXp(), goal = P.goal;
@@ -328,7 +347,12 @@
 
     let tipDayHtml = '';
     if (tipDay) {
-      const tdSub = tipDay.kind === 'duel' ? tipDay.question : tipDay.hook;
+      let tdSub = '';
+      if (tipDay.kind === 'duel') tdSub = tipDay.question || '';
+      else if (tipDay.kind === 'trick') tdSub = tipDay.hook || '';
+      else if (tipDay.kind === 'rhyme') tdSub = tipDay.note || (tipDay.verses && tipDay.verses[0]) || '';
+      else if (tipDay.kind === 'fact') tdSub = tipDay.text || '';
+      if (tdSub.length > 130) tdSub = tdSub.slice(0, 127).replace(/\s+\S*$/, '') + '…';
       tipDayHtml = `
       <section class="card tip-day">
         <div class="tip-day-top"><span class="overline">Fígeľ dňa</span><span class="tip-day-emoji">${tipDay.kind === 'duel' ? '⚔️' : (tipDay.emoji || '💡')}</span></div>
@@ -382,11 +406,16 @@
           <span class="tile-body"><b>Počúvanie</b><small>Výber významu aj diktát</small></span>
           <span class="tile-arrow">→</span>
         </a>
-        <a class="tile tile-wide tile-tips" href="#/tipy">
-          <span class="tile-ico">🧠</span>
-          <span class="tile-body"><b>Tipy a triky – čo kedy použiť a prečo</b><small>4 rozhodovacie duely (will vs going to…), 10 fígľov a 16 slovenských chýb</small></span>
-          <span class="tile-arrow">→</span>
-        </a>
+        <div class="tile tile-wide tile-tips">
+          <a class="tile-tips-link" href="#/tipy">
+            <span class="tile-ico">🧠</span>
+            <span class="tile-body"><b>Tipy a triky – čo kedy použiť a prečo</b><small>Vyber si kategóriu – alebo otvor všetky</small></span>
+            <span class="tile-arrow" aria-hidden="true">→</span>
+          </a>
+          <nav class="tip-cats tip-cats-home" aria-label="Kategórie Tipov a trikov">
+            ${tipCategories().map(c => `<a class="tip-cat" href="#/tipy/${c.k}">${c.emoji} ${esc(c.label)}<span class="tip-cat-n">${c.count}</span></a>`).join('')}
+          </nav>
+        </div>
       </div>
 
       <a class="tile tile-wide" href="#/casy">

@@ -1818,3 +1818,15 @@ body {
   transition: background .15s, border-color .15s;
 }
 .tip-next:hover { background: var(--acc-soft); border-style: solid; border-color: var(--acc); }
+
+/* Úvodná stránka – kategórie Tipov a trikov priamo v dlaždici */
+.tile.tile-tips { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 16px 16px; cursor: default; }
+.tile.tile-tips:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--line); }
+.tile-tips-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; position: relative; padding-right: 24px; }
+.tile-tips-link .tile-body { padding-right: 0; }
+.tile.tile-tips:hover .tile-arrow { transform: translateY(-50%); color: var(--muted); }
+.tile.tile-tips .tile-arrow { top: 50%; transform: translateY(-50%); }
+.tile.tile-tips .tile-tips-link:hover .tile-arrow { transform: translateY(-50%) translateX(3px); color: var(--acc); }
+.tile-tips-link:hover .tile-body b { color: var(--acc); }
+.tile-tips-link:focus-visible { outline-offset: 4px; border-radius: 12px; }
+.tip-cats-home { margin: 0; padding: 0; }
