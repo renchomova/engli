@@ -303,7 +303,12 @@ ENG_DATA.tips = [
       { wrong: "I'm here since Monday.", right: "I've been here since Monday.", why: "since + trvá do teraz → present perfect: have been." },
       { wrong: "He asked me where am I from.", right: "He asked me where I am from.", why: "V nepriamej otázke ostáva poradie podmet + sloveso." },
       { wrong: "I don't know nothing.", right: "I don't know anything.", why: "V angličtine len jeden zápor: don't + anything." },
-      { wrong: "Can you open the light?", right: "Can you turn on the light?", why: "Svetlo sa „zapína“ – turn on / turn off." }
+      { wrong: "Can you open the light?", right: "Can you turn on the light?", why: "Svetlo sa „zapína“ – turn on / turn off." },
+      { wrong: "I will call you when I will arrive.", right: "I'll call you when I arrive.", why: "V časových vetách (when, after, before, until) sa will nepoužíva – dá sa prítomný čas." },
+      { wrong: "She is more taller than me.", right: "She is taller than me.", why: "Dvojité stupňovanie neexistuje: taller alebo more outgoing." },
+      { wrong: "I have been to London last year.", right: "I went to London last year.", why: "Ukončený čas (last year) → past simple, nie present perfect." },
+      { wrong: "We waited him for an hour.", right: "We waited for him for an hour.", why: "wait for = čakať na (s predložkou for)." },
+      { wrong: "It depends of the weather.", right: "It depends on the weather.", why: "depend on, nie of." }
     ]
   },
 
@@ -493,7 +498,11 @@ ENG_DATA.tips = [
       { en: "comprehensive", looks: "„komprehenzívny“", real: "obsiahly, úplný (komplexný = complex)", example: "We offer comprehensive insurance." },
       { en: "liquor", looks: "„likér“", real: "tvrdý alkohol (likér = liqueur)", example: "He doesn't drink liquor." },
       { en: "billion", looks: "„bilión“", real: "miliarda (bilión = trillion)", example: "The deal is worth two billion euros." },
-      { en: "eventual", looks: "„eventuálny“", real: "výsledný, konečný", example: "The eventual decision was to stay." }
+      { en: "eventual", looks: "„eventuálny“", real: "výsledný, konečný", example: "The eventual decision was to stay." },
+      { en: "ordinary", looks: "„ordinárny“", real: "obyčajný, bežný (ordinárny = vulgar, coarse)", example: "It was just an ordinary day." },
+      { en: "conductor", looks: "„konduktor“", real: "dirigent; sprievodca vlakom (vodič = driver, izolant = insulator)", example: "The conductor checked our tickets." },
+      { en: "cartoon", looks: "„kartón“", real: "kreslený film, komiks (kartón = cardboard)", example: "The kids are watching cartoons." },
+      { en: "preservative", looks: "„prezervatív“", real: "konzervačná látka (prezervatív = condom)", example: "This juice contains no preservatives." }
     ]
   },
 
@@ -959,5 +968,139 @@ ENG_DATA.tips = [
     title: "Čokoláda a paradajka z Mexika",
     text: "Chocolate je z aztéckeho jazyka nahuatl (xocolātl), tomato z tomatl. Z indických jazykov máme shampoo (chāmpo), pyjama, bungalow aj jungle (jangal).",
     word: "chocolate"
+  },
+
+  // ================= VÁRKA 3: VÝSLOVNOSŤ, FÍGLE, RIEKANKY, ZAUJÍMAVOSTI =================
+  {
+    kind: "pron",
+    id: "pr-ough",
+    emoji: "🪄",
+    title: "„ough“ sa číta na šesť spôsobov",
+    hook: "Tie isté štyri písmená, šesť rôznych zvukov: though, through, tough, thought, cough, bough.",
+    lines: [
+      { label: "though · bough", text: "znie ako /əʊ/ („ou“)", ex: "though (hoci) · bough (konár)" },
+      { label: "through", text: "znie ako dlhé /uː/ („ú“)", ex: "through the tunnel" },
+      { label: "tough · rough", text: "znie ako /ʌf/ („af“)", ex: "tough (tvrdý) · rough (drsný)" },
+      { label: "thought · bought", text: "znie ako /ɔːt/ („ót“)", ex: "thought (myslel) · bought (kúpil)" },
+      { label: "cough", text: "znie ako /ɒf/ („of“)", ex: "cough (kašeľ)" }
+    ],
+    example: { en: "I thought the road through the forest was too rough to drive.", sk: "Myslel som, že cesta cez les bola príliš drsná na jazdu." },
+    tip: "Nauč sa ich ako celé slová (though, through, tough, thought, cough) – žiadne pravidlo tu neplatí."
+  },
+  {
+    kind: "pron",
+    id: "pr-homophones",
+    emoji: "🔤",
+    title: "Homofóny: znejú rovnako, píšu sa inak",
+    hook: "Rovnaký zvuk, iný pravopis – a iný význam: two / to / too, their / there / they're, your / you're.",
+    lines: [
+      { label: "two · to · too", text: "dva · do/k · tiež/príliš", ex: "I want to go too – you two stay here." },
+      { label: "their · there · they're", text: "ich · tam · sú", ex: "They're over there with their friends." },
+      { label: "your · you're", text: "tvoj · si", ex: "You're going to love your new job." },
+      { label: "ďalšie dvojice", text: "hear/here · write/right · knew/new · see/sea", ex: "I knew about the new plan." }
+    ],
+    example: { en: "You're going to love your new job there.", sk: "Nová práca sa ti tam bude páčiť." },
+    tip: "Pri písaní sa opýtaj: píšem „tam“ alebo „ich“? Podľa toho je there alebo their."
+  },
+  {
+    kind: "trick",
+    id: "look-see-watch",
+    emoji: "👀",
+    title: "See, look, watch",
+    hook: "See = vidieť (očami, nezámerne). Look at = pozrieť sa (zámerne, na statické veci). Watch = sledovať (pohyb, TV).",
+    lines: [
+      { label: "see", text: "vidieť – ani neviem ako", ex: "I can see the mountain from my window." },
+      { label: "look at", text: "pozrieť sa na (vždy so at)", ex: "Look at this photo!" },
+      { label: "watch", text: "sledovať pohyb alebo TV", ex: "We watched a film / a match." }
+    ],
+    example: { en: "I saw a man watching us while we were looking at the map.", sk: "Videl som muža, ako nás sledoval, keď sme sa pozerali na mapu." },
+    tip: "„Pozerať televízor“ = watch TV, ale „pozrieť sa na hodinky“ = look at your watch."
+  },
+  {
+    kind: "trick",
+    id: "say-vs-tell",
+    emoji: "💬",
+    title: "Say vs tell",
+    hook: "Say = hovoriť niečo (say something, say it, say that…). Tell = hovoriť niekomu (tell me, tell him, tell a story).",
+    lines: [
+      { label: "say", text: "bez osoby", ex: "She said she was tired. · He said nothing." },
+      { label: "tell", text: "s osobou alebo vo väzbe", ex: "She told me she was tired. · tell a story · tell the truth" },
+      { label: "Pozor", text: "❌ Can you say me…? → ✅ Can you tell me…?" }
+    ],
+    example: { en: "He said nothing, so I told him the truth.", sk: "Nič nepovedal, tak som mu povedal pravdu." },
+    tip: "Ak vieš vo vete doplniť „komu“, patrí tam tell."
+  },
+  {
+    kind: "trick",
+    id: "few-vs-little",
+    emoji: "🔢",
+    title: "A few vs a little (a málo)",
+    hook: "Few / a few = počítateľné (friends, books). Little / a little = nepočítateľné (time, money). A few / a little = trochu (stačí to); few / little bez „a“ = skoro žiadne.",
+    lines: [
+      { label: "a few / few", text: "s počítateľným podstatným menom", ex: "I have a few friends here. (pár) · Few people came. (skoro nikto)" },
+      { label: "a little / little", text: "s nepočítateľným", ex: "I have a little time. (trochu) · Little time left. (skoro žiadny)" }
+    ],
+    example: { en: "We have a little money and a few ideas – but very little time.", sk: "Máme trochu peňazí a pár nápadov – ale veľmi málo času." },
+    tip: "„A“ naviac veľa zmení: a few = pár (mám), few = skoro žiadne (nemám)."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-be",
+    emoji: "🎵",
+    title: "Be: am / is / are",
+    verses: [
+      "I am, you are, he is – a tak ďalej:",
+      "we are, you are, they are – to si pamätaj!",
+      "Otázka: Am I? Are you? Is she?",
+      "Zápor: I'm not, you aren't, she isn't – a hotovo!"
+    ],
+    note: "Minulosť: I was, you were, he/she/it was, we/you/they were.",
+    example: "I am ready. Are you ready? She isn't ready."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-have-has",
+    emoji: "🎵",
+    title: "Have / has a don't",
+    verses: [
+      "I have, you have, we have, they have,",
+      "len he, she, it má has – a máš to, bravo!",
+      "Zápor: don't have – a pri he, she, it:",
+      "doesn't have – a máš to hneď!"
+    ],
+    note: "Have got = have v hovorovej reči (I've got / He's got). Otázka: Do you have…? / Have you got…?",
+    example: "He has a car, but he doesn't have a bike."
+  },
+  {
+    kind: "fact",
+    id: "fact-ok",
+    emoji: "👌",
+    title: "OK = „oll korrect“",
+    text: "Legenda hovorí, že OK vzniklo v roku 1839 v Bostone ako výsmešná skratka „oll korrect“ (all correct = všetko správne). Dnes je to najznámejší výraz na svete.",
+    word: "OK"
+  },
+  {
+    kind: "fact",
+    id: "fact-hobby",
+    emoji: "🎠",
+    title: "Hobby = hojdací kôň",
+    text: "Hobby je z anglického hobby horse – hojdací kôň. V 19. storočí to bola obľúbená detská hračka, z ktorej sa slovo prenieslo na obľúbené voľnočasové aktivity.",
+    word: "hobby"
+  },
+  {
+    kind: "fact",
+    id: "fact-panic",
+    emoji: "😱",
+    title: "Panika = z boha Pana",
+    text: "Panic je z gréckeho boha Pana – podľa povesti jeho krik v noci vyľakal ľudí natoľko, že z toho slova vznikol pojem pre bezdôvodný strach.",
+    word: "panic"
+  },
+  {
+    kind: "fact",
+    id: "fact-museum",
+    emoji: "🏛️",
+    title: "Múzeum = dom Múz",
+    text: "Museum je z gréckeho mouseion – chrám Múz, patrónok umení a vied. Z rovnakého koreňa je aj music (hudba).",
+    word: "museum"
   }
 ];

@@ -327,5 +327,61 @@ ENG_DATA.grammar = [
       { type: "choice", q: "___ it was late, she kept working.", options: ["Although", "Despite", "However", "Therefore"], answer: 0, why: "Pred vetou (it was late) stojí although; despite by potreboval podstatné meno." },
       { type: "order", sk: "Produkt je drahý, ale napriek tomu sa dobre predáva.", answer: "The product is expensive; nevertheless, it sells well.", why: "Formálny kontrast → nevertheless (= napriek tomu)." }
     ]
+  },
+  {
+    id: "used-to-would",
+    title: "Used to a would",
+    level: "B1",
+    rule: "Used to + infinitív = niečo sa robilo v minulosti pravidelne, ale už nie (I used to play football). Would = opakovaná činnosť v minulosti, ale NIE pri stavoch: ❌ I would live in Bratislava → ✅ I used to live in Bratislava. Otázka: Did you use to…? (bez -d), zápor: didn't use to.",
+    questions: [
+      { type: "choice", q: "I ___ in Bratislava when I was a child.", options: ["used to live", "use to live", "would live", "used live"], answer: 0, why: "Stav (bývanie) → used to live; would sa na stavy nepoužíva." },
+      { type: "choice", q: "Every summer we ___ to the seaside.", options: ["would go", "would went", "used to going", "use to go"], answer: 0, why: "Opakovaná činnosť v minulosti → would go." },
+      { type: "fill", q: "___ you use to play tennis when you were younger?", hint: "Did", accept: ["Did"], why: "Otázka: Did + use to (bez -d) + sloveso." },
+      { type: "fill", q: "He didn't use to ___ meat, but now he does.", hint: "eat", accept: ["eat"], why: "Po didn't use to nasleduje infinitív bez to: didn't use to eat." },
+      { type: "order", sk: "Býval som v malom meste, ale teraz žijem v Bratislave.", answer: "I used to live in a small town, but now I live in Bratislava.", why: "Used to = býval som (už nie)." },
+      { type: "choice", q: "There ___ a cinema here years ago.", options: ["used to be", "used to being", "would be", "use to be"], answer: 0, why: "Stav existencie → used to be." }
+    ]
+  },
+  {
+    id: "articles",
+    title: "Členy: a / an / the / ∅",
+    level: "B2",
+    rule: "A/an = niečo prvýkrát, jedno z mnohých; the = konkrétne, už spomenuté alebo jediné (the sun); ∅ = nepočítateľné a všeobecné pojmy (water, music), väčšina vlastných mien, športy a jazyky. Pozor na spojenia: go to school / to bed (bez člena), ale go to the cinema, the theatre, the seaside.",
+    questions: [
+      { type: "choice", q: "I bought ___ new phone yesterday.", options: ["a", "an", "the", "—"], answer: 0, why: "Prvýkrát spomenuté počítateľné podstatné meno → a." },
+      { type: "choice", q: "Could you pass me ___ salt, please?", options: ["the", "a", "an", "—"], answer: 0, why: "Konkrétna soľnička na stole → the." },
+      { type: "fill", q: "She's ___ architect, and he's a doctor.", hint: "a / an", accept: ["an"], why: "Architect sa začína samohláskou → an." },
+      { type: "choice", q: "I love listening to ___ music in the evening.", options: ["—", "the", "a", "an"], answer: 0, why: "Všeobecné nepočítateľné podstatné meno → bez člena." },
+      { type: "choice", q: "We usually go to ___ school by bus.", options: ["—", "the", "a", "an"], answer: 0, why: "Inštitúcia vo význame činnosti → bez člena (go to school)." },
+      { type: "choice", q: "___ sun rises in the east.", options: ["The", "A", "An", "—"], answer: 0, why: "Jedinečné veci (the sun, the moon, the sky) → the." }
+    ]
+  },
+  {
+    id: "prepositional-verbs",
+    title: "Predložky po slovesách a prídavných menách",
+    level: "B2",
+    rule: "Niektoré slovesá a prídavné mená majú pevnú predložku – uč sa ich ako celok: depend on, interested in, good at, afraid of, wait for, apply for, listen to, look forward to + -ing, arrive in (mesto) / at (miesto), spend on.",
+    questions: [
+      { type: "choice", q: "It depends ___ the weather.", options: ["on", "of", "from", "in"], answer: 0, why: "depend on = záležať od." },
+      { type: "choice", q: "She's really interested ___ art.", options: ["in", "on", "at", "for"], answer: 0, why: "interested in." },
+      { type: "fill", q: "He's very good ___ maths.", hint: "at", accept: ["at"], why: "good at = byť dobrý v niečom." },
+      { type: "choice", q: "I'm afraid ___ spiders.", options: ["of", "from", "to", "for"], answer: 0, why: "afraid of = báť sa niečoho." },
+      { type: "fill", q: "We're waiting ___ the bus.", hint: "for", accept: ["for"], why: "wait for = čakať na." },
+      { type: "choice", q: "She applied ___ a new job at the bank.", options: ["for", "to", "on", "at"], answer: 0, why: "apply for a job = požiadať o prácu." }
+    ]
+  },
+  {
+    id: "quantifiers",
+    title: "Kvantifikátory: much, many, few, little, enough",
+    level: "B1",
+    rule: "Much + nepočítateľné (time, money), many + počítateľné (people, books); a few + počítateľné (a few friends), a little + nepočítateľné (a little time). Few / little bez „a“ = skoro žiadne. Too much / too many = príliš; enough = dosť – pred podstatným menom, ale po prídavnom (big enough).",
+    questions: [
+      { type: "choice", q: "How ___ time do we have?", options: ["much", "many", "few", "a few"], answer: 0, why: "Time je nepočítateľné → how much." },
+      { type: "choice", q: "How ___ people came to the party?", options: ["many", "much", "little", "a little"], answer: 0, why: "People je počítateľné (množné číslo) → how many." },
+      { type: "fill", q: "There are ___ apples in the bowl – help yourself.", hint: "a few / a little", accept: ["a few"], why: "Apples = počítateľné → a few." },
+      { type: "choice", q: "We've got ___ money left, so we can't buy it.", options: ["little", "few", "many", "a few"], answer: 0, why: "Money je nepočítateľné a je ho málo → little (bez a = skoro žiadne)." },
+      { type: "choice", q: "This coffee is ___ hot to drink.", options: ["too", "enough", "very", "much"], answer: 0, why: "Príliš = too hot." },
+      { type: "fill", q: "The room isn't big ___ for three people.", hint: "enough", accept: ["enough"], why: "Enough ide po prídavnom mene: big enough." }
+    ]
   }
 ];

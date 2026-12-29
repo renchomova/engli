@@ -243,7 +243,17 @@ ENG_DATA.tenseQuestions = [
   { id: "tq-39", level: "C1", tense: "third-conditional", type: "situation", sk: "Keby si bol prijal tú ponuku, teraz by si pracoval v Londýne.", options: ["If you accepted that offer, you would work in London now.", "If you had accepted that offer, you would be working in London now.", "If you had accepted that offer, you will work in London now.", "If you accept that offer, you would have worked in London now."], answer: 1, why: "Minulá podmienka (had accepted) + prítomný výsledok (would be working now) → mixed conditional." },
   { id: "tq-40", level: "C1", tense: "third-conditional", type: "form", q: "If we ___ more time, we would have finished yesterday.", options: ["had", "have", "had had", "would have"], answer: 2, why: "Minulá podmienka → if + past perfect (had had)." },
   { id: "tq-41", level: "B2", tense: "future-perfect", type: "form", q: "At this time next week, we ___ on a beach.", options: ["will lie", "will be lying", "lie", "will have lain"], answer: 1, why: "This time next week = prebiehajúci dej v budúcnosti → future continuous." },
-  { id: "tq-42", level: "C1", tense: "past-perfect", type: "situation", sk: "Bol unavený, pretože celú noc pracoval.", options: ["He was tired because he worked all night.", "He was tired because he had been working all night.", "He was tired because he has been working all night.", "He was tired because he works all night."], answer: 1, why: "Príčina pred minulým dejom a trvanie → past perfect continuous (had been working)." }
+  { id: "tq-42", level: "C1", tense: "past-perfect", type: "situation", sk: "Bol unavený, pretože celú noc pracoval.", options: ["He was tired because he worked all night.", "He was tired because he had been working all night.", "He was tired because he has been working all night.", "He was tired because he works all night."], answer: 1, why: "Príčina pred minulým dejom a trvanie → past perfect continuous (had been working)." },
+  { id: "tq-43", level: "B1", tense: "present-simple", type: "form", q: "Water ___ at 100 degrees Celsius.", options: ["boils", "is boiling", "boiled", "has boiled"], answer: 0, why: "Všeobecná pravda (zákon) → present simple." },
+  { id: "tq-44", level: "B1", tense: "present-continuous", type: "form", q: "Look! The baby ___ .", options: ["is smiling", "smiles", "smiled", "has smiled"], answer: 0, why: "„Look!“ = dej práve teraz → present continuous." },
+  { id: "tq-45", level: "B2", tense: "present-perfect", type: "form", q: "She ___ just finished her homework.", options: ["has", "have", "is", "did"], answer: 0, why: "Just + present perfect: has just finished." },
+  { id: "tq-46", level: "B2", tense: "present-perfect-continuous", type: "form", q: "We ___ for the bus for twenty minutes.", options: ["have been waiting", "are waiting", "wait", "waited"], answer: 0, why: "for + trvanie až do teraz → present perfect continuous." },
+  { id: "tq-47", level: "B1", tense: "past-simple", type: "situation", sk: "Včera som si kúpil nový notebook.", options: ["I bought a new laptop yesterday.", "I have bought a new laptop yesterday.", "I buy a new laptop yesterday.", "I was buying a new laptop yesterday."], answer: 0, why: "Yesterday = ukončený minulý dej → past simple." },
+  { id: "tq-48", level: "B1", tense: "past-continuous", type: "situation", sk: "Keď som prišiel domov, robila si večeru.", options: ["When I came home, she was cooking dinner.", "When I came home, she cooked dinner.", "When I was coming home, she cooks dinner.", "When I come home, she was cooking dinner."], answer: 0, why: "Jeden dej prerušil druhý → past continuous + past simple." },
+  { id: "tq-49", level: "B2", tense: "past-perfect", type: "form", q: "By the time we got to the cinema, the film ___ .", options: ["had already started", "already started", "has already started", "was already starting"], answer: 0, why: "Dej skorší ako minulý → past perfect." },
+  { id: "tq-50", level: "B1", tense: "future-will", type: "form", q: "I don't think he ___ the exam.", options: ["will pass", "passes", "is passing", "passed"], answer: 0, why: "Predpoveď po I don't think → will pass." },
+  { id: "tq-51", level: "B1", tense: "future-going-to", type: "form", q: "Look at those clouds – it ___ rain.", options: ["is going to", "will", "goes", "would"], answer: 0, why: "Dôkaz prítomný (obloha) → going to." },
+  { id: "tq-52", level: "C1", tense: "future-perfect", type: "form", q: "By 2030, scientists ___ a cure for many diseases.", options: ["will have found", "will find", "have found", "are finding"], answer: 0, why: "By + budúci čas → future perfect (will have found)." }
 ];
 
 /* Rozprávacie drily: slovenská inštrukcia → povedz nahlas po anglicky → vzorová odpoveď + TTS */
@@ -289,5 +299,15 @@ ENG_DATA.speakingDrills = [
   { id: "sp-39", level: "C1", tense: "present-continuous", sk: "Povedz, že tento problém eskalujeme na manažment.", model: "We're escalating this issue to management." },
   { id: "sp-40", level: "C1", tense: "", sk: "Povedz, že ak to do piatku nepotvrdia, budeme musieť zmeniť plán.", model: "If they don't confirm by Friday, we'll have to change the plan." },
   { id: "sp-41", level: "B1", tense: "past-simple", sk: "Povedz, že sa nám podarilo dokončiť projekt o dva týždne skôr.", model: "We managed to finish the project two weeks ahead of schedule." },
-  { id: "sp-42", level: "B1", tense: "present-continuous", sk: "Povedz, že si dávaš opraviť auto.", model: "I'm having my car repaired." }
+  { id: "sp-42", level: "B1", tense: "present-continuous", sk: "Povedz, že si dávaš opraviť auto.", model: "I'm having my car repaired." },
+  { id: "sp-43", level: "B1", tense: "present-simple", sk: "Povedz, že voda vrie pri 100 stupňoch Celzia.", model: "Water boils at 100 degrees Celsius." },
+  { id: "sp-44", level: "B1", tense: "present-continuous", sk: "Povedz, že práve teraz varíš večeru.", model: "I'm cooking dinner right now." },
+  { id: "sp-45", level: "B2", tense: "present-perfect", sk: "Povedz, že si práve dokončil správu.", model: "I've just finished the report." },
+  { id: "sp-46", level: "B2", tense: "present-perfect-continuous", sk: "Povedz, že už hodinu čakáš na autobus.", model: "I've been waiting for the bus for an hour." },
+  { id: "sp-47", level: "B1", tense: "past-simple", sk: "Povedz, že včera si išiel do kina.", model: "I went to the cinema yesterday." },
+  { id: "sp-48", level: "B1", tense: "past-continuous", sk: "Povedz, že keď si zaspával, zvonil telefón.", model: "The phone rang while I was falling asleep." },
+  { id: "sp-49", level: "B2", tense: "past-perfect", sk: "Povedz, že keď si prišiel, všetci už odišli.", model: "When I arrived, everybody had already left." },
+  { id: "sp-50", level: "A2", tense: "future-will", sk: "Povedz, že mu zavoláš zajtra.", model: "I'll call him tomorrow." },
+  { id: "sp-51", level: "B1", tense: "future-going-to", sk: "Povedz, že sa zajtra chystáš upratovať dom.", model: "I'm going to clean the house tomorrow." },
+  { id: "sp-52", level: "C1", tense: "future-perfect", sk: "Povedz, že do piatku skončíš správu.", model: "By Friday I will have finished the report." }
 ];

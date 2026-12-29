@@ -18,7 +18,10 @@ ENG_DATA.phraseSituations = [
   { name: "V reštaurácii", emoji: "🍽️", desc: "Objednávanie, jedálny lístok a účet" },
   { name: "Nakupovanie", emoji: "🛍️", desc: "V obchode, veľkosti, platba a vrátenie" },
   { name: "Zdravie a lekár", emoji: "🩺", desc: "U lekára, príznaky a lieky" },
-  { name: "Small talk", emoji: "👋", desc: "Zoznamovanie a prvé vety s novými ľuďmi" }
+  { name: "Small talk", emoji: "👋", desc: "Zoznamovanie a prvé vety s novými ľuďmi" },
+  { name: "Bývanie a hľadanie bytu", emoji: "🏠", desc: "Hľadanie bytu, nájom, kaucia a susedia" },
+  { name: "Banka a peniaze", emoji: "🏦", desc: "Účet, platby, karta a poplatky" },
+  { name: "Technológie a počítač", emoji: "💻", desc: "Internet, heslá a pomoc s technikou" }
 ];
 
 ENG_DATA.phrases = [
@@ -190,5 +193,35 @@ ENG_DATA.phrases = [
   { situation: "Vyjednávanie a kompromisy", level: "B2", en: "What are your terms?", sk: "Aké sú vaše podmienky?" },
   { situation: "Vyjednávanie a kompromisy", level: "B2", en: "We're prepared to offer a 10% discount.", sk: "Sme ochotní ponúknuť 10 % zľavu." },
   { situation: "Vyjednávanie a kompromisy", level: "B2", en: "Let's put that in writing.", sk: "Dajme to písomne." },
-  { situation: "Vyjednávanie a kompromisy", level: "B2", en: "It's a win-win situation for both sides.", sk: "Je to výhodné pre obe strany.", tip: "Win-win = obe strany získajú." }
+  { situation: "Vyjednávanie a kompromisy", level: "B2", en: "It's a win-win situation for both sides.", sk: "Je to výhodné pre obe strany.", tip: "Win-win = obe strany získajú." },
+
+  // Bývanie a hľadanie bytu
+  { situation: "Bývanie a hľadanie bytu", level: "B1", en: "I'm looking for a small flat near the centre.", sk: "Hľadám malý byt blízko centra." },
+  { situation: "Bývanie a hľadanie bytu", level: "B1", en: "Is the rent including bills?", sk: "Zahŕňa nájom aj energie?", tip: "bills = energie a služby." },
+  { situation: "Bývanie a hľadanie bytu", level: "B1", en: "How much is the deposit?", sk: "Aká je kaucia?" },
+  { situation: "Bývanie a hľadanie bytu", level: "B1", en: "When would I be able to move in?", sk: "Kedy by som sa mohol nasťahovať?" },
+  { situation: "Bývanie a hľadanie bytu", level: "B1", en: "Does the flat come furnished?", sk: "Je byt zariadený?", tip: "furnished = zariadený nábytkom." },
+  { situation: "Bývanie a hľadanie bytu", level: "B1", en: "The landlord wants a one-year contract.", sk: "Prenajímateľ chce ročnú zmluvu." },
+  { situation: "Bývanie a hľadanie bytu", level: "B1", en: "There's a problem with the heating.", sk: "Je problém s kúrením." },
+  { situation: "Bývanie a hľadanie bytu", level: "B1", en: "Could you tell the neighbours to keep the noise down?", sk: "Mohli by ste susedom povedať, aby boli tichšie?" },
+
+  // Banka a peniaze
+  { situation: "Banka a peniaze", level: "B1", en: "I'd like to open a current account, please.", sk: "Chcel by som si otvoriť bežný účet." },
+  { situation: "Banka a peniaze", level: "B1", en: "What's the exchange rate for euros today?", sk: "Aký je dnes kurz eura?" },
+  { situation: "Banka a peniaze", level: "B1", en: "I need to withdraw some cash.", sk: "Potrebujem vybrať hotovosť." },
+  { situation: "Banka a peniaze", level: "B1", en: "Can I pay by card here?", sk: "Môžem tu platiť kartou?" },
+  { situation: "Banka a peniaze", level: "B1", en: "My card has been blocked.", sk: "Zablokovali mi kartu." },
+  { situation: "Banka a peniaze", level: "B2", en: "Is there a fee for a bank transfer?", sk: "Je za bankový prevod poplatok?" },
+  { situation: "Banka a peniaze", level: "B2", en: "I'd like to set up a monthly standing order.", sk: "Chcel by som nastaviť mesačný trvalý príkaz.", tip: "standing order = trvalý príkaz." },
+  { situation: "Banka a peniaze", level: "B1", en: "The payment hasn't gone through yet.", sk: "Platba ešte neprebehla.", tip: "go through = prejsť, prebehnúť." },
+
+  // Technológie a počítač
+  { situation: "Technológie a počítač", level: "B2", en: "My laptop keeps freezing – I think it needs an update.", sk: "Môj notebook stále zamŕza – myslím, že potrebuje aktualizáciu." },
+  { situation: "Technológie a počítač", level: "B2", en: "I've forgotten my password – can you reset it?", sk: "Zabudol som heslo – môžete ho zresetovať?" },
+  { situation: "Technológie a počítač", level: "B2", en: "The Wi-Fi isn't working. Could you restart the router?", sk: "Wi-Fi nefunguje. Mohli by ste reštartovať router?" },
+  { situation: "Technológie a počítač", level: "B2", en: "I can't connect to the internet.", sk: "Nemôžem sa pripojiť na internet." },
+  { situation: "Technológie a počítač", level: "B2", en: "The file is too large to attach to the email.", sk: "Súbor je príliš veľký na priloženie k e-mailu." },
+  { situation: "Technológie a počítač", level: "B2", en: "Did you back up your data before the crash?", sk: "Zálohoval si dáta pred pádom systému?" },
+  { situation: "Technológie a počítač", level: "B2", en: "You need to turn on two-factor authentication.", sk: "Musíš zapnúť dvojfaktorové overenie.", tip: "two-factor authentication = dvojfaktorové overenie." },
+  { situation: "Technológie a počítač", level: "B2", en: "Let me send you the link.", sk: "Pošlem ti odkaz." }
 ];

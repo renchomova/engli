@@ -1,8 +1,12 @@
-/* Engli – slovná zásoba (25 tém, 349 slovíčok, úrovne A1–C2; najťažšie a business témy hore, základy dole) */
+/* Engli – slovná zásoba (29 tém, 409 slovíčok, úrovne A1–C2; najťažšie a business témy hore, základy dole) */
 window.ENG_DATA = window.ENG_DATA || {};
 
 ENG_DATA.vocabTopics = [
   { name: "C2: Majstrovské slovíčka", emoji: "🏆", desc: "Najtvršie oriešky: nuansy, ktoré odlíšia C1 od C2" },
+  { name: "C1: Frázové slovesá II", emoji: "🔗", desc: "Pokročilé phrasal verbs: come up with, look into, put up with…" },
+  { name: "C1: Slovotvorba – predpony a prípony", emoji: "🧩", desc: "Ako z koreňa vyrobiť nové slová: un-, mis-, over-, -ful, -ness…" },
+  { name: "B2–C1: Technológie a AI", emoji: "🤖", desc: "Dnešná digitálna angličtina: dáta, umelá inteligencia, bezpečnosť" },
+  { name: "B1–B2: Cestovanie a dovolenka", emoji: "🧳", desc: "Na ceste: letisko, ubytovanie, výlety a problémy" },
   { name: "Business English II – leadership", emoji: "🧭", desc: "Vedenie ľudí, stratégia a strategické rozhodovanie" },
   { name: "Business English", emoji: "🏢", desc: "Korporátna slovná zásoba: meetingy, čísla, projekty" },
   { name: "Financie a ekonomika", emoji: "📈", desc: "Trhy, peniaze a ekonomické ukazovatele" },
@@ -427,5 +431,73 @@ ENG_DATA.vocab = [
   { topic: "C2: Majstrovské slovíčka", level: "C2", en: "prolific", sk: "plodný, tvorivý", pos: "adj.", ex: "She is a prolific writer of short stories." },
   { topic: "C2: Majstrovské slovíčka", level: "C2", en: "austere", sk: "strohý, asketický", pos: "adj.", ex: "The office was austere but spotless." },
   { topic: "C2: Majstrovské slovíčka", level: "C2", en: "benevolent", sk: "dobrosrdečný, zhovievavý", pos: "adj.", ex: "A benevolent uncle paid for her studies." },
-  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "hinder", sk: "brániť, prekážať", pos: "v.", ex: "Heavy rain hindered the rescue operation." }
+  { topic: "C2: Majstrovské slovíčka", level: "C2", en: "hinder", sk: "brániť, prekážať", pos: "v.", ex: "Heavy rain hindered the rescue operation." },
+
+  // 26. C1: Frázové slovesá II
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "get over", sk: "prekonať, zotaviť sa z", pos: "v.", ex: "It took her a week to get over the flu." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "come up with", sk: "prísť s (nápadom, riešením)", pos: "v.", ex: "She came up with a clever solution." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "look into", sk: "preskúmať, prešetriť", pos: "v.", ex: "The bank is looking into the complaint." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "sort out", sk: "vyriešiť, utriediť", pos: "v.", ex: "We need to sort out the paperwork first." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "put up with", sk: "znášať, tolerovať", pos: "v.", ex: "I can't put up with this noise any longer." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "figure out", sk: "prísť na to, pochopiť", pos: "v.", ex: "I can't figure out how this app works." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "make up for", sk: "vynahradiť", pos: "v.", ex: "Nothing can make up for lost time." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "keep up with", sk: "držať krok s", pos: "v.", ex: "I find it hard to keep up with the news." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "fall through", sk: "zlyhať, nevyjsť (plán)", pos: "v.", ex: "The deal fell through at the last minute." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "go through", sk: "prejsť (ťažkým obdobím)", pos: "v.", ex: "She's going through a difficult period." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "give in", sk: "ustúpiť, vzdať sa", pos: "v.", ex: "She finally gave in and bought the shoes." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "hold back", sk: "zdržiavať; potlačiť", pos: "v.", ex: "Nothing can hold back progress." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "point out", sk: "upozorniť, poukázať", pos: "v.", ex: "He pointed out a mistake in the report." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "take over", sk: "prevziať (kontrolu, vedenie)", pos: "v.", ex: "A new manager took over the team." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "break down", sk: "pokaziť sa; zrútiť sa", pos: "v.", ex: "My car broke down on the motorway." },
+  { topic: "C1: Frázové slovesá II", level: "C1", en: "stand for", sk: "zastupovať; znamenať (skratku)", pos: "v.", ex: "What does CEO stand for?" },
+
+  // 27. C1: Slovotvorba – predpony a prípony
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "unpredictable", sk: "nepredvídateľný", pos: "adj.", ex: "The weather here is completely unpredictable." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "misunderstand", sk: "nepochopiť, nesprávne pochopiť", pos: "v.", ex: "I think you misunderstood my question." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "overestimate", sk: "preceniť", pos: "v.", ex: "We overestimated the cost of the project." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "reconsider", sk: "prehodnotiť", pos: "v.", ex: "Please reconsider your decision." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "powerless", sk: "bezmocný", pos: "adj.", ex: "I felt powerless to help." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "thoughtful", sk: "ohľaduplný, pozorný", pos: "adj.", ex: "It was a thoughtful gift." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "happiness", sk: "šťastie", pos: "n.", ex: "Money can't buy happiness." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "disappointment", sk: "sklamanie", pos: "n.", ex: "The result was a big disappointment." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "improvement", sk: "zlepšenie", pos: "n.", ex: "There's been a clear improvement in her English." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "unreliable", sk: "nespoľahlivý", pos: "adj.", ex: "The internet connection here is unreliable." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "affordable", sk: "cenovo dostupný", pos: "adj.", ex: "They offer affordable housing for young people." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "achievement", sk: "úspech, dosiahnutý výsledok", pos: "n.", ex: "Winning the award was a great achievement." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "requirement", sk: "požiadavka", pos: "n.", ex: "Experience is a key requirement for this job." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "misleading", sk: "zavádzajúci", pos: "adj.", ex: "The advert was misleading." },
+  { topic: "C1: Slovotvorba – predpony a prípony", level: "C1", en: "inequality", sk: "nerovnosť", pos: "n.", ex: "The report deals with growing inequality." },
+
+  // 28. B2–C1: Technológie a AI
+  { topic: "B2–C1: Technológie a AI", level: "B2", en: "artificial intelligence", sk: "umelá inteligencia", pos: "n.", ex: "Artificial intelligence is changing the way we work." },
+  { topic: "B2–C1: Technológie a AI", level: "C1", en: "machine learning", sk: "strojové učenie", pos: "n.", ex: "Machine learning helps predict customer behaviour." },
+  { topic: "B2–C1: Technológie a AI", level: "C1", en: "dataset", sk: "súbor dát", pos: "n.", ex: "The dataset contains 10,000 images." },
+  { topic: "B2–C1: Technológie a AI", level: "B2", en: "privacy", sk: "súkromie", pos: "n.", ex: "Users are worried about their privacy online." },
+  { topic: "B2–C1: Technológie a AI", level: "C1", en: "cybersecurity", sk: "kybernetická bezpečnosť", pos: "n.", ex: "Companies invest heavily in cybersecurity." },
+  { topic: "B2–C1: Technológie a AI", level: "C1", en: "encryption", sk: "šifrovanie", pos: "n.", ex: "The app uses end-to-end encryption." },
+  { topic: "B2–C1: Technológie a AI", level: "B2", en: "cloud storage", sk: "cloudové úložisko", pos: "n.", ex: "We keep all our photos in cloud storage." },
+  { topic: "B2–C1: Technológie a AI", level: "B2", en: "user-friendly", sk: "používateľsky prívetivý", pos: "adj.", ex: "The new website is very user-friendly." },
+  { topic: "B2–C1: Technológie a AI", level: "B2", en: "bug", sk: "chyba (v programe)", pos: "n.", ex: "There's a bug in the new version of the app." },
+  { topic: "B2–C1: Technológie a AI", level: "C1", en: "outage", sk: "výpadok", pos: "n.", ex: "The power outage lasted three hours." },
+  { topic: "B2–C1: Technológie a AI", level: "B2", en: "upgrade", sk: "vylepšenie; upgradovať", pos: "n./v.", ex: "We need to upgrade our servers." },
+  { topic: "B2–C1: Technológie a AI", level: "B2", en: "interface", sk: "rozhranie", pos: "n.", ex: "The interface is simple and clear." },
+  { topic: "B2–C1: Technológie a AI", level: "C1", en: "automate", sk: "automatizovať", pos: "v.", ex: "Many routine tasks can be automated." },
+  { topic: "B2–C1: Technológie a AI", level: "C1", en: "bias", sk: "zaujatosť, predsudok", pos: "n.", ex: "The algorithm may reflect human bias." },
+  { topic: "B2–C1: Technológie a AI", level: "C1", en: "breakthrough", sk: "prelom, prielom", pos: "n.", ex: "The discovery is a major breakthrough in medicine." },
+
+  // 29. B1–B2: Cestovanie a dovolenka
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "itinerary", sk: "plán cesty", pos: "n.", ex: "Our itinerary includes three cities in five days." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B1", en: "reservation", sk: "rezervácia", pos: "n.", ex: "I made a reservation for two nights." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B1", en: "departure", sk: "odchod, odlet", pos: "n.", ex: "Please check the departure board." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "layover", sk: "medzipristátie", pos: "n.", ex: "We had a three-hour layover in Vienna." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "customs", sk: "colnica", pos: "n.", ex: "It took an hour to get through customs." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "exchange rate", sk: "výmenný kurz", pos: "n.", ex: "The exchange rate is better at the bank." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B1", en: "guided tour", sk: "prehliadka so sprievodcom", pos: "n.", ex: "We joined a guided tour of the old town." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B1", en: "souvenir", sk: "suvenír", pos: "n.", ex: "I bought a small souvenir for my sister." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "insurance", sk: "poistenie", pos: "n.", ex: "Travel insurance is essential." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "cancellation", sk: "zrušenie", pos: "n.", ex: "The cancellation fee was 50 euros." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "landmark", sk: "pamiatka, orientačný bod", pos: "n.", ex: "The Eiffel Tower is the city's most famous landmark." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "backpacking", sk: "batôžkovanie", pos: "n.", ex: "They went backpacking around Asia." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "baggage claim", sk: "výdaj batožiny", pos: "n.", ex: "Our suitcases arrived at baggage claim." },
+  { topic: "B1–B2: Cestovanie a dovolenka", level: "B2", en: "jet lag", sk: "pásmová choroba", pos: "n.", ex: "It took me two days to get over jet lag." }
 ];
