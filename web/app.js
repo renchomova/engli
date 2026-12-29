@@ -348,7 +348,7 @@
         <div class="hero-row">
           <div class="hero-text">
             <p class="hero-kicker">${esc(dateStr)}</p>
-            <h1 class="hero-title">${greet} 👋</h1>
+            <h1 class="hero-title">${greet} <span class="h-emoji">👋</span></h1>
             <p class="hero-sub">${esc(sub)}</p>
           </div>
           <div class="goal-ring" style="--p:${pct}" role="img" aria-label="Dnešný cieľ: ${xp} z ${goal} XP">
