@@ -1,7 +1,7 @@
-/* Engli – angličtina každý deň: štýly (svetlá/tmavá téma, mobile-first) */
+/* Engli – angličtina každý deň: štýly (svetlá téma natrvalo, mobile-first) */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #f3eee3;
   --card: #fffefb;
   --ink: #1b2a21;
@@ -33,34 +33,6 @@
   --shadow-md: 0 1px 2px rgba(27, 42, 33, .05), 0 14px 30px -18px rgba(27, 42, 33, .25);
   --shadow-lg: 0 2px 4px rgba(27, 42, 33, .05), 0 24px 48px -24px rgba(27, 42, 33, .33);
   --bg-glow: rgba(43, 100, 71, .08);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1410;
-    --card: #19211a;
-    --ink: #eef3e9;
-    --muted: #9dab9d;
-    --line: #2a342b;
-    --acc: #82c79e;
-    --acc-ink: #0d1a11;
-    --acc-soft: #1d2e23;
-    --acc-2: #e0aa55;
-    --amber-soft: #372c17;
-    --amber-ink: #f1b65c;
-    --good: #82c79e;
-    --good-ink: #b9edca;
-    --good-soft: #182b20;
-    --bad: #eb8e7f;
-    --bad-ink: #ffbcb1;
-    --bad-soft: #331f1b;
-    --bar-bg: #232d24;
-    --seg-bg: #1c241e;
-    --shadow-sm: 0 1px 1px rgba(0, 0, 0, .35), 0 2px 6px -2px rgba(0, 0, 0, .4);
-    --shadow-md: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 32px -16px rgba(0, 0, 0, .65);
-    --shadow-lg: 0 2px 4px rgba(0, 0, 0, .45), 0 24px 52px -22px rgba(0, 0, 0, .75);
-    --bg-glow: rgba(130, 199, 158, .07);
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -345,14 +317,6 @@ body.in-session .app { padding-bottom: calc(44px + env(safe-area-inset-bottom));
   font-weight: 800;
   font-size: 14px;
   flex: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  .lv-A1 { background: #1d3226; color: #8fd0a8; }
-  .lv-A2 { background: #163036; color: #82cdd8; }
-  .lv-B1 { background: #362c17; color: #e8b866; }
-  .lv-B2 { background: #2a2238; color: #c3a8ee; }
-  .lv-C1 { background: #361f1c; color: #f0a196; }
 }
 
 /* progress bar */
@@ -1760,12 +1724,4 @@ body {
 @media (min-width: 1000px) {
   .home .hero-row { flex: none; align-items: flex-start; gap: 26px; }
   .home .hero-cta { margin-top: auto; }
-}
-
-/* tmavá téma – doladenie nových plôch */
-@media (prefers-color-scheme: dark) {
-  .fc-back { background: linear-gradient(160deg, #23523a, #143122); }
-  .hero-cta { border-color: rgba(255, 255, 255, .35); }
-  .tile-wide { background: linear-gradient(135deg, var(--card) 55%, color-mix(in srgb, var(--amber-soft) 80%, var(--card))); }
-  .tabbar { box-shadow: 0 2px 6px rgba(0, 0, 0, .4), 0 20px 44px -18px rgba(0, 0, 0, .8); }
 }

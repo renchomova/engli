@@ -27,8 +27,8 @@ Statická PWA na učenie angličtiny (bez backendu, bez závislostí). Funguje o
 - **XP** – kartička „viem“ +5 („neviem“ +1), kvíz/písanie/gramatika/rozhodovačka +10, diktát +15, rozprávanie „vedel/a“ +10 („ešte nie“ +2). Denný cieľ = 30/50/80 XP (default 50). Séria dní sa počíta, ak je deň splnený; dnešný nesplnený deň sériu nepretrhne, kým neuplynie.
 - **Štatistiky** – `days` (XP po dňoch), `srs` (karty), `gstat` (správne/chyby na otázku; gramatika aj `tq:<id>` otázky z časov), `gdone` (najlepší výsledok témy), `heard` (vypočuté frázy), `speak` (rozprávacie drily).
 - **Klávesnica v cvičení** – `1–4` výber možnosti, `Enter` skontrolovať / ďalej, `medzerník` otočiť kartičku, `Esc` ukončiť cvičenie.
-- **Offline** – service worker `sw.js` (network-first s obídením HTTP cache, fallback na cache). **Pri každej zmene webu zvyš `CACHE` v `sw.js`** (napr. `engli-v5` → `engli-v6`), inak by staré cache mohli prežiť.
-- **Téma** – svetlá/tmavá podľa `prefers-color-scheme`, rešpektuje `prefers-reduced-motion`, safe-area insets pre iPhone, dotykové ciele ≥ 44 px. Design pass (CSS blok „DESIGN PASS“ na konci `style.css`): jemné bodkovanie papiera, prehĺbená paleta (lesná zeleň + jantár na papieri), dvojvrstvové tiene, vyvážené nadpisy (`text-wrap: balance`), tabulárne čísla, zvýraznený hero (text hore, CTA dole), jantárová dlaždica Časy, ikonky v dlaždiciach/štatistikách s vnútorným rámikom, hover/active/focus stavy tlačidiel a kariet, jemné scrollbary.
+- **Offline** – service worker `sw.js` (network-first s obídením HTTP cache, fallback na cache). **Pri každej zmene webu zvyš `CACHE` v `sw.js`** (napr. `engli-v6` → `engli-v7`), inak by staré cache mohli prežiť.
+- **Téma** – **vždy svetlá (krémová/biela) téma**; automatický tmavý režim je odstránený (na tmavom zariadení appka vyzerala celá zelená – na želanie používateľky má byť biela). `color-scheme: light` v `:root` aj v `<meta>`, `--bg #f3eee3`, `--card #fffefb`, lesná zeleň `--acc #2b6447` + jantár `--acc-2 #dd9a34`. Rešpektuje `prefers-reduced-motion`, safe-area insets pre iPhone, dotykové ciele ≥ 44 px. Design pass (CSS blok „DESIGN PASS“ na konci `style.css`): jemné bodkovanie papiera, prehĺbená paleta, dvojvrstvové tiene, vyvážené nadpisy (`text-wrap: balance`), tabulárne čísla, zvýraznený hero (text hore, CTA dole), jantárová dlaždica Časy, ikonky v dlaždiciach/štatistikách s vnútorným rámikom, hover/active/focus stavy tlačidiel a kariet, jemné scrollbary.
 - **Responzívny layout** – mobil 1 stĺpec; ≥ 640 px 4 dlaždice a 4 štatistiky v rade; ≥ 700 px 2-stĺpcové zoznamy (témy, gramatika, frázy, slová, karty časov), 2-stĺpcové frázy a Časy; ≥ 900 px 2-stĺpcový detail témy (pravidlo | tlačidlá), Časy (porovnanie | Rozhodovačka/Rozprávanie), Prehľad (pokrok | nastavenia), Počúvanie centrované na 760 px; ≥ 1000 px úvod ako grid (hero vľavo, slovo dňa + Fígeľ dňa + Časy vpravo, 4 dlaždice pod tým), väčšia typografia; ≥ 1180 px 3-stĺpcové zoznamy. Plátno sa na veľkých obrazovkách využije do `--page-max: 1240px`; hlavička je zarovnaná s obsahom. Runner cvičenia má na desktope 780 px.
 - **PWA** – `manifest.webmanifest` (ikony 192/512/maskable, shortcuts na Slovíčka/Gramatiku/Počúvanie), `apple-touch-icon.png`, `icon.svg`, `og.png` (1200×630).
 
@@ -47,7 +47,7 @@ engli/
 │  ├─ data-phrases.js            # 17 situácií / 136 fráz (vrát. korporátnych a vyjednávania)
 │  ├─ data-tenses.js             # 10 časov / 42 otázok / 42 rozprávacích drilov / kontrast (+ trick)
 │  ├─ data-tips.js               # 15 tipov: 4 duely / 10 fígľov / 1 bloopers (16 riadkov)
-│  ├─ sw.js                      # service worker (CACHE = 'engli-v5')
+│  ├─ sw.js                      # service worker (CACHE = 'engli-v6')
 │  ├─ manifest.webmanifest
 │  ├─ icon.svg / icon-192.png / icon-512.png / icon-maskable-512.png / apple-touch-icon.png / og.png
 └─ README.md
@@ -125,7 +125,7 @@ ENG_DATA.tips = [
 1. Pridaj záznam do príslušného `data-*.js` (dodrž formát a unikátne `en` / `id`).
 2. Ak je nová téma/situácia, pridaj ju aj do `vocabTopics` / `phraseSituations`.
 3. Skontroluj dáta (unikátne `en`/`id`, `answer` v rozsahu, `___` v otázke, `accept` neprázdne, `tense` existuje).
-4. Zmeň `CACHE` v `sw.js` (`engli-v5` → `engli-v6`), commitni a pushni – GitHub Actions nasadí web.
+4. Zmeň `CACHE` v `sw.js` (`engli-v6` → `engli-v7`), commitni a pushni – GitHub Actions nasadí web.
 
 ## Lokálne spustenie
 
@@ -156,4 +156,4 @@ Skript cez `gh` vytvorí/vytlačí repo, zapne GitHub Pages (build_type=workflow
 - [ ] Prehľad: graf 14 dní, štatistiky, Rozprávanie (časy) progress, Precvičiť chyby z cvičení (vrátane časov), zmena cieľa, rýchlosť hlasu, reset
 - [ ] Prepnutie úrovne vo hlavičke filtruje všetky sekcie (časové otázky/drily sa pri prázdnej úrovni doplnia); C1 vypne počúvanie
 - [ ] Responzivita: 390×844 mobil 1 stĺpec / 2 dlaždice; 768×1024 tablet 4 dlaždice, 2-stĺpcové zoznamy a Časy; 1280×900 desktop úvod v gride (hero | slovo dňa + Časy), 3-stĺpcové zoznamy, 2-stĺpcový Prehľad; nikde `scrollWidth > innerWidth`
-- [ ] SW: po reloadi `caches.keys()` obsahuje aktuálnu verziu (engli-v5), offline reload funguje; `data-tips.js` v cache
+- [ ] SW: po reloadi `caches.keys()` obsahuje aktuálnu verziu (engli-v6), offline reload funguje; `data-tips.js` v cache
