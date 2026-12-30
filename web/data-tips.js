@@ -308,7 +308,10 @@ ENG_DATA.tips = [
       { wrong: "She is more taller than me.", right: "She is taller than me.", why: "Dvojité stupňovanie neexistuje: taller alebo more outgoing." },
       { wrong: "I have been to London last year.", right: "I went to London last year.", why: "Ukončený čas (last year) → past simple, nie present perfect." },
       { wrong: "We waited him for an hour.", right: "We waited for him for an hour.", why: "wait for = čakať na (s predložkou for)." },
-      { wrong: "It depends of the weather.", right: "It depends on the weather.", why: "depend on, nie of." }
+      { wrong: "It depends of the weather.", right: "It depends on the weather.", why: "depend on, nie of." },
+      { wrong: "I have a doubt.", right: "I have a question.", why: "„Mám otázku“ = I have a question; doubt je pochybnosť." },
+      { wrong: "I didn't knew.", right: "I didn't know.", why: "Po didn't ide infinitív bez -ed." },
+      { wrong: "I prefer coffee than tea.", right: "I prefer coffee to tea.", why: "prefer A to B (nie than)." }
     ]
   },
 
@@ -502,7 +505,9 @@ ENG_DATA.tips = [
       { en: "ordinary", looks: "„ordinárny“", real: "obyčajný, bežný (ordinárny = vulgar, coarse)", example: "It was just an ordinary day." },
       { en: "conductor", looks: "„konduktor“", real: "dirigent; sprievodca vlakom (vodič = driver, izolant = insulator)", example: "The conductor checked our tickets." },
       { en: "cartoon", looks: "„kartón“", real: "kreslený film, komiks (kartón = cardboard)", example: "The kids are watching cartoons." },
-      { en: "preservative", looks: "„prezervatív“", real: "konzervačná látka (prezervatív = condom)", example: "This juice contains no preservatives." }
+      { en: "preservative", looks: "„prezervatív“", real: "konzervačná látka (prezervatív = condom)", example: "This juice contains no preservatives." },
+      { en: "pension", looks: "„penzión“", real: "dôchodok, penzia (penzión = guesthouse, B&B)", example: "He lives on a small pension." },
+      { en: "physician", looks: "„fyzik“", real: "lekár, internista (fyzik = physicist)", example: "Ask your physician before taking the pills." }
     ]
   },
 
@@ -1518,5 +1523,129 @@ ENG_DATA.tips = [
     ],
     example: { en: "I used to walk to school, but now I'm used to taking the bus.", sk: "Kedysi som chodil do školy pešo, ale teraz som zvyknutý chodiť autobusom." },
     tip: "Po be/get used to nasleduje -ing; po used to nasleduje infinitív."
+  },
+
+  // ================= VÁRKA 4 =================
+  {
+    kind: "duel",
+    id: "must-vs-have-to",
+    title: "must alebo have to?",
+    accent: "alebo",
+    question: "Opýtaj sa: Hovorím sám za seba, alebo je to pravidlo zvonku?",
+    left: {
+      label: "Vnútorné odhodlanie, odporúčanie",
+      word: "must",
+      when: ["must = ja cítim, že treba (aj odporúčanie)", "Zápory: mustn't = nesmieš (zákaz)"],
+      form: "S + must + sloveso",
+      examples: [
+        { en: "I must call my parents more often.", sk: "Musím častejšie volať rodičom." },
+        { en: "You must try this cake!", sk: "Musíš ochutnať tú tortu!" }
+      ]
+    },
+    right: {
+      label: "Pravidlo, povinnosť zvonku",
+      word: "have to",
+      when: ["have to = pravidlo, zákon, situácia", "Zápory: don't have to = nemusíš (nie zákaz)"],
+      form: "S + have/has to + sloveso",
+      examples: [
+        { en: "You have to wear a seat belt in every car.", sk: "V každom aute musíš mať bezpečnostný pás." },
+        { en: "I have to work this Saturday.", sk: "Túto sobotu musím pracovať." }
+      ]
+    },
+    trap: {
+      context: "„Nesmieš tu fajčiť.“ (zákaz)",
+      wrong: "You don't have to smoke here.",
+      right: "You mustn't smoke here."
+    }
+  },
+  {
+    kind: "duel",
+    id: "win-vs-earn",
+    title: "win alebo earn?",
+    accent: "alebo",
+    question: "Opýtaj sa: Vyhral som niečo v súťaži, alebo som si to zaslúžil prácou?",
+    left: {
+      label: "Vyhrať (súťaž, cena)",
+      word: "win",
+      when: ["win a match, a prize, a competition", "win + niečo (nie „win somebody“ v tomto význame)"],
+      form: "win + súťaž / cena",
+      examples: [
+        { en: "Our team won the cup last year.", sk: "Náš tím minulý rok vyhral pohár." },
+        { en: "She won first prize in the contest.", sk: "Vyhrala prvú cenu v súťaži." }
+      ]
+    },
+    right: {
+      label: "Zarobiť, vyslúžiť si",
+      word: "earn",
+      when: ["earn money = zarobiť peniaze", "earn respect = získať si rešpekt"],
+      form: "earn + peniaze / rešpekt",
+      examples: [
+        { en: "He earns a good salary as an engineer.", sk: "Ako inžinier zarába dobrý plat." },
+        { en: "You have to earn your colleagues' trust.", sk: "Dôveru kolegov si musíš zaslúžiť." }
+      ]
+    },
+    trap: {
+      context: "„Zarobila si tie peniaze poctivo.“",
+      wrong: "You won that money honestly.",
+      right: "You earned that money honestly."
+    }
+  },
+  {
+    kind: "trick",
+    id: "the-more-the-more",
+    emoji: "📈",
+    title: "The more…, the more… (čím…, tým…)",
+    hook: "Porovnávací stupeň dvakrát za sebou: The + komparatív, the + komparatív = čím…, tým…",
+    lines: [
+      { label: "the more…, the more…", text: "čím viac…, tým viac…", ex: "The more you practise, the more confident you become." },
+      { label: "the sooner…, the better", text: "čím skôr, tým lepšie", ex: "The sooner we leave, the better." },
+      { label: "Pozor", text: "nikdy nie „more you practise, more confident“ – bez the to nefunguje" }
+    ],
+    example: { en: "The harder I study, the less I seem to remember.", sk: "Čím viac sa učím, tým menej si pamätám." },
+    tip: "Vždy začni „the“: The more… the more…, The sooner… the better."
+  },
+  {
+    kind: "trick",
+    id: "i-wish",
+    emoji: "🌠",
+    title: "I wish: prítomnosť vs minulosť",
+    hook: "I wish + past simple = želám si niečo teraz (I wish I had more time). I wish + past perfect = ľutujem niečo minulé (I wish I had studied more).",
+    lines: [
+      { label: "I wish + past simple", text: "želanie o prítomnosti", ex: "I wish I knew the answer. (Kiež by som vedel…)" },
+      { label: "I wish + past perfect", text: "ľútosť o minulosti", ex: "I wish I had studied harder. (Kiež by som bol viac študoval.)" },
+      { label: "Pozor", text: "po I wish sa v angličtine nepoužíva will: ❌ I wish I will have more time" }
+    ],
+    example: { en: "I wish I had more free time – and I wish I hadn't wasted yesterday.", sk: "Kiež by som mal viac voľného času – a kiež by som nemárnil včera." },
+    tip: "Prítomnosť → minulý čas (past simple); minulosť → predminulý čas (past perfect)."
+  },
+  {
+    kind: "rhyme",
+    id: "rh-plurals",
+    emoji: "🎵",
+    title: "Plural: -s, -es, -ies",
+    verses: [
+      "Jedno -s, dve -s – koncovka -s,",
+      "po s, š, č, x pridaj -es,",
+      "y sa mení na -ies:",
+      "city → cities, baby → babies!"
+    ],
+    note: "Po spoluhláske pred y je -ies (city → cities), po samohláske ostáva -s (boy → boys). Nepravidelné: man → men, child → children, woman → women, tooth → teeth.",
+    example: "Two cities, three children and four men."
+  },
+  {
+    kind: "fact",
+    id: "fact-hello",
+    emoji: "👋",
+    title: "Hello = telefónne pozdrav",
+    text: "Ako pozdrav na telefóne ho preslávil Thomas Edison v roku 1877 – vraj preto, že sa ľahko vyslovuje. Pôvodne to bolo citoslovce prekvapenia (ako „haló“).",
+    word: "hello"
+  },
+  {
+    kind: "fact",
+    id: "fact-quiz",
+    emoji: "❓",
+    title: "Quiz = stávka v dublinskej divadle",
+    text: "Podľa legendy sa slovo quiz zrodilo v 18. storočí v Dublini: divadelný manažér sa stavil, že do jedného dňa vymyslí slovo, ktoré nikto nepozná, a napísal ho po stenách mesta. Pravda je možno nudnejšia – slovo sa jednoducho objavilo vtedy v slangu.",
+    word: "quiz"
   }
 ];

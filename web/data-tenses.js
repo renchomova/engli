@@ -257,7 +257,11 @@ ENG_DATA.tenseQuestions = [
   { id: "tq-53", level: "C1", tense: "third-conditional", type: "form", q: "___ I known earlier, I would have changed my plans.", options: ["Had", "If", "Have", "Did"], answer: 0, why: "Inverzia namiesto if: Had I known = Keby som bol vedel." },
   { id: "tq-54", level: "C1", tense: "past-perfect", type: "situation", sk: "Keď som prišiel na stanicu, vlak už odišiel.", options: ["When I got to the station, the train had already left.", "When I got to the station, the train already left.", "When I had got to the station, the train already left.", "When I get to the station, the train had already left."], answer: 0, why: "Vlak odišiel pred mojím príchodom → past perfect (had left)." },
   { id: "tq-55", level: "C1", tense: "present-perfect", type: "form", q: "This is the first time I ___ to London.", options: ["have been", "am", "was", "had been"], answer: 0, why: "This is the first time + present perfect (have been)." },
-  { id: "tq-56", level: "C1", tense: "future-perfect", type: "form", q: "By the end of this year, she ___ her degree.", options: ["will have completed", "will complete", "has completed", "completes"], answer: 0, why: "By + budúci termín → future perfect (will have completed)." }
+  { id: "tq-56", level: "C1", tense: "future-perfect", type: "form", q: "By the end of this year, she ___ her degree.", options: ["will have completed", "will complete", "has completed", "completes"], answer: 0, why: "By + budúci termín → future perfect (will have completed)." },
+  { id: "tq-57", level: "B2", tense: "future-perfect", type: "form", q: "By the time you arrive, I ___ dinner.", options: ["will have cooked", "will cook", "cook", "have cooked"], answer: 0, why: "Dej skončí pred tvojím príchodom → future perfect." },
+  { id: "tq-58", level: "C1", tense: "third-conditional", type: "form", q: "If it hadn't been for your help, I ___ failed.", options: ["would have", "had", "will have", "would"], answer: 0, why: "If it hadn't been for… = nebyť… → would have failed." },
+  { id: "tq-59", level: "B1", tense: "past-simple", type: "situation", sk: "Keď som bol malý, každé leto sme chodili k moru.", options: ["When I was little, we went to the sea every summer.", "When I was little, we were going to the sea every summer.", "When I have been little, we went to the sea every summer.", "When I was little, we go to the sea every summer."], answer: 0, why: "Zvyk v minulosti → past simple." },
+  { id: "tq-60", level: "B2", tense: "present-perfect", type: "form", q: "I ___ never been to Asia.", options: ["have", "has", "am", "did"], answer: 0, why: "I + have never been (present perfect)." }
 ];
 
 /* Rozprávacie drily: slovenská inštrukcia → povedz nahlas po anglicky → vzorová odpoveď + TTS */
@@ -317,5 +321,9 @@ ENG_DATA.speakingDrills = [
   { id: "sp-53", level: "C1", tense: "third-conditional", sk: "Povedz, že keby si bol vedel, bol by si prišiel skôr.", model: "If I had known, I would have come earlier." },
   { id: "sp-54", level: "C1", tense: "past-perfect", sk: "Povedz, že keď si prišiel na stanicu, vlak už odišiel.", model: "When I got to the station, the train had already left." },
   { id: "sp-55", level: "C1", tense: "present-perfect", sk: "Povedz, že toto je prvýkrát, čo si v Londýne.", model: "This is the first time I've been to London." },
-  { id: "sp-56", level: "C1", tense: "future-perfect", sk: "Povedz, že do konca roka dokončíš diplomovku.", model: "By the end of the year, I will have finished my thesis." }
+  { id: "sp-56", level: "C1", tense: "future-perfect", sk: "Povedz, že do konca roka dokončíš diplomovku.", model: "By the end of the year, I will have finished my thesis." },
+  { id: "sp-57", level: "B2", tense: "future-perfect", sk: "Povedz, že kým prídeš, uvaríš večeru.", model: "By the time you arrive, I'll have cooked dinner." },
+  { id: "sp-58", level: "C1", tense: "third-conditional", sk: "Povedz, že nebyť tvojej pomoci, bol by si to vzdal.", model: "If it hadn't been for your help, I would have given up." },
+  { id: "sp-59", level: "B1", tense: "past-simple", sk: "Povedz, že keď si bol malý, chodili ste každé leto k moru.", model: "When I was little, we went to the sea every summer." },
+  { id: "sp-60", level: "B2", tense: "present-perfect", sk: "Povedz, že si ešte nikdy nebol v Ázii.", model: "I've never been to Asia." }
 ];

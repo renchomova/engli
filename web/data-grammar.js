@@ -411,5 +411,33 @@ ENG_DATA.grammar = [
       { type: "choice", q: "Will you come? – I hope ___ .", options: ["so", "not", "yes", "that"], answer: 0, why: "Kladná nádej: I hope so." },
       { type: "fill", q: "Is it going to rain? – I hope ___ .", hint: "not / so", accept: ["not"], why: "Záporná nádej: I hope not." }
     ]
+  },
+  {
+    id: "passive-reporting",
+    title: "Passive reporting: It is said that… / He is said to…",
+    level: "C1",
+    rule: "Formálne správy: It is said / believed / reported / thought that + veta… (It is said that he lives abroad.) Alebo podmet + is said/believed + to + infinitív (He is said to be rich. / The company is expected to cut jobs.) Pri minulom deji sa použije to have + príčastie (He is said to have left the city.).",
+    questions: [
+      { type: "choice", q: "___ is said that he lives abroad.", options: ["It", "That", "What", "There"], answer: 0, why: "Neosobné It is said that…" },
+      { type: "choice", q: "She ___ to be the best player in the team.", options: ["is said", "is saying", "says", "said"], answer: 0, why: "Podmet + is said + to + infinitív." },
+      { type: "fill", q: "The company is expected ___ announce the results tomorrow.", hint: "to", accept: ["to"], why: "is expected + to + sloveso." },
+      { type: "choice", q: "___ is believed that the letter was written in 1510.", options: ["It", "That", "He", "There"], answer: 0, why: "It is believed that + veta." },
+      { type: "order", sk: "Hovorí sa, že opustil mesto.", answer: "He is said to have left the city.", why: "Minulý dej → is said to have + príčastie." },
+      { type: "choice", q: "Two people ___ reported missing last night.", options: ["were", "was", "are being", "has been"], answer: 0, why: "Množné číslo + minulosť → were reported." }
+    ]
+  },
+  {
+    id: "conditional-linkers",
+    title: "Podmienkové spojky: unless, provided that, as long as, in case",
+    level: "C1",
+    rule: "Unless = if not (Unless you hurry, we'll be late. = Ak sa nepohneme…). Provided that / as long as = za podmienky že (You can borrow my car provided that you drive carefully.). In case = pre prípad, keby (Take an umbrella in case it rains. – nie „if“).",
+    questions: [
+      { type: "choice", q: "___ you hurry, we'll miss the train.", options: ["Unless", "If", "Provided", "In case"], answer: 0, why: "Unless = ak nie (if not)." },
+      { type: "choice", q: "You can borrow my car ___ you drive carefully.", options: ["provided that", "unless", "in case", "despite"], answer: 0, why: "provided that = za podmienky že." },
+      { type: "fill", q: "We'll go for a walk as ___ as it doesn't rain.", hint: "long", accept: ["long"], why: "as long as = pokiaľ, za podmienky." },
+      { type: "choice", q: "Take an umbrella ___ it rains.", options: ["in case", "if", "unless", "as long as"], answer: 0, why: "in case = pre prípad, keby (opatrenie vopred)." },
+      { type: "fill", q: "___ you pay in advance, you get a 10% discount.", hint: "If / Unless", accept: ["If"], why: "Kladná podmienka (zaplatíš → zľava) → If." },
+      { type: "order", sk: "Pokiaľ sa nedohodneme inak, stretneme sa v piatok.", answer: "Unless we agree otherwise, we'll meet on Friday.", why: "Unless = ak nie / pokiaľ nie." }
+    ]
   }
 ];

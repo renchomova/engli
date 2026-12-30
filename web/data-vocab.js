@@ -1,4 +1,4 @@
-/* Engli – slovná zásoba (31 tém, 439 slovíčok, úrovne A1–C2; najťažšie a business témy hore, základy dole) */
+/* Engli – slovná zásoba (33 tém, 469 slovíčok, úrovne A1–C2; najťažšie a business témy hore, základy dole) */
 window.ENG_DATA = window.ENG_DATA || {};
 
 ENG_DATA.vocabTopics = [
@@ -7,6 +7,8 @@ ENG_DATA.vocabTopics = [
   { name: "C1: Slovotvorba – predpony a prípony", emoji: "🧩", desc: "Ako z koreňa vyrobiť nové slová: un-, mis-, over-, -ful, -ness…" },
   { name: "C1: Idiómy III", emoji: "💎", desc: "Obraty pre C1: the last straw, hit the nail on the head, throw in the towel…" },
   { name: "C1: Abstraktné pojmy a spoločnosť", emoji: "🌐", desc: "Nuansy pre C1: ambiguous, inherent, plausible, mitigate, consensus…" },
+  { name: "C1: Veda a výskum", emoji: "🔬", desc: "Štúdie a dáta: variable, peer-reviewed, replicate, findings, validity…" },
+  { name: "C1: Právo a inštitúcie", emoji: "⚖️", desc: "Zmluvy a predpisy: legislation, compliance, breach, clause, verdict…" },
   { name: "B2–C1: Technológie a AI", emoji: "🤖", desc: "Dnešná digitálna angličtina: dáta, umelá inteligencia, bezpečnosť" },
   { name: "B1–B2: Cestovanie a dovolenka", emoji: "🧳", desc: "Na ceste: letisko, ubytovanie, výlety a problémy" },
   { name: "Business English II – leadership", emoji: "🧭", desc: "Vedenie ľudí, stratégia a strategické rozhodovanie" },
@@ -535,5 +537,39 @@ ENG_DATA.vocab = [
   { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "paradigm", sk: "paradigma, vzor (spôsob myslenia)", pos: "n.", ex: "The discovery created a new paradigm in physics." },
   { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "trajectory", sk: "vývojová dráha, trajektória", pos: "n.", ex: "Her career has followed an impressive trajectory." },
   { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "lucid", sk: "jasný, zrozumiteľný", pos: "adj.", ex: "She gave a lucid explanation of the theory." },
-  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "ramification", sk: "dôsledok, následok", pos: "n.", ex: "The decision had serious ramifications for the company." }
+  { topic: "C1: Abstraktné pojmy a spoločnosť", level: "C1", en: "ramification", sk: "dôsledok, následok", pos: "n.", ex: "The decision had serious ramifications for the company." },
+
+  // 32. C1: Veda a výskum
+  { topic: "C1: Veda a výskum", level: "C1", en: "variable", sk: "premenná", pos: "n.", ex: "The study measures several independent variables." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "peer-reviewed", sk: "recenzovaný (odborníkmi)", pos: "adj.", ex: "The paper was published in a peer-reviewed journal." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "replicate", sk: "zopakovať (experiment)", pos: "v.", ex: "Other teams failed to replicate the results." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "findings", sk: "zistenia, výsledky výskumu", pos: "n.", ex: "The findings were published last week." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "sample", sk: "vzorka", pos: "n.", ex: "The sample included 500 participants." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "validity", sk: "platnosť, opodstatnenosť", pos: "n.", ex: "The validity of the test has been questioned." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "quantitative", sk: "kvantitatívny (číselný)", pos: "adj.", ex: "They collected quantitative data from 20 schools." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "qualitative", sk: "kvalitatívny (opisný)", pos: "adj.", ex: "The qualitative part of the study involved interviews." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "significant", sk: "významný (aj štatisticky preukázateľný)", pos: "adj.", ex: "The difference was statistically significant." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "conclusive", sk: "presvedčivý, jednoznačný", pos: "adj.", ex: "The evidence is far from conclusive." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "anomaly", sk: "anomália, odchýlka", pos: "n.", ex: "The scientists noticed an anomaly in the data." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "premise", sk: "východisko, predpoklad (argumentu)", pos: "n.", ex: "The argument rests on a false premise." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "observational", sk: "pozorovací", pos: "adj.", ex: "The study is based on observational data." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "causation", sk: "príčinná súvislosť", pos: "n.", ex: "Correlation does not imply causation." },
+  { topic: "C1: Veda a výskum", level: "C1", en: "methodological", sk: "metodologický", pos: "adj.", ex: "The paper has some methodological weaknesses." },
+
+  // 33. C1: Právo a inštitúcie
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "legislation", sk: "legislatíva, zákonodarstvo", pos: "n.", ex: "New legislation on data protection came into force." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "regulation", sk: "nariadenie, predpis", pos: "n.", ex: "The bank must comply with strict regulations." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "compliance", sk: "súlad s predpismi", pos: "n.", ex: "Training is part of our compliance programme." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "breach", sk: "porušenie (zmluvy, práva)", pos: "n.", ex: "The company was sued for breach of contract." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "clause", sk: "klauzula, článok (zmluvy)", pos: "n.", ex: "Check the cancellation clause before signing." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "jurisdiction", sk: "jurisdikcia, súdna právomoc", pos: "n.", ex: "The case falls within the jurisdiction of the local court." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "statute", sk: "zákon, štatút", pos: "n.", ex: "The right is protected by statute." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "enforce", sk: "vymáhať, presadzovať", pos: "v.", ex: "The agency can enforce the rules through fines." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "amend", sk: "upraviť (zákon, zmluvu)", pos: "v.", ex: "Parliament voted to amend the law." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "provision", sk: "ustanovenie (zákona)", pos: "n.", ex: "This provision applies to all new contracts." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "testimony", sk: "svedectvo, výpoveď", pos: "n.", ex: "Her testimony convinced the jury." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "verdict", sk: "rozsudok, verdikt", pos: "n.", ex: "The jury returned a guilty verdict." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "appeal", sk: "odvolanie; odvolať sa", pos: "n./v.", ex: "He decided to appeal against the sentence." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "arbitration", sk: "arbitráž, rozhodcovské konanie", pos: "n.", ex: "The dispute was settled by arbitration." },
+  { topic: "C1: Právo a inštitúcie", level: "C1", en: "ordinance", sk: "nariadenie, vyhláška (mesta)", pos: "n.", ex: "A local ordinance bans cars from the old town." }
 ];

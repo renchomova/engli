@@ -848,6 +848,12 @@
     const all = phrasesAll();
     const heardCount = all.filter(p => P.heard[pk(p)]).length;
     const sits = D.phraseSituations.map((s, i) => ({ s, i, phrases: phrasesForSit(s.name) })).filter(x => x.phrases.length);
+    const lvlOrder = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    const lvlSpan = ph => {
+      const set = new Set(ph.map(p => p.level));
+      const ls = lvlOrder.filter(l => set.has(l));
+      return ls.length ? (ls.length === 1 ? ls[0] : ls[0] + '–' + ls[ls.length - 1]) : '';
+    };
 
     app.innerHTML = `
       ${pageHead('Frázy', 'Užitočné vety do situácií – prečítaj si ich a vypočuj.')}
@@ -869,13 +875,13 @@
             <span class="row-main">
               <span class="row-title">${esc(x.s.name)}</span>
               <span class="row-desc">${esc(x.s.desc)}</span>
-              <span class="row-meta">${x.phrases.length} fráz · ${h} vypočuté</span>
+              <span class="row-meta">${x.phrases.length} fráz · ${lvlSpan(x.phrases)} · ${h} vypočuté</span>
             </span>
             <span class="row-arrow">›</span>
           </a>`;
         }).join('')}
       </div>
-      ${sits.length ? '' : '<div class="card empty"><p>Pre túto úroveň zatiaľ nemáme frázy – frázy sú od úrovne A2 po B2. Prepni úroveň na „Všetky úrovne“.</p></div>'}
+      ${sits.length ? '' : '<div class="card empty"><p>Pre túto úroveň zatiaľ nemáme frázy – frázy sú od úrovne A2 po C1 (a zopár C2). Prepni úroveň na „Všetky úrovne“.</p></div>'}
     `;
   }
 

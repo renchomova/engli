@@ -22,7 +22,9 @@ ENG_DATA.phraseSituations = [
   { name: "Bývanie a hľadanie bytu", emoji: "🏠", desc: "Hľadanie bytu, nájom, kaucia a susedia" },
   { name: "Banka a peniaze", emoji: "🏦", desc: "Účet, platby, karta a poplatky" },
   { name: "Technológie a počítač", emoji: "💻", desc: "Internet, heslá a pomoc s technikou" },
-  { name: "Diskusia a argumentácia", emoji: "💬", desc: "Formálna diskusia: súhlas, nesúhlas a podložený názor" }
+  { name: "Diskusia a argumentácia", emoji: "💬", desc: "Formálna diskusia: súhlas, nesúhlas a podložený názor" },
+  { name: "Akademická diskusia", emoji: "🎓", desc: "Výskum, štúdium a vedecká argumentácia" },
+  { name: "Zmluvy a formálne rokovania", emoji: "⚖️", desc: "Zmluvné podmienky, právo a úradný jazyk" }
 ];
 
 ENG_DATA.phrases = [
@@ -234,5 +236,58 @@ ENG_DATA.phrases = [
   { situation: "Diskusia a argumentácia", level: "C1", en: "Let's weigh up the pros and cons before we decide.", sk: "Zvážme výhody a nevýhody, kým sa rozhodneme." },
   { situation: "Diskusia a argumentácia", level: "C1", en: "It goes without saying that communication matters.", sk: "Netreba ani hovoriť, že komunikácia je dôležitá." },
   { situation: "Diskusia a argumentácia", level: "C1", en: "I see your point, but have you considered the costs?", sk: "Chápem váš argument, ale zvážili ste náklady?" },
-  { situation: "Diskusia a argumentácia", level: "C1", en: "We need to examine the implications before we commit.", sk: "Musíme zvážiť dôsledky, kým sa do toho pustíme." }
+  { situation: "Diskusia a argumentácia", level: "C1", en: "We need to examine the implications before we commit.", sk: "Musíme zvážiť dôsledky, kým sa do toho pustíme." },
+
+  // C1/C2 frázy do existujúcich business situácií
+  { situation: "Stratégia a projekty", level: "C1", en: "We need to align our priorities before committing resources.", sk: "Musíme zosúladiť priority, kým vyčleníme zdroje." },
+  { situation: "Stratégia a projekty", level: "C1", en: "Let's stress-test the assumptions behind the forecast.", sk: "Otestujme predpoklady, na ktorých stojí prognóza.", tip: "stress-test = overiť záťažovým testom." },
+  { situation: "Stratégia a projekty", level: "C1", en: "The initiative hinges on securing additional funding.", sk: "Iniciatíva závisí od získania dodatočného financovania.", tip: "hinge on = závisieť od." },
+  { situation: "Stratégia a projekty", level: "C1", en: "We should revisit the roadmap once the pilot is complete.", sk: "Mali by sme prehodnotiť plán, keď sa dokončí pilot." },
+
+  { situation: "Formálne e-maily", level: "C1", en: "Please find attached the revised proposal for your consideration.", sk: "V prílohe posielam upravený návrh na zváženie." },
+  { situation: "Formálne e-maily", level: "C1", en: "I would appreciate it if you could confirm receipt at your earliest convenience.", sk: "Bol by som vďačný, keby ste čo najskôr potvrdili prijatie.", tip: "at your earliest convenience = čo najskôr." },
+  { situation: "Formálne e-maily", level: "C1", en: "Should you require any further information, please do not hesitate to contact me.", sk: "Ak budete potrebovať ďalšie informácie, neváhajte ma kontaktovať." },
+  { situation: "Formálne e-maily", level: "C1", en: "We regret to inform you that the shipment has been delayed.", sk: "S poľutovaním vám oznamujeme, že zásielka bola oneskorená." },
+
+  { situation: "Vyjednávanie a kompromisy", level: "C1", en: "We're willing to make concessions provided that the deadline is extended.", sk: "Sme ochotní urobiť ústupky za predpokladu, že sa predĺži termín." },
+  { situation: "Vyjednávanie a kompromisy", level: "C1", en: "Let's explore a middle ground that addresses both concerns.", sk: "Nájdime strednú cestu, ktorá vyrieši obe obavy.", tip: "middle ground = stredná cesta." },
+  { situation: "Vyjednávanie a kompromisy", level: "C1", en: "I'm afraid that's a deal-breaker for us.", sk: "Obávam sa, že to je pre nás neprekonateľná podmienka.", tip: "deal-breaker = dôvod, prečo dohoda padne." },
+
+  { situation: "Prezentácie a čísla", level: "C1", en: "As you can see from the chart, sales have plateaued.", sk: "Ako vidíte na grafe, predaj sa ustálil.", tip: "plateau = ustáliť sa na úrovni." },
+  { situation: "Prezentácie a čísla", level: "C1", en: "Let me draw your attention to the figures in the bottom right.", sk: "Dovoľte mi upozorniť na čísla vpravo dole." },
+  { situation: "Prezentácie a čísla", level: "C1", en: "To put these numbers into perspective, …", sk: "Aby sme tieto čísla videli v kontexte, …" },
+
+  { situation: "Feedback a leadership", level: "C1", en: "I'd like to give you some constructive feedback on the project.", sk: "Chcel by som vám dať konštruktívnu spätnú väzbu k projektu." },
+  { situation: "Feedback a leadership", level: "C1", en: "Going forward, let's make this a regular check-in.", sk: "Do budúcnosti z toho spravme pravidelnú kontrolu." },
+  { situation: "Feedback a leadership", level: "C1", en: "I appreciate your ownership of the issue.", sk: "Oceňujem, že si vzal zodpovednosť za ten problém.", tip: "ownership = prevzatie zodpovednosti." },
+
+  { situation: "Názory a diskusia", level: "C1", en: "I take your point, but I'd argue that the data tells a different story.", sk: "Chápem váš argument, ale tvrdil by som, že dáta hovoria o niečom inom." },
+  { situation: "Názory a diskusia", level: "C1", en: "That's not entirely accurate – the figures suggest otherwise.", sk: "To nie je celkom presné – čísla svedčia o opaku." },
+  { situation: "Názory a diskusia", level: "C1", en: "I'd go along with that in principle.", sk: "V zásade by som s tým súhlasil.", tip: "go along with = súhlasiť, pridať sa." },
+
+  { situation: "Sťažnosti a problémy", level: "C1", en: "I'd like to raise a concern about the quality of the service.", sk: "Chcel by som vysloviť obavu o kvalite služieb." },
+  { situation: "Sťažnosti a problémy", level: "C1", en: "We reserve the right to escalate this matter.", sk: "Vyhradzujeme si právo eskalovať túto záležitosť." },
+
+  { situation: "Pracovný pohovor", level: "C1", en: "What are your long-term career aspirations?", sk: "Aké sú vaše dlhodobé kariérne ambície?" },
+  { situation: "Pracovný pohovor", level: "C1", en: "I consider myself a quick learner with strong attention to detail.", sk: "Považujem sa za rýchleho učiaceho sa človeka s dôrazom na detail." },
+
+  // Akademická diskusia (C1)
+  { situation: "Akademická diskusia", level: "C1", en: "The findings suggest a strong correlation between the two variables.", sk: "Zistenia naznačujú silnú koreláciu medzi dvoma premennými." },
+  { situation: "Akademická diskusia", level: "C1", en: "It could be argued that the evidence is inconclusive.", sk: "Dalo by sa tvrdiť, že dôkazy nie sú presvedčivé." },
+  { situation: "Akademická diskusia", level: "C1", en: "This raises an important question about the methodology.", sk: "To vyvoláva dôležitú otázku ohľadom metodológie." },
+  { situation: "Akademická diskusia", level: "C1", en: "Further research is needed to confirm these results.", sk: "Na potvrdenie týchto výsledkov je potrebný ďalší výskum." },
+  { situation: "Akademická diskusia", level: "C1", en: "In contrast to previous studies, our data indicate a decline.", sk: "Na rozdiel od predchádzajúcich štúdií naše dáta ukazujú pokles." },
+  { situation: "Akademická diskusia", level: "C1", en: "To sum up, the argument rests on three key premises.", sk: "Zhrnuté, argument stojí na troch kľúčových premisách." },
+  { situation: "Akademická diskusia", level: "C1", en: "The study has several limitations worth acknowledging.", sk: "Štúdia má niekoľko obmedzení, ktoré treba priznať." },
+  { situation: "Akademická diskusia", level: "C1", en: "Let me clarify what I mean by 'sample bias'.", sk: "Dovoľte mi objasniť, čo myslím pod „výberovou chybou“." },
+
+  // Zmluvy a formálne rokovania (C1–C2)
+  { situation: "Zmluvy a formálne rokovania", level: "C1", en: "The parties agree to the terms and conditions set out below.", sk: "Zmluvné strany súhlasia s podmienkami uvedenými nižšie." },
+  { situation: "Zmluvy a formálne rokovania", level: "C1", en: "This agreement shall be governed by the laws of the Slovak Republic.", sk: "Táto dohoda sa riadi právom Slovenskej republiky." },
+  { situation: "Zmluvy a formálne rokovania", level: "C1", en: "Either party may terminate the contract with 30 days' notice.", sk: "Ktorákoľvek strana môže vypovedať zmluvu s 30-dňovou výpovednou lehotou." },
+  { situation: "Zmluvy a formálne rokovania", level: "C1", en: "We reserve the right to amend the terms at any time.", sk: "Vyhradzujeme si právo kedykoľvek upraviť podmienky." },
+  { situation: "Zmluvy a formálne rokovania", level: "C1", en: "Please sign and return the enclosed copy.", sk: "Podpíšte prosím a pošlite späť priloženú kópiu." },
+  { situation: "Zmluvy a formálne rokovania", level: "C1", en: "The deadline for submissions has been extended until further notice.", sk: "Termín na podanie žiadostí bol predĺžený až do odvolania." },
+  { situation: "Zmluvy a formálne rokovania", level: "C2", en: "Notwithstanding the foregoing, the supplier shall not be liable for delays.", sk: "Bez ohľadu na vyššie uvedené dodávateľ nezodpovedá za meškania.", tip: "notwithstanding = bez ohľadu na (formálne)." },
+  { situation: "Zmluvy a formálne rokovania", level: "C2", en: "In witness whereof, the parties have signed this agreement.", sk: "Na dôkaz čoho strany túto dohodu podpísali.", tip: "in witness whereof = na dôkaz čoho (právna formulka)." }
 ];
